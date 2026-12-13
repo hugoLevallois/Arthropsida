@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le globe — Arthropsida</title>
+  <meta name="description" content="Globe 3D interactif : où ont été tournées les vidéos d'Arthropsida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Arthrop<span>sida</span></a>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a class="active" href="globe.html">Globe</a>
+        <span class="soon" title="Bientôt">Arbre du vivant</span>
+        <span class="soon" title="Bientôt">Articles</span>
+        <span class="soon" title="Bientôt">Photos</span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="globe-layout">
+    <div id="globe" aria-label="Globe terrestre interactif"></div>
+
+    <aside class="panel">
+      <h2>Où a-t-on filmé ?</h2>
+      <p class="hint">Faites tourner le globe et cliquez sur un point lumineux pour lancer la vidéo.</p>
+      <div id="detail"></div>
+      <ul class="list" id="list"></ul>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="data/videos.js"></script>
+  <script src="js/globe.js"></script>
+</body>
+</html>
