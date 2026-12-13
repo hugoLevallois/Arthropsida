@@ -4,32 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le globe — Arthropsida</title>
-  <meta name="description" content="Globe 3D interactif : où ont été tournées les vidéos d'Arthropsida.">
+  <meta name="description" content="Globe 3D interactif plein écran : où ont été tournées les vidéos d'Arthropsida.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Kaushan+Script&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/immersive.css">
 </head>
-<body data-page="globe">
-  <main class="wrap">
-    <div class="page-title">
-      <h2>🌍 Le globe</h2>
-      <p>Faites tourner la Terre et cliquez sur un point lumineux pour voir la vidéo tournée à cet endroit.</p>
-    </div>
+<body class="immersive" data-page="globe" data-layout="immersive">
+  <div id="globe" aria-label="Globe terrestre interactif"></div>
+  <div class="globe-vignette"></div>
+  <div class="corner-hint">Faites glisser pour tourner · molette pour zoomer · cliquez sur un point</div>
 
-    <div class="globe-card">
-      <div id="globe" aria-label="Globe terrestre interactif"></div>
-      <aside class="side">
-        <h3>Où a-t-on filmé ?</h3>
-        <p class="hint">Choisissez une destination dans la liste ou sur le globe.</p>
-        <div id="detail"></div>
-        <ul class="list" id="list"></ul>
-      </aside>
-    </div>
-  </main>
+  <button class="panel-open" id="panelOpen" type="button">🌍 Destinations</button>
+  <aside class="panel glass" id="panel">
+    <button class="panel-close" id="panelClose" type="button" aria-label="Fermer le panneau">✕</button>
+    <h3>Où a-t-on filmé ?</h3>
+    <p class="hint">Choisissez une destination dans la liste ou sur le globe.</p>
+    <div id="detail"></div>
+    <ul class="list" id="list"></ul>
+  </aside>
 
-  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="js/vendor/globe.gl.min.js"></script>
   <script src="data/videos.js"></script>
   <script src="js/globe.js"></script>
   <script src="js/site.js"></script>

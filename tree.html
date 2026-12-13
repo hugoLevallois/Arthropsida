@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'arbre du vivant — Arthropsida</title>
+  <meta name="description" content="Arbre du vivant interactif du règne animal : dépliez les branches et retrouvez les vidéos d'Arthropsida pour chaque groupe.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Kaushan+Script&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/immersive.css">
+</head>
+<body class="immersive" data-page="tree" data-layout="immersive">
+  <canvas id="tree" aria-label="Arbre du vivant interactif du règne animal"></canvas>
+
+  <div class="tree-tools glass">
+    <div class="search">
+      <input id="q" type="search" placeholder="🔎 Chercher une espèce…" autocomplete="off" aria-label="Rechercher un groupe">
+      <ul id="results"></ul>
+    </div>
+    <button class="btn-glass" id="fit" type="button">⟲ Recentrer</button>
+    <button class="btn-glass" id="collapse" type="button">Tout replier</button>
+    <button class="btn-glass" id="expand" type="button">Tout déplier</button>
+  </div>
+
+  <div class="corner-hint">Glissez pour explorer · molette ou pincement pour zoomer · cliquez sur un groupe pour le déplier</div>
+  <div class="map-tip" id="tip"></div>
+
+  <button class="panel-open" id="panelOpen" type="button">📖 Fiche</button>
+  <aside class="panel glass hidden" id="panel" aria-live="polite"></aside>
+
+  <script src="data/tree-data.js"></script>
+  <script src="data/tree-links.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
