@@ -1,23 +1,62 @@
 /*
  * Lieux de tournage des vidéos d'Arthropsida.
- * Pour ajouter une vidéo, copiez un bloc { ... } et modifiez-le.
+ * Pour ajouter une destination, copiez un bloc { ... } et modifiez-le.
  *
- *  - youtubeId : l'identifiant après "v=" dans l'URL YouTube
+ *  - youtubeId  : (optionnel) l'identifiant après "v=" ; sans lui, c'est toute la playlist qui est lue
  *  - playlistId : (optionnel) l'identifiant après "list="
- *  - lat / lng : coordonnées du lieu (clic droit sur Google Maps > copier les coordonnées)
- *  - precision : "pays" tant que le lieu exact n'est pas renseigné, sinon "site"
+ *  - lat / lng  : coordonnées (clic droit sur Google Maps > copier les coordonnées)
+ *  - precision  : "pays" tant que le lieu exact n'est pas renseigné, sinon "site"
+ *  - color      : couleur du point sur le globe
  */
 window.ARTHROPSIDA_VIDEOS = [
   {
-    id: "tanzanie-1",
-    title: "Tanzanie — titre de la vidéo à compléter",
+    id: "tanzanie",
+    title: "Tanzanie",
+    flag: "🇹🇿",
     country: "Tanzanie",
     place: "Lieu exact à préciser",
     lat: -6.37,
     lng: 34.89,
     precision: "pays",
-    group: "À classer",
-    youtubeId: "EsWlKMpgOBc",
+    color: "#ffb703",
     playlistId: "PLSM7SM0ijtnj-k3eOuIqJg4TWt25jWIPX"
+  },
+  {
+    id: "japon",
+    title: "Japon",
+    flag: "🇯🇵",
+    country: "Japon",
+    place: "Lieu exact à préciser",
+    lat: 36.2,
+    lng: 138.25,
+    precision: "pays",
+    color: "#ff6b9a",
+    playlistId: "PLSM7SM0ijtni_nz0cLS1cQHKN8LxcE56c"
+  },
+  {
+    id: "armenie",
+    title: "Arménie",
+    flag: "🇦🇲",
+    country: "Arménie",
+    place: "Lieu exact à préciser",
+    lat: 40.07,
+    lng: 45.04,
+    precision: "pays",
+    color: "#4cc9f0",
+    youtubeId: "80EXIaFK6V8",
+    playlistId: "PLSM7SM0ijtnilCMdbZ721XrMny4VqFIlv"
+  },
+  {
+    id: "suede",
+    title: "Suède",
+    flag: "🇸🇪",
+    country: "Suède",
+    place: "Lieu exact à préciser",
+    lat: 62.0,
+    lng: 15.0,
+    precision: "pays",
+    color: "#8cc63f",
+    youtubeId: "voxgRohZUew",
+    playlistId: "PLSM7SM0ijtnilCMdbZ721XrMny4VqFIlv"
   }
 ];
