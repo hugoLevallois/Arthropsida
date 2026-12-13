@@ -544,6 +544,7 @@ window.ARTHROPSIDA_TREE = ["Animalia", "Animaux", "R", [
       ["Aves", "Oiseaux", "C", [
         ["Accipitriformes", "Rapaces diurnes", "O", [
           ["Aquila chrysaetos", "Aigle royal", "S"],
+          ["Circus cyaneus", "Busard Saint-Martin", "S"],
           ["Gypaetus barbatus", "Gypaète barbu", "S"]
         ]],
         ["Falconiformes", "Faucons", "O", [
@@ -611,7 +612,8 @@ window.ARTHROPSIDA_TREE = ["Animalia", "Animaux", "R", [
         ]],
         ["Primates", "Primates", "O", [
           ["Cercopithecidae", "Singes de l'Ancien Monde", "F", [
-            ["Macaca fuscata", "Macaque japonais", "S"]
+            ["Macaca fuscata", "Macaque japonais", "S"],
+            ["Papio cynocephalus", "Babouin cynocéphale (babouin jaune)", "S"]
           ]],
           ["Hominidae", "Grands singes", "F", [
             ["Pan troglodytes", "Chimpanzé commun", "S"]
@@ -634,7 +636,8 @@ window.ARTHROPSIDA_TREE = ["Animalia", "Animaux", "R", [
             ["Hippopotamus amphibius", "Hippopotame", "S"]
           ]],
           ["Suidae", "Suidés", "F", [
-            ["Sus scrofa", "Sanglier", "S"]
+            ["Sus scrofa", "Sanglier", "S"],
+            ["Phacochoerus africanus", "Phacochère commun", "S"]
           ]]
         ]],
         ["Perissodactyla", "Périssodactyles", "O", [
@@ -664,6 +667,9 @@ window.ARTHROPSIDA_TREE = ["Animalia", "Animaux", "R", [
           ]],
           ["Castoridae", "Castors", "F", [
             ["Castor fiber", "Castor d'Eurasie", "S"]
+          ]],
+          ["Muridae", "Souris, rats et mulots", "F", [
+            ["Apodemus sylvaticus", "Mulot sylvestre", "S"]
           ]]
         ]],
         ["Cetacea", "Cétacés", "CL", [

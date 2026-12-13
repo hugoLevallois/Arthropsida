@@ -10,6 +10,23 @@
  * restreinte à la chaîne Arthropsida), donc rien n'est cassé en attendant.
  */
 window.ARTHROPSIDA_TREE_LINKS = {
+  // Insectes (ordres)
+  "Lepidoptera": {
+    youtubeId: "9C76xlrMh1w",
+    playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6"
+  },
+  "Coleoptera": { youtubeId: "qcHbNGHZk1c" },
+  "Diptera": { youtubeId: "BVYoDwBVDss" },
+
+  // Oiseaux
+  "Circus cyaneus": { youtubeId: "Py60Em9S3QM" },
+
+  // Mammifères
+  "Phacochoerus africanus": { youtubeId: "ahEh7Kd_QVE" },
+  "Macaca fuscata": { youtubeId: "MQkJ-VsQef8" },
+  "Papio cynocephalus": { youtubeId: "9iJHm-GO4j8" },
+  "Apodemus sylvaticus": { youtubeId: "Y6k12gV_qd8" },
+
   // Vidéo « Chercher la panthère de Perse » (Arménie)
   "Panthera pardus saxicolor": {
     youtubeId: "80EXIaFK6V8",
