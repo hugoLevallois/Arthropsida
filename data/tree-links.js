@@ -385,5 +385,21 @@ window.ARTHROPSIDA_TREE_LINKS = {
   "Mergus merganser": { youtubeId: "zEuoDfQ21bs" },
   "Netta rufina": { youtubeId: "51XqzfA8NC4" },
   "Luscinia svecica": { youtubeId: "CxS4gwLEq0s" },
-  "Chlidonias hybrida": { youtubeId: "iSXb1ZJqu-o" }
+  "Chlidonias hybrida": { youtubeId: "iSXb1ZJqu-o" },
+
+  // Cnidaires
+  "Cnidaria": { playlistId: "PLKbUUW6CaqSs" },
+  "Medusozoa": { youtubeId: "Gw1YH3D3ers", playlistId: "PLKbUUW6CaqSs" },
+  "Anthozoa": { youtubeId: "Y_B0vOgkNy8", playlistId: "PLKbUUW6CaqSs" },
+
+  // Annélides
+  "Annelida": { playlistId: "PLSM7SM0ijtnjiBinlO83YG1ET7_hxYGMB" },
+  "Polychaeta": { youtubeId: "Z74bCzJpN6w", playlistId: "PLSM7SM0ijtnjiBinlO83YG1ET7_hxYGMB" },
+  "Clitellata": { youtubeId: "jouGk2db9Bg", playlistId: "PLSM7SM0ijtnjiBinlO83YG1ET7_hxYGMB" },
+
+  // Mollusques
+  "Mollusca": { playlistId: "PLSM7SM0ijtni6aTDEAsRkmB1sxbvZ_RVA" },
+  "Bivalvia": { youtubeId: "Bx7_LVz_cC8", playlistId: "PLSM7SM0ijtni6aTDEAsRkmB1sxbvZ_RVA" },
+  "Gastropoda": { youtubeId: "VaSBwcWPfe4", playlistId: "PLSM7SM0ijtni6aTDEAsRkmB1sxbvZ_RVA" },
+  "Cephalopoda": { youtubeId: "ZVl0lPL3ELs", playlistId: "PLSM7SM0ijtni6aTDEAsRkmB1sxbvZ_RVA" }
 };

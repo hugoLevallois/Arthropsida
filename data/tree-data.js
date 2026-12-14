@@ -18,36 +18,38 @@ window.ARTHROPSIDA_TREE = ["Animalia", "Animaux", "R", [
     ["Hexactinellida", "Éponges de verre", "C"]
   ]],
   ["Cnidaria", "Cnidaires", "E", [
-    ["Scyphozoa", "Méduses vraies", "C", [
-      ["Semaeostomeae", "Sémaéostomes", "O", [
-        ["Aurelia aurita", "Aurélie (méduse lune)", "S"],
-        ["Pelagia noctiluca", "Pélagie lumineuse", "S"],
-        ["Cyanea capillata", "Cyanée à crinière de lion", "S"]
+    ["Medusozoa", "Médusozoaires", "SE", [
+      ["Scyphozoa", "Méduses vraies", "C", [
+        ["Semaeostomeae", "Sémaéostomes", "O", [
+          ["Aurelia aurita", "Aurélie (méduse lune)", "S"],
+          ["Pelagia noctiluca", "Pélagie lumineuse", "S"],
+          ["Cyanea capillata", "Cyanée à crinière de lion", "S"]
+        ]],
+        ["Rhizostomeae", "Rhizostomes", "O", [
+          ["Rhizostoma pulmo", "Méduse chou-fleur", "S"],
+          ["Cotylorhiza tuberculata", "Méduse œuf au plat", "S"]
+        ]],
+        ["Coronatae", "Méduses couronnées", "O"]
       ]],
-      ["Rhizostomeae", "Rhizostomes", "O", [
-        ["Rhizostoma pulmo", "Méduse chou-fleur", "S"],
-        ["Cotylorhiza tuberculata", "Méduse œuf au plat", "S"]
+      ["Cubozoa", "Cuboméduses", "C", [
+        ["Chirodropida", "Chirodropides", "O", [
+          ["Chironex fleckeri", "Guêpe de mer", "S"]
+        ]],
+        ["Carybdeida", "Carybdéides", "O"]
       ]],
-      ["Coronatae", "Méduses couronnées", "O"]
+      ["Hydrozoa", "Hydrozoaires", "C", [
+        ["Anthoathecata", "Anthoathécates", "O", [
+          ["Velella velella", "Vélelle", "S"],
+          ["Hydra", "Hydres d'eau douce", "G"]
+        ]],
+        ["Siphonophorae", "Siphonophores", "O", [
+          ["Physalia physalis", "Galère portugaise", "S"]
+        ]],
+        ["Leptothecata", "Leptothécates", "O"]
+      ]],
+      ["Staurozoa", "Méduses à pédoncule", "C"]
     ]],
-    ["Cubozoa", "Cuboméduses", "C", [
-      ["Chirodropida", "Chirodropides", "O", [
-        ["Chironex fleckeri", "Guêpe de mer", "S"]
-      ]],
-      ["Carybdeida", "Carybdéides", "O"]
-    ]],
-    ["Hydrozoa", "Hydrozoaires", "C", [
-      ["Anthoathecata", "Anthoathécates", "O", [
-        ["Velella velella", "Vélelle", "S"],
-        ["Hydra", "Hydres d'eau douce", "G"]
-      ]],
-      ["Siphonophorae", "Siphonophores", "O", [
-        ["Physalia physalis", "Galère portugaise", "S"]
-      ]],
-      ["Leptothecata", "Leptothécates", "O"]
-    ]],
-    ["Staurozoa", "Méduses à pédoncule", "C"],
-    ["Anthozoa", "Anthozoaires (coraux et anémones)", "C", [
+    ["Anthozoa", "Anthozoaires (coraux et anémones)", "SE", [
       ["Actiniaria", "Anémones de mer", "O"],
       ["Scleractinia", "Coraux durs", "O"],
       ["Alcyonacea", "Coraux mous", "O"]
