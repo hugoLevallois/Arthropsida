@@ -203,3 +203,85 @@ window.ARTHROPSIDA_VIDEOS = [
     ]
   }
 ];
+
+/*
+ * Ascensions (vignette "Ascension" du globe) : un point par sommet / massif.
+ * Même format qu'une destination sans "spots" : youtubeId + playlistId, lat / lng, zoom, color, cc.
+ *  - precision : "site" (sommet précis) ou "zone" (massif / itinéraire, position approximative)
+ *  - labelDx   : décalage horizontal de l'étiquette (px) pour séparer deux points proches
+ */
+const ASCENT_PLAYLIST = "PLSM7SM0ijtnhd7n2Qtm66mHs0v3VObPis";
+window.ARTHROPSIDA_ASCENTS = [
+  {
+    id: "asc-aragats",
+    title: "Mont Aragats",
+    cc: "am",
+    country: "Arménie",
+    place: "Mont Aragats · 4 090 m",
+    lat: 40.53,
+    lng: 44.2,
+    precision: "site",
+    color: "#4cc9f0",
+    zoom: 0.35,
+    youtubeId: "AXUsbf3RAS8",
+    playlistId: ASCENT_PLAYLIST
+  },
+  {
+    id: "asc-lengai",
+    title: "Ol Doinyo Lengaï",
+    cc: "tz",
+    country: "Tanzanie",
+    place: "Ol Doinyo Lengaï · 2 962 m",
+    lat: -2.76,
+    lng: 35.91,
+    precision: "site",
+    color: "#ffb703",
+    zoom: 0.35,
+    youtubeId: "Gc2u-mmstSI",
+    playlistId: ASCENT_PLAYLIST
+  },
+  {
+    id: "asc-pico",
+    title: "Pico",
+    cc: "pt",
+    country: "Portugal",
+    place: "Île de Pico, Açores · 2 351 m",
+    lat: 38.47,
+    lng: -28.4,
+    precision: "site",
+    color: "#2ec4b6",
+    zoom: 0.25,
+    youtubeId: "3BeIaQ_ukmU",
+    playlistId: ASCENT_PLAYLIST
+  },
+  {
+    id: "asc-jura",
+    title: "Haute Chaîne du Jura",
+    cc: "fr",
+    country: "France",
+    place: "Réserve naturelle nationale de la Haute Chaîne du Jura",
+    lat: 46.3,
+    lng: 5.95,
+    precision: "zone",
+    color: "#8cc63f",
+    zoom: 0.3,
+    labelDx: -70,
+    youtubeId: "wqOBzaQBDAs",
+    playlistId: ASCENT_PLAYLIST
+  },
+  {
+    id: "asc-gr54",
+    title: "GR54",
+    cc: "fr",
+    country: "France",
+    place: "GR54 · Tour de l'Oisans et des Écrins",
+    lat: 44.95,
+    lng: 6.2,
+    precision: "zone",
+    color: "#ff6b9a",
+    zoom: 0.35,
+    labelDx: 55,
+    youtubeId: "M-9nu5Bh-WM",
+    playlistId: ASCENT_PLAYLIST
+  }
+];
