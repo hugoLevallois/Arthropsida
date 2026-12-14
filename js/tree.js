@@ -410,7 +410,11 @@
     if (e.pointerType !== "mouse") { hover = null; tip.style.display = "none"; }
     if (wasClick) {
       const n = hitTest(e.clientX, e.clientY);
-      if (n) selectNode(n);
+      if (n) {
+        // Reclic sur le groupe déjà sélectionné et ouvert : on replie sa branche.
+        if (n === selected && n !== root && n.kids.length && !n.collapsed) foldBranch(n);
+        else selectNode(n);
+      }
     }
     if (pointers.size === 0) down = null;
   }
@@ -443,6 +447,17 @@
       layout();
     }
     setPanel(true);
+    focusNode(n);
+    renderPanel(n);
+  }
+
+  // Replie un groupe et tous ses sous-groupes : il redevient un simple nœud (le parent reste ouvert).
+  function foldBranch(n) {
+    (function fold(m) {
+      m.collapsed = true;
+      m.kids.forEach(fold);
+    })(n);
+    layout();
     focusNode(n);
     renderPanel(n);
   }
@@ -558,7 +573,11 @@
       toggle.type = "button";
       toggle.style.marginTop = "0.9rem";
       toggle.addEventListener("click", () => {
-        n.collapsed = !n.collapsed;
+        if (!n.collapsed) {
+          foldBranch(n);
+          return;
+        }
+        n.collapsed = false;
         layout();
         focusNode(n);
         renderPanel(n);
@@ -641,11 +660,6 @@
     root.collapsed = false;
     selected = null;
     setPanel(false);
-    layout();
-    fit(vis);
-  });
-  document.getElementById("expand").addEventListener("click", () => {
-    all.forEach((n) => (n.collapsed = false));
     layout();
     fit(vis);
   });
