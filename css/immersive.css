@@ -165,6 +165,40 @@ body.immersive a { color: #8fe3ff; }
   background: rgba(255, 255, 255, 0.07); border: 1px dashed rgba(255, 255, 255, 0.28);
 }
 
+/* Vignettes de mode du globe (haut gauche) : Expédition / Ascension */
+.mode-switch {
+  position: fixed; z-index: 75; top: 84px; left: 16px; display: grid; gap: 0.6rem; width: 230px;
+}
+.mode-card {
+  display: flex; align-items: center; gap: 0.7rem; width: 100%; text-align: left; cursor: pointer;
+  color: #fff; padding: 0.45rem 0.8rem 0.45rem 0.45rem; border-radius: 16px;
+  background: rgba(8, 18, 40, 0.66); border: 2px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42); font-family: var(--sans);
+  transition: transform 0.15s, border-color 0.2s, background 0.2s;
+}
+.mode-card:hover { transform: translateX(3px); background: rgba(20, 40, 80, 0.72); }
+.mode-card.active { border-color: #8fe3ff; background: rgba(76, 201, 240, 0.2); }
+.mode-card.asc.active { border-color: #ffb703; background: rgba(255, 183, 3, 0.18); }
+.mode-thumb {
+  flex: none; width: 64px; height: 64px; border-radius: 12px; position: relative; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3); background-size: 260%; background-repeat: no-repeat;
+}
+/* Expédition : miniature de la carte du globe (Europe / Afrique) */
+.mode-card.exp .mode-thumb {
+  background-image: url("../assets/globe/earth-blue-marble.jpg"); background-position: 52% 36%;
+}
+/* Ascension : miniature du relief, avec un sommet */
+.mode-card.asc .mode-thumb {
+  background-image: url("../assets/globe/earth-topology.png"); background-position: 55% 38%;
+}
+.mode-card.asc .mode-thumb::after {
+  content: "⛰️"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.7rem;
+  background: rgba(5, 11, 26, 0.35); text-shadow: 0 2px 6px #000;
+}
+.mode-text strong { display: block; font: 700 1.2rem var(--head); line-height: 1.1; }
+.mode-text small { display: block; margin-top: 0.1rem; font-size: 0.8rem; color: #b4c6dc; }
+
 @media (max-width: 860px) {
   .panel {
     top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 48vh;
@@ -172,6 +206,11 @@ body.immersive a { color: #8fe3ff; }
   .panel.hidden { transform: translateY(110%); }
   .panel-open { top: auto; bottom: 12px; right: 12px; }
   .tree-tools { top: 74px; left: 8px; right: 8px; width: auto; }
+  .mode-switch { top: 74px; left: 8px; width: auto; grid-auto-flow: column; gap: 0.4rem; }
+  .mode-card { padding: 0.3rem 0.6rem 0.3rem 0.3rem; gap: 0.45rem; }
+  .mode-thumb { width: 38px; height: 38px; }
+  .mode-text strong { font-size: 1rem; }
+  .mode-text small { display: none; }
   .float-nav { top: 8px; }
   .corner-hint { display: none; }
 }
