@@ -90,10 +90,14 @@ body.immersive a { color: #8fe3ff; }
 .geo-label {
   display: flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.65rem; border-radius: 999px;
   background: rgba(8, 18, 40, 0.7); border: 2px solid var(--c, #ffb703); color: #fff;
-  font: 800 0.95rem var(--sans); white-space: nowrap; cursor: pointer; transform: translate(-50%, -150%);
+  font: 800 0.95rem var(--sans); white-space: nowrap; cursor: pointer;
+  transform: translate(calc(-50% + var(--dx, 0px)), -150%);
   transition: opacity 0.2s; backdrop-filter: blur(4px);
 }
 .geo-label .flag-img { margin: 0; }
+/* Étiquette d'une subdivision (île, région...) : plus discrète que celle d'une destination */
+.geo-label.sub { padding: 0.12rem 0.55rem; font-size: 0.82rem; border-width: 1.5px; }
+.geo-label.sub .flag-img { height: 0.9rem; }
 .corner-hint {
   position: fixed; z-index: 3; left: 18px; bottom: 16px; color: rgba(255, 255, 255, 0.75);
   font-size: 0.92rem; text-shadow: 0 1px 4px #000; pointer-events: none;
