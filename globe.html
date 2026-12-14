@@ -17,11 +17,23 @@
   <div class="globe-vignette"></div>
   <div class="corner-hint">Faites glisser pour tourner · molette pour zoomer · cliquez sur un point</div>
 
+  <!-- Vignettes de mode (en haut à gauche) : Expédition / Ascension -->
+  <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Choisir une carte">
+    <button class="mode-card exp active" type="button" role="tab" aria-selected="true" data-mode="expedition">
+      <span class="mode-thumb"></span>
+      <span class="mode-text"><strong>Expédition</strong><small>Où a-t-on filmé ?</small></span>
+    </button>
+    <button class="mode-card asc" type="button" role="tab" aria-selected="false" data-mode="ascension">
+      <span class="mode-thumb"></span>
+      <span class="mode-text"><strong>Ascension</strong><small>Les sommets gravis</small></span>
+    </button>
+  </div>
+
   <button class="panel-open" id="panelOpen" type="button">🌍 Destinations</button>
   <aside class="panel glass" id="panel">
     <button class="panel-close" id="panelClose" type="button" aria-label="Fermer le panneau">✕</button>
-    <h3>Où a-t-on filmé ?</h3>
-    <p class="hint">Choisissez une destination dans la liste ou sur le globe.</p>
+    <h3 id="panelTitle">Où a-t-on filmé ?</h3>
+    <p class="hint" id="panelHint">Choisissez une destination dans la liste ou sur le globe.</p>
     <div id="detail"></div>
     <ul class="list" id="list"></ul>
   </aside>
