@@ -34,7 +34,7 @@ window.ARTHROPSIDA_VIDEOS = [
     title: "Japon",
     cc: "jp",
     country: "Japon",
-    place: "Tokyo · Hokkaido · Okinawa",
+    place: "Honshū · Hokkaido · Okinawa",
     lat: 36.2,
     lng: 138.25,
     precision: "pays",
@@ -44,8 +44,8 @@ window.ARTHROPSIDA_VIDEOS = [
     spots: [
       {
         id: "japon-tokyo",
-        title: "Tokyo",
-        place: "Tokyo",
+        title: "Honshū",
+        place: "Honshū",
         lat: 35.68,
         lng: 139.69,
         zoom: 0.3,
