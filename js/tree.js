@@ -450,30 +450,50 @@
     if (n.desc) nodes.push(el("p", n.desc + " groupe" + (n.desc > 1 ? "s" : "") + " ou espèce" + (n.desc > 1 ? "s" : "") + " dans cette branche", "meta"));
 
     // vidéo
-    const lk = LINKS[n.l];
-    const links = el("div", null, "links");
-    if (lk && (lk.youtubeId || lk.playlistId)) {
+    // une entrée = une vidéo ; un tableau = plusieurs vidéos
+    const vids = [].concat(LINKS[n.l] || []).filter((v) => v && (v.youtubeId || v.playlistId));
+    const embedOf = (lk) => {
       const base = "https://www.youtube-nocookie.com/embed/";
       const list = lk.playlistId ? "list=" + encodeURIComponent(lk.playlistId) : "";
-      const src = lk.youtubeId
+      return lk.youtubeId
         ? base + encodeURIComponent(lk.youtubeId) + (list ? "?" + list : "")
         : base + "videoseries?" + list;
+    };
+    const watchOf = (lk) => lk.youtubeId
+      ? "https://www.youtube.com/watch?v=" + encodeURIComponent(lk.youtubeId) + (lk.playlistId ? "&list=" + encodeURIComponent(lk.playlistId) : "")
+      : "https://www.youtube.com/playlist?list=" + encodeURIComponent(lk.playlistId);
+    const links = el("div", null, "links");
+    if (vids.length) {
       const frame = el("div", null, "video-embed");
       const iframe = document.createElement("iframe");
-      iframe.src = src;
+      iframe.src = embedOf(vids[0]);
       iframe.title = label(n);
       iframe.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
       iframe.allowFullscreen = true;
       frame.append(iframe);
       nodes.push(frame);
-      const watch = lk.youtubeId
-        ? "https://www.youtube.com/watch?v=" + encodeURIComponent(lk.youtubeId) + (lk.playlistId ? "&list=" + encodeURIComponent(lk.playlistId) : "")
-        : "https://www.youtube.com/playlist?list=" + encodeURIComponent(lk.playlistId);
-      links.append(link(watch, "▶ Voir sur YouTube", "primary"));
+      const watchLink = link(watchOf(vids[0]), "▶ Voir sur YouTube", "primary");
+      if (vids.length > 1) {
+        const tabs = el("div", null, "chips");
+        vids.forEach((v, i) => {
+          const b = el("button", v.title || "Vidéo " + (i + 1));
+          b.type = "button";
+          b.style.setProperty("--c", "#8fe3ff");
+          b.classList.toggle("sel", i === 0);
+          b.addEventListener("click", () => {
+            iframe.src = embedOf(v);
+            watchLink.href = watchOf(v);
+            tabs.querySelectorAll("button").forEach((x, j) => x.classList.toggle("sel", j === i));
+          });
+          tabs.append(b);
+        });
+        nodes.push(tabs);
+      }
+      links.append(watchLink);
     } else {
       nodes.push(el("div", "Pas encore de vidéo rattachée à ce groupe. Vous pouvez chercher sur la chaîne :", "no-video"));
     }
-    links.append(link(searchUrl(label(n)), "🔎 Chercher « " + label(n) + " » sur la chaîne", lk ? "" : "primary"));
+    links.append(link(searchUrl(label(n)), "🔎 Chercher « " + label(n) + " » sur la chaîne", vids.length ? "" : "primary"));
     if (n.fr && n.fr !== n.l) links.append(link(searchUrl(n.l), "🔎 " + n.l));
     links.append(link(CHANNEL, "La chaîne"));
     nodes.push(links);
