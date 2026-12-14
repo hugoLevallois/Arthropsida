@@ -154,6 +154,7 @@ body.immersive a { color: #8fe3ff; }
   background: rgba(255, 255, 255, 0.08); border: 2px solid var(--c, #8fe3ff);
 }
 .chips button:hover { background: rgba(255, 255, 255, 0.2); }
+.chips button.sel { background: rgba(143, 227, 255, 0.28); }
 .panel h4 { margin: 1rem 0 0.2rem; font: 800 0.95rem var(--sans); color: #fff; }
 .no-video {
   margin: 0.8rem 0; padding: 0.8rem 0.9rem; border-radius: 12px; font-size: 0.92rem; color: #cfe0f3;
