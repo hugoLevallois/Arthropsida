@@ -6,8 +6,9 @@
   const LINKS = window.ARTHROPSIDA_TREE_LINKS || {};
   const CHANNEL = "https://www.youtube.com/@arthropsida1997";
   const RANKS = {
-    R: "Règne", E: "Embranchement", SE: "Sous-embranchement", C: "Classe", CL: "Groupe",
-    O: "Ordre", F: "Famille", G: "Genre", S: "Espèce", SS: "Sous-espèce"
+    R: "Règne", E: "Embranchement", SE: "Sous-embranchement", C: "Classe", SC: "Sous-classe",
+    IC: "Infra-classe", CL: "Groupe", SO: "Super-ordre", O: "Ordre", IO: "Infra-ordre",
+    F: "Famille", G: "Genre", S: "Espèce", SS: "Sous-espèce"
   };
   const FONT = 'Nunito, system-ui, -apple-system, "Segoe UI", sans-serif';
 
