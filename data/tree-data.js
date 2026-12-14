@@ -2,8 +2,9 @@
  * Arbre du vivant — règne animal (sélection).
  * Chaque nœud : [nom scientifique, nom français, rang, [enfants]]
  *
- * Rangs : R règne · E embranchement · SE sous-embranchement · C classe · CL groupe
- *         O ordre · F famille · G genre · S espèce · SS sous-espèce
+ * Rangs : R règne · E embranchement · SE sous-embranchement · C classe · SC sous-classe
+ *         IC infra-classe · CL groupe · SO super-ordre · O ordre · IO infra-ordre
+ *         F famille · G genre · S espèce · SS sous-espèce
  *
  * Pour ajouter une espèce, insérez une ligne dans la famille voulue, par exemple :
  *   ["Mantis religiosa", "Mante religieuse", "S"],
@@ -243,21 +244,31 @@ window.ARTHROPSIDA_TREE = ["Animalia", "Animaux", "R", [
     ["Crustacea", "Crustacés", "SE", [
       ["Malacostraca", "Malacostracés", "C", [
         ["Decapoda", "Décapodes", "O", [
-          ["Carcinus maenas", "Crabe vert", "S"],
-          ["Homarus gammarus", "Homard européen", "S"],
-          ["Palaemon serratus", "Crevette bouquet", "S"],
-          ["Astacus astacus", "Écrevisse à pattes rouges", "S"],
-          ["Coenobita", "Cénobites", "G"],
-          ["Ocypode", "Ocypodes", "G"],
-          ["Pachygrapsus marmoratus", "Grapse marbré", "S"],
-          ["Necora puber", "Étrille", "S"],
-          ["Neocaridina davidi", "Crevette Red Cherry", "S"],
-          ["Porcellana platycheles", "Porcellane grise", "S"],
-          ["Pisa tetraodon", "Pise à quatre dents", "S"],
-          ["Birgus latro", "Crabe de cocotier", "S"],
-          ["Panulirus longipes", "Langouste diablotin", "S"],
-          ["Grapsus adscensionis", "Grapse atlantique", "S"],
-          ["Potamon ibericum", "Crabe bleu de Turquie", "S"]
+          ["Brachyura", "Crabes (brachyoures)", "IO", [
+            ["Carcinus maenas", "Crabe vert", "S"],
+            ["Ocypode", "Ocypodes", "G"],
+            ["Pachygrapsus marmoratus", "Grapse marbré", "S"],
+            ["Necora puber", "Étrille", "S"],
+            ["Pisa tetraodon", "Pise à quatre dents", "S"],
+            ["Grapsus adscensionis", "Grapse atlantique", "S"],
+            ["Potamon ibericum", "Crabe bleu de Turquie", "S"]
+          ]],
+          ["Anomura", "Anomoures (bernard-l'ermite, porcellanes…)", "IO", [
+            ["Coenobita", "Cénobites", "G"],
+            ["Porcellana platycheles", "Porcellane grise", "S"],
+            ["Birgus latro", "Crabe de cocotier", "S"]
+          ]],
+          ["Caridea", "Crevettes (carides)", "IO", [
+            ["Palaemon serratus", "Crevette bouquet", "S"],
+            ["Neocaridina davidi", "Crevette Red Cherry", "S"]
+          ]],
+          ["Astacidea", "Homards et écrevisses", "IO", [
+            ["Homarus gammarus", "Homard européen", "S"],
+            ["Astacus astacus", "Écrevisse à pattes rouges", "S"]
+          ]],
+          ["Achelata", "Langoustes", "IO", [
+            ["Panulirus longipes", "Langouste diablotin", "S"]
+          ]]
         ]],
         ["Isopoda", "Isopodes (cloportes)", "O", [
           ["Porcellio scaber", "Cloporte commun", "S"],
@@ -764,43 +775,71 @@ window.ARTHROPSIDA_TREE = ["Animalia", "Animaux", "R", [
           ["Asio flammeus", "Hibou des marais", "S"]
         ]],
         ["Passeriformes", "Passereaux", "O", [
-          ["Parus major", "Mésange charbonnière", "S"],
-          ["Erithacus rubecula", "Rougegorge familier", "S"],
-          ["Corvus corax", "Grand corbeau", "S"],
-          ["Nectariniidae", "Souimangas", "F"],
-          ["Pica pica", "Pie bavarde", "S"],
-          ["Passer domesticus", "Moineau domestique", "S"],
-          ["Turdus merula", "Merle noir", "S"],
-          ["Phoenicurus ochruros", "Rougequeue noir", "S"],
-          ["Turdus philomelos", "Grive musicienne", "S"],
-          ["Tichodroma muraria", "Tichodrome échelette", "S"],
-          ["Carduelis carduelis", "Chardonneret élégant", "S"],
-          ["Motacilla alba", "Bergeronnette grise", "S"],
-          ["Sturnus vulgaris", "Étourneau sansonnet", "S"],
-          ["Turdus pilaris", "Grive litorne", "S"],
-          ["Corvus cornix", "Corneille mantelée", "S"],
-          ["Turdus viscivorus", "Grive draine", "S"],
-          ["Pyrrhocorax pyrrhocorax", "Crave à bec rouge", "S"],
-          ["Saxicola rubicola", "Tarier pâtre", "S"],
-          ["Spodiopsar cineraceus", "Étourneau gris", "S"],
-          ["Cyanopica cyanus", "Pie-bleue à calotte noire", "S"],
-          ["Tarsiger cyanurus", "Rossignol à flancs roux", "S"],
-          ["Cinclus pallasii", "Cincle de Pallas", "S"],
-          ["Monticola solitarius", "Monticole merle bleu", "S"],
-          ["Corvus macrorhynchos", "Corbeau à gros bec", "S"],
-          ["Lamprotornis chalybaeus", "Choucador à oreillons bleus", "S"],
-          ["Lamprotornis superbus", "Choucador superbe", "S"],
-          ["Cichladusa guttata", "Cichladuse tachetée", "S"],
-          ["Corvus albus", "Corbeau pie", "S"],
-          ["Cecropis abyssinica", "Hirondelle striée", "S"],
-          ["Plocepasser mahali", "Mahali à sourcils blancs", "S"],
-          ["Lanius cabanisi", "Pie-grièche à longue queue", "S"],
-          ["Buphagus erythrorhynchus", "Piquebœuf à bec rouge", "S"],
-          ["Buphagus africanus", "Piquebœuf à bec jaune", "S"],
-          ["Ploceus bicolor", "Tisserin à deux couleurs", "S"],
-          ["Pyrrhula murina", "Bouvreuil des Açores", "S"],
-          ["Fringilla moreletti", "Pinson des Açores", "S"],
-          ["Luscinia svecica", "Gorgebleue à miroir", "S"]
+          ["Corvidae", "Corvidés (corbeaux, pies, craves)", "F", [
+            ["Corvus corax", "Grand corbeau", "S"],
+            ["Pica pica", "Pie bavarde", "S"],
+            ["Corvus cornix", "Corneille mantelée", "S"],
+            ["Pyrrhocorax pyrrhocorax", "Crave à bec rouge", "S"],
+            ["Cyanopica cyanus", "Pie-bleue à calotte noire", "S"],
+            ["Corvus macrorhynchos", "Corbeau à gros bec", "S"],
+            ["Corvus albus", "Corbeau pie", "S"]
+          ]],
+          ["Turdidae", "Turdidés (grives et merles)", "F", [
+            ["Turdus merula", "Merle noir", "S"],
+            ["Turdus philomelos", "Grive musicienne", "S"],
+            ["Turdus pilaris", "Grive litorne", "S"],
+            ["Turdus viscivorus", "Grive draine", "S"]
+          ]],
+          ["Muscicapidae", "Muscicapidés (rougequeues, rossignols, gobemouches)", "F", [
+            ["Erithacus rubecula", "Rougegorge familier", "S"],
+            ["Phoenicurus ochruros", "Rougequeue noir", "S"],
+            ["Saxicola rubicola", "Tarier pâtre", "S"],
+            ["Tarsiger cyanurus", "Rossignol à flancs roux", "S"],
+            ["Monticola solitarius", "Monticole merle bleu", "S"],
+            ["Cichladusa guttata", "Cichladuse tachetée", "S"],
+            ["Luscinia svecica", "Gorgebleue à miroir", "S"]
+          ]],
+          ["Paridae", "Mésanges", "F", [
+            ["Parus major", "Mésange charbonnière", "S"]
+          ]],
+          ["Passeridae", "Moineaux", "F", [
+            ["Passer domesticus", "Moineau domestique", "S"]
+          ]],
+          ["Fringillidae", "Fringillidés (pinsons, chardonnerets, bouvreuils)", "F", [
+            ["Carduelis carduelis", "Chardonneret élégant", "S"],
+            ["Pyrrhula murina", "Bouvreuil des Açores", "S"],
+            ["Fringilla moreletti", "Pinson des Açores", "S"]
+          ]],
+          ["Motacillidae", "Bergeronnettes et pipits", "F", [
+            ["Motacilla alba", "Bergeronnette grise", "S"]
+          ]],
+          ["Sturnidae", "Étourneaux", "F", [
+            ["Sturnus vulgaris", "Étourneau sansonnet", "S"],
+            ["Spodiopsar cineraceus", "Étourneau gris", "S"],
+            ["Lamprotornis chalybaeus", "Choucador à oreillons bleus", "S"],
+            ["Lamprotornis superbus", "Choucador superbe", "S"]
+          ]],
+          ["Buphagidae", "Piquebœufs", "F", [
+            ["Buphagus erythrorhynchus", "Piquebœuf à bec rouge", "S"],
+            ["Buphagus africanus", "Piquebœuf à bec jaune", "S"]
+          ]],
+          ["Ploceidae", "Tisserins", "F", [
+            ["Plocepasser mahali", "Mahali à sourcils blancs", "S"],
+            ["Ploceus bicolor", "Tisserin à deux couleurs", "S"]
+          ]],
+          ["Hirundinidae", "Hirondelles", "F", [
+            ["Cecropis abyssinica", "Hirondelle striée", "S"]
+          ]],
+          ["Laniidae", "Pies-grièches", "F", [
+            ["Lanius cabanisi", "Pie-grièche à longue queue", "S"]
+          ]],
+          ["Cinclidae", "Cincles", "F", [
+            ["Cinclus pallasii", "Cincle de Pallas", "S"]
+          ]],
+          ["Tichodromadidae", "Tichodromes", "F", [
+            ["Tichodroma muraria", "Tichodrome échelette", "S"]
+          ]],
+          ["Nectariniidae", "Souimangas", "F"]
         ]],
         ["Coraciiformes", "Martins-pêcheurs et apparentés", "O", [
           ["Alcedo atthis", "Martin-pêcheur d'Europe", "S"],
@@ -914,170 +953,184 @@ window.ARTHROPSIDA_TREE = ["Animalia", "Animaux", "R", [
         ]]
       ]],
       ["Mammalia", "Mammifères", "C", [
-        ["Carnivora", "Carnivores", "O", [
-          ["Felidae", "Félins", "F", [
-            ["Panthera leo", "Lion", "S"],
-            ["Panthera pardus", "Léopard", "S", [
-              ["Panthera pardus saxicolor", "Panthère de Perse", "SS"],
-              ["Panthera pardus pardus", "Léopard d'Afrique", "SS"]
+        ["Prototheria", "Protothériens", "SC", [
+          ["Monotremata", "Monotrèmes", "O", [
+            ["Ornithorhynchus anatinus", "Ornithorynque", "S"]
+          ]]
+        ]],
+        ["Theria", "Thériens", "SC", [
+          ["Placentalia", "Placentaires", "IC", [
+            ["Laurasiatheria", "Laurasiathériens", "SO", [
+              ["Carnivora", "Carnivores", "O", [
+                ["Felidae", "Félins", "F", [
+                  ["Panthera leo", "Lion", "S"],
+                  ["Panthera pardus", "Léopard", "S", [
+                    ["Panthera pardus saxicolor", "Panthère de Perse", "SS"],
+                    ["Panthera pardus pardus", "Léopard d'Afrique", "SS"]
+                  ]],
+                  ["Acinonyx jubatus", "Guépard", "S"],
+                  ["Lynx lynx", "Lynx boréal", "S"],
+                  ["Felis silvestris", "Chat sauvage", "S", [
+                    ["Felis silvestris catus", "Chat domestique", "SS"]
+                  ]],
+                  ["Prionailurus bengalensis", "Chat-léopard", "S", [
+                    ["Prionailurus bengalensis iriomotensis", "Chat d'Iriomote", "SS"]
+                  ]]
+                ]],
+                ["Canidae", "Canidés", "F", [
+                  ["Canis lupus", "Loup gris", "S"],
+                  ["Vulpes vulpes", "Renard roux", "S", [
+                    ["Vulpes vulpes schrencki", "Renard roux d'Hokkaidō", "SS"]
+                  ]],
+                  ["Nyctereutes procyonoides", "Chien viverrin (tanuki)", "S"]
+                ]],
+                ["Ursidae", "Ours", "F", [
+                  ["Ursus arctos", "Ours brun", "S"]
+                ]],
+                ["Hyaenidae", "Hyènes", "F", [
+                  ["Crocuta crocuta", "Hyène tachetée", "S"]
+                ]],
+                ["Mustelidae", "Mustélidés", "F", [
+                  ["Meles meles", "Blaireau européen", "S"],
+                  ["Lutra lutra", "Loutre d'Europe", "S"],
+                  ["Meles anakuma", "Blaireau japonais", "S"],
+                  ["Mustela itatsi", "Putois du Japon", "S"]
+                ]],
+                ["Phocidae", "Phoques", "F", [
+                  ["Phoca vitulina", "Phoque veau marin", "S"]
+                ]]
+              ]],
+              ["Artiodactyla", "Artiodactyles", "O", [
+                ["Giraffidae", "Girafidés", "F", [
+                  ["Giraffa camelopardalis", "Girafe", "S"],
+                  ["Giraffa tippelskirchi", "Girafe masaï", "S"]
+                ]],
+                ["Cervidae", "Cervidés", "F", [
+                  ["Cervus elaphus", "Cerf élaphe", "S"],
+                  ["Alces alces", "Élan", "S"],
+                  ["Cervus nippon", "Cerf sika", "S"],
+                  ["Capreolus capreolus", "Chevreuil", "S"]
+                ]],
+                ["Bovidae", "Bovidés", "F", [
+                  ["Capra ibex", "Bouquetin des Alpes", "S"],
+                  ["Syncerus caffer", "Buffle d'Afrique", "S", [
+                    ["Syncerus caffer caffer", "Buffle du Cap", "SS"]
+                  ]],
+                  ["Connochaetes taurinus", "Gnou bleu", "S", [
+                    ["Connochaetes taurinus johnstoni", "", "SS"]
+                  ]],
+                  ["Rupicapra rupicapra", "Chamois", "S"],
+                  ["Neotragus moschatus", "Antilope musquée", "S"],
+                  ["Aepyceros melampus", "Impala", "S"],
+                  ["Capra aegagrus", "Chèvre sauvage", "S"]
+                ]],
+                ["Hippopotamidae", "Hippopotames", "F", [
+                  ["Hippopotamus amphibius", "Hippopotame", "S"]
+                ]],
+                ["Suidae", "Suidés", "F", [
+                  ["Sus scrofa", "Sanglier", "S"],
+                  ["Phacochoerus africanus", "Phacochère commun", "S"]
+                ]]
+              ]],
+              ["Perissodactyla", "Périssodactyles", "O", [
+                ["Equidae", "Équidés", "F", [
+                  ["Equus quagga", "Zèbre de plaine", "S", [
+                    ["Equus quagga crawshayi", "Zèbre de Crawshay", "SS"]
+                  ]],
+                  ["Equus caballus", "Cheval Henson", "S"]
+                ]],
+                ["Rhinocerotidae", "Rhinocéros", "F", [
+                  ["Diceros bicornis", "Rhinocéros noir", "S"]
+                ]]
+              ]],
+              ["Chiroptera", "Chauves-souris", "O", [
+                ["Rhinolophidae", "Rhinolophes", "F", [
+                  ["Rhinolophus ferrumequinum", "Grand rhinolophe", "S"]
+                ]],
+                ["Vespertilionidae", "Vespertilionidés", "F", [
+                  ["Pipistrellus pipistrellus", "Pipistrelle commune", "S"]
+                ]],
+                ["Pteropodidae", "Roussettes", "F", [
+                  ["Pteropus dasymallus", "Roussette des Ryūkyū", "S"]
+                ]]
+              ]],
+              ["Cetacea", "Cétacés", "CL", [
+                ["Delphinidae", "Dauphins", "F", [
+                  ["Delphinus delphis", "Dauphin commun", "S"],
+                  ["Orcinus orca", "Orque", "S"]
+                ]],
+                ["Balaenopteridae", "Rorquals", "F", [
+                  ["Megaptera novaeangliae", "Baleine à bosse", "S"]
+                ]],
+                ["Physeteridae", "Cachalots", "F", [
+                  ["Physeter macrocephalus", "Grand cachalot", "S"]
+                ]]
+              ]],
+              ["Eulipotyphla", "Hérissons, taupes et musaraignes", "O", [
+                ["Erinaceus europaeus", "Hérisson d'Europe", "S"],
+                ["Suncus murinus", "Pachyure musquée", "S"]
+              ]]
             ]],
-            ["Acinonyx jubatus", "Guépard", "S"],
-            ["Lynx lynx", "Lynx boréal", "S"],
-            ["Felis silvestris", "Chat sauvage", "S", [
-              ["Felis silvestris catus", "Chat domestique", "SS"]
+            ["Euarchontoglires", "", "SO", [
+              ["Primates", "Primates", "O", [
+                ["Cercopithecidae", "Singes de l'Ancien Monde", "F", [
+                  ["Macaca fuscata", "Macaque japonais", "S"],
+                  ["Papio cynocephalus", "Babouin cynocéphale (babouin jaune)", "S"],
+                  ["Chlorocebus pygerythrus", "Vervet", "S"],
+                  ["Cercopithecus mitis", "Singe bleu", "S"],
+                  ["Piliocolobus kirkii", "Colobe roux de Zanzibar", "S"]
+                ]],
+                ["Hominidae", "Grands singes", "F", [
+                  ["Pan troglodytes", "Chimpanzé commun", "S"]
+                ]],
+                ["Cebidae", "Singes d'Amérique (singes-écureuils, capucins)", "F", [
+                  ["Saimiri sciureus", "Singe-écureuil commun", "S"]
+                ]],
+                ["Galagidae", "Galagidés", "F", [
+                  ["Galago", "Galagos", "G"]
+                ]]
+              ]],
+              ["Rodentia", "Rongeurs", "O", [
+                ["Sciuridae", "Écureuils", "F", [
+                  ["Sciurus vulgaris", "Écureuil roux", "S"],
+                  ["Sciurus carolinensis", "Écureuil gris", "S"],
+                  ["Marmota marmota", "Marmotte des Alpes", "S"]
+                ]],
+                ["Castoridae", "Castors", "F", [
+                  ["Castor fiber", "Castor d'Eurasie", "S"]
+                ]],
+                ["Muridae", "Souris, rats et mulots", "F", [
+                  ["Apodemus sylvaticus", "Mulot sylvestre", "S"]
+                ]],
+                ["Cricetidae", "Campagnols, rats musqués et hamsters", "F", [
+                  ["Ondatra zibethicus", "Rat musqué", "S"],
+                  ["Myodes glareolus", "Campagnol roussâtre", "S"]
+                ]],
+                ["Echimyidae", "Ragondins et rats épineux", "F", [
+                  ["Myocastor coypus", "Ragondin", "S"]
+                ]]
+              ]],
+              ["Lagomorpha", "Lagomorphes (lièvres et lapins)", "O", [
+                ["Oryctolagus cuniculus", "Lapin de garenne", "S"],
+                ["Lepus europaeus", "Lièvre d'Europe", "S"]
+              ]]
             ]],
-            ["Prionailurus bengalensis", "Chat-léopard", "S", [
-              ["Prionailurus bengalensis iriomotensis", "Chat d'Iriomote", "SS"]
-            ]]
-          ]],
-          ["Canidae", "Canidés", "F", [
-            ["Canis lupus", "Loup gris", "S"],
-            ["Vulpes vulpes", "Renard roux", "S", [
-              ["Vulpes vulpes schrencki", "Renard roux d'Hokkaidō", "SS"]
+            ["Afrotheria", "Afrothériens", "SO", [
+              ["Proboscidea", "Proboscidiens", "O", [
+                ["Elephantidae", "Éléphants", "F", [
+                  ["Loxodonta africana", "Éléphant de savane d'Afrique", "S"]
+                ]]
+              ]],
+              ["Hyracoidea", "Damans", "O", [
+                ["Procavia capensis", "Daman du Cap", "S"]
+              ]],
+              ["Macroscelidea", "Macroscélides (sengis)", "O", [
+                ["Rhynchocyon petersi", "Macroscélide de Peters", "S"]
+              ]]
             ]],
-            ["Nyctereutes procyonoides", "Chien viverrin (tanuki)", "S"]
+            ["Xenarthra", "Xénarthres", "SO"]
           ]],
-          ["Ursidae", "Ours", "F", [
-            ["Ursus arctos", "Ours brun", "S"]
-          ]],
-          ["Hyaenidae", "Hyènes", "F", [
-            ["Crocuta crocuta", "Hyène tachetée", "S"]
-          ]],
-          ["Mustelidae", "Mustélidés", "F", [
-            ["Meles meles", "Blaireau européen", "S"],
-            ["Lutra lutra", "Loutre d'Europe", "S"],
-            ["Meles anakuma", "Blaireau japonais", "S"],
-            ["Mustela itatsi", "Putois du Japon", "S"]
-          ]],
-          ["Phocidae", "Phoques", "F", [
-            ["Phoca vitulina", "Phoque veau marin", "S"]
-          ]]
-        ]],
-        ["Primates", "Primates", "O", [
-          ["Cercopithecidae", "Singes de l'Ancien Monde", "F", [
-            ["Macaca fuscata", "Macaque japonais", "S"],
-            ["Papio cynocephalus", "Babouin cynocéphale (babouin jaune)", "S"],
-            ["Chlorocebus pygerythrus", "Vervet", "S"],
-            ["Cercopithecus mitis", "Singe bleu", "S"],
-            ["Piliocolobus kirkii", "Colobe roux de Zanzibar", "S"]
-          ]],
-          ["Hominidae", "Grands singes", "F", [
-            ["Pan troglodytes", "Chimpanzé commun", "S"]
-          ]],
-          ["Cebidae", "Singes d'Amérique (singes-écureuils, capucins)", "F", [
-            ["Saimiri sciureus", "Singe-écureuil commun", "S"]
-          ]],
-          ["Galagidae", "Galagidés", "F", [
-            ["Galago", "Galagos", "G"]
-          ]]
-        ]],
-        ["Artiodactyla", "Artiodactyles", "O", [
-          ["Giraffidae", "Girafidés", "F", [
-            ["Giraffa camelopardalis", "Girafe", "S"],
-            ["Giraffa tippelskirchi", "Girafe masaï", "S"]
-          ]],
-          ["Cervidae", "Cervidés", "F", [
-            ["Cervus elaphus", "Cerf élaphe", "S"],
-            ["Alces alces", "Élan", "S"],
-            ["Cervus nippon", "Cerf sika", "S"],
-            ["Capreolus capreolus", "Chevreuil", "S"]
-          ]],
-          ["Bovidae", "Bovidés", "F", [
-            ["Capra ibex", "Bouquetin des Alpes", "S"],
-            ["Syncerus caffer", "Buffle d'Afrique", "S", [
-              ["Syncerus caffer caffer", "Buffle du Cap", "SS"]
-            ]],
-            ["Connochaetes taurinus", "Gnou bleu", "S", [
-              ["Connochaetes taurinus johnstoni", "", "SS"]
-            ]],
-            ["Rupicapra rupicapra", "Chamois", "S"],
-            ["Neotragus moschatus", "Antilope musquée", "S"],
-            ["Aepyceros melampus", "Impala", "S"],
-            ["Capra aegagrus", "Chèvre sauvage", "S"]
-          ]],
-          ["Hippopotamidae", "Hippopotames", "F", [
-            ["Hippopotamus amphibius", "Hippopotame", "S"]
-          ]],
-          ["Suidae", "Suidés", "F", [
-            ["Sus scrofa", "Sanglier", "S"],
-            ["Phacochoerus africanus", "Phacochère commun", "S"]
-          ]]
-        ]],
-        ["Perissodactyla", "Périssodactyles", "O", [
-          ["Equidae", "Équidés", "F", [
-            ["Equus quagga", "Zèbre de plaine", "S", [
-              ["Equus quagga crawshayi", "Zèbre de Crawshay", "SS"]
-            ]],
-            ["Equus caballus", "Cheval Henson", "S"]
-          ]],
-          ["Rhinocerotidae", "Rhinocéros", "F", [
-            ["Diceros bicornis", "Rhinocéros noir", "S"]
-          ]]
-        ]],
-        ["Proboscidea", "Proboscidiens", "O", [
-          ["Elephantidae", "Éléphants", "F", [
-            ["Loxodonta africana", "Éléphant de savane d'Afrique", "S"]
-          ]]
-        ]],
-        ["Chiroptera", "Chauves-souris", "O", [
-          ["Rhinolophidae", "Rhinolophes", "F", [
-            ["Rhinolophus ferrumequinum", "Grand rhinolophe", "S"]
-          ]],
-          ["Vespertilionidae", "Vespertilionidés", "F", [
-            ["Pipistrellus pipistrellus", "Pipistrelle commune", "S"]
-          ]],
-          ["Pteropodidae", "Roussettes", "F", [
-            ["Pteropus dasymallus", "Roussette des Ryūkyū", "S"]
-          ]]
-        ]],
-        ["Rodentia", "Rongeurs", "O", [
-          ["Sciuridae", "Écureuils", "F", [
-            ["Sciurus vulgaris", "Écureuil roux", "S"],
-            ["Sciurus carolinensis", "Écureuil gris", "S"],
-            ["Marmota marmota", "Marmotte des Alpes", "S"]
-          ]],
-          ["Castoridae", "Castors", "F", [
-            ["Castor fiber", "Castor d'Eurasie", "S"]
-          ]],
-          ["Muridae", "Souris, rats et mulots", "F", [
-            ["Apodemus sylvaticus", "Mulot sylvestre", "S"]
-          ]],
-          ["Cricetidae", "Campagnols, rats musqués et hamsters", "F", [
-            ["Ondatra zibethicus", "Rat musqué", "S"],
-            ["Myodes glareolus", "Campagnol roussâtre", "S"]
-          ]],
-          ["Echimyidae", "Ragondins et rats épineux", "F", [
-            ["Myocastor coypus", "Ragondin", "S"]
-          ]]
-        ]],
-        ["Cetacea", "Cétacés", "CL", [
-          ["Delphinidae", "Dauphins", "F", [
-            ["Delphinus delphis", "Dauphin commun", "S"],
-            ["Orcinus orca", "Orque", "S"]
-          ]],
-          ["Balaenopteridae", "Rorquals", "F", [
-            ["Megaptera novaeangliae", "Baleine à bosse", "S"]
-          ]],
-          ["Physeteridae", "Cachalots", "F", [
-            ["Physeter macrocephalus", "Grand cachalot", "S"]
-          ]]
-        ]],
-        ["Eulipotyphla", "Hérissons, taupes et musaraignes", "O", [
-          ["Erinaceus europaeus", "Hérisson d'Europe", "S"],
-          ["Suncus murinus", "Pachyure musquée", "S"]
-        ]],
-        ["Monotremata", "Monotrèmes", "O", [
-          ["Ornithorhynchus anatinus", "Ornithorynque", "S"]
-        ]],
-        ["Lagomorpha", "Lagomorphes (lièvres et lapins)", "O", [
-          ["Oryctolagus cuniculus", "Lapin de garenne", "S"],
-          ["Lepus europaeus", "Lièvre d'Europe", "S"]
-        ]],
-        ["Hyracoidea", "Damans", "O", [
-          ["Procavia capensis", "Daman du Cap", "S"]
-        ]],
-        ["Macroscelidea", "Macroscélides (sengis)", "O", [
-          ["Rhynchocyon petersi", "Macroscélide de Peters", "S"]
+          ["Marsupialia", "Marsupiaux", "IC"]
         ]]
       ]]
     ]]
