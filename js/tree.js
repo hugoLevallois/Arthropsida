@@ -17,6 +17,49 @@
   const panelOpenBtn = document.getElementById("panelOpen");
   const tip = document.getElementById("tip");
 
+  // ---------- Regroupement par genre ----------
+  // Quand 2 espèces (ou plus) d'un même niveau partagent le même genre (1er mot du nom scientifique),
+  // on crée un nœud « genre » qui les rassemble : Capra → Capra ibex + Capra aegagrus.
+  // Si un nœud de ce genre existe déjà au même niveau, les espèces y sont rangées.
+  function groupGenera(a) {
+    const kids = a[3];
+    if (!kids || !kids.length) return a;
+    const items = kids.map(groupGenera);
+    const genusOf = (k) => k[0].split(" ")[0];
+
+    const species = new Map();
+    items.forEach((k) => {
+      if (k[2] !== "S") return;
+      const g = genusOf(k);
+      if (!species.has(g)) species.set(g, []);
+      species.get(g).push(k);
+    });
+    const existing = new Map();
+    items.forEach((k) => { if (k[2] === "G") existing.set(k[0], k); });
+
+    const out = [];
+    const created = new Set();
+    items.forEach((k) => {
+      if (k[2] === "S") {
+        const g = genusOf(k);
+        const group = species.get(g);
+        if (existing.has(g)) return; // rangée plus bas, dans le genre existant
+        if (group.length > 1) {
+          if (!created.has(g)) {
+            created.add(g);
+            out.push([g, "", "G", group]);
+          }
+          return;
+        }
+      } else if (k[2] === "G" && species.has(k[0])) {
+        out.push([k[0], k[1], "G", (k[3] || []).concat(species.get(k[0]))]);
+        return;
+      }
+      out.push(k);
+    });
+    return [a[0], a[1], a[2], out];
+  }
+
   // ---------- Construction de l'arbre ----------
   const all = [];
   function build(a, parent, depth) {
@@ -30,7 +73,7 @@
     n.desc = n.kids.reduce((s, k) => s + 1 + k.desc, 0);
     return n;
   }
-  const root = build(DATA, null, 0);
+  const root = build(groupGenera(DATA), null, 0);
   root.collapsed = false;
   root.hue = 45;
   root.kids.forEach((k, i) => (k.hue = (i * 47 + 15) % 360));
