@@ -1,7 +1,28 @@
 // Globe plein écran : un point lumineux par destination, clic = zoom + vidéo.
 // Une destination peut avoir des subdivisions ("spots") : au clic, elles apparaissent sur le globe.
+// Deux cartes (vignettes en haut à gauche) : "Expédition" (lieux de tournage) et "Ascension" (sommets gravis).
 (function () {
-  const videos = window.ARTHROPSIDA_VIDEOS || [];
+  const expeditions = window.ARTHROPSIDA_VIDEOS || [];
+  const ascents = window.ARTHROPSIDA_ASCENTS || [];
+  const MODES = {
+    expedition: {
+      data: expeditions,
+      title: "Où a-t-on filmé ?",
+      hint: "Choisissez une destination dans la liste ou sur le globe.",
+      view: { lat: 25, lng: 60, altitude: 2.4 }
+    },
+    ascension: {
+      data: ascents,
+      title: "Où a-t-on grimpé ?",
+      hint: "Choisissez un sommet dans la liste ou sur le globe.",
+      view: { lat: 30, lng: 10, altitude: 2.6 }
+    }
+  };
+  let mode = "expedition";
+  let videos = expeditions; // jeu de données de la carte active
+  const panelTitle = document.getElementById("panelTitle");
+  const panelHint = document.getElementById("panelHint");
+  const modeSwitch = document.getElementById("modeSwitch");
   const container = document.getElementById("globe");
   const detail = document.getElementById("detail");
   const list = document.getElementById("list");
@@ -26,7 +47,7 @@
   };
 
   // Les spots héritent du pays, du drapeau et de la couleur de leur destination.
-  videos.forEach((v) => {
+  expeditions.forEach((v) => {
     (v.spots || []).forEach((s) => {
       s.parent = v;
       s.cc = v.cc;
@@ -47,7 +68,7 @@
     v._el = e;
     return e;
   }
-  videos.forEach((v) => {
+  expeditions.concat(ascents).forEach((v) => {
     makeLabel(v);
     (v.spots || []).forEach(makeLabel);
   });
@@ -100,7 +121,7 @@
   }
   window.addEventListener("resize", resize);
   resize();
-  world.pointOfView({ lat: 25, lng: 60, altitude: 2.4 }, 0);
+  world.pointOfView(MODES.expedition.view, 0);
 
   // Masque les étiquettes situées sur la face cachée du globe.
   function updateLabels() {
@@ -213,6 +234,8 @@
     nodes.push(title, el("p", "📍 " + where, "meta"));
     if (v.precision === "pays") {
       nodes.push(el("p", "Position approximative (centre du pays).", "meta"));
+    } else if (v.precision === "zone") {
+      nodes.push(el("p", "Position approximative (centre du massif / de l'itinéraire).", "meta"));
     }
 
     // Sélecteur de vidéo quand un spot en compte plusieurs
@@ -258,16 +281,44 @@
     );
   }
 
-  videos.forEach((v) => {
-    const li = document.createElement("li");
-    const btn = el("button");
-    btn.dataset.id = v.id;
-    btn.style.borderLeftColor = colorOf(v);
-    const text = document.createElement("span");
-    text.append(document.createTextNode(v.title), el("small", v.place || v.country));
-    btn.append(flagImg(v.cc), text);
-    btn.addEventListener("click", () => select(v));
-    li.append(btn);
-    list.append(li);
-  });
+  function buildList() {
+    list.replaceChildren();
+    videos.forEach((v) => {
+      const li = document.createElement("li");
+      const btn = el("button");
+      btn.dataset.id = v.id;
+      btn.style.borderLeftColor = colorOf(v);
+      const text = document.createElement("span");
+      text.append(document.createTextNode(v.title), el("small", v.place || v.country));
+      btn.append(flagImg(v.cc), text);
+      btn.addEventListener("click", () => select(v));
+      li.append(btn);
+      list.append(li);
+    });
+  }
+
+  // Bascule entre les cartes "Expédition" et "Ascension".
+  function setMode(name) {
+    if (!MODES[name] || (name === mode && list.children.length)) return;
+    mode = name;
+    const m = MODES[name];
+    videos = m.data;
+    panelTitle.textContent = m.title;
+    panelHint.textContent = m.hint;
+    modeSwitch.querySelectorAll(".mode-card").forEach((b) => {
+      const on = b.dataset.mode === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    detail.replaceChildren();
+    buildList();
+    setShown(videos.slice());
+    controls.autoRotate = true;
+    world.pointOfView(m.view, 1500);
+  }
+  modeSwitch.querySelectorAll(".mode-card").forEach((b) =>
+    b.addEventListener("click", () => setMode(b.dataset.mode))
+  );
+
+  buildList();
 })();
