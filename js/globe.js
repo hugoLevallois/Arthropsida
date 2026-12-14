@@ -1,4 +1,5 @@
 // Globe plein écran : un point lumineux par destination, clic = zoom + vidéo.
+// Une destination peut avoir des subdivisions ("spots") : au clic, elles apparaissent sur le globe.
 (function () {
   const videos = window.ARTHROPSIDA_VIDEOS || [];
   const container = document.getElementById("globe");
@@ -24,15 +25,35 @@
     return i;
   };
 
-  // Étiquettes HTML (les accents s'affichent correctement, contrairement aux étiquettes 3D)
+  // Les spots héritent du pays, du drapeau et de la couleur de leur destination.
   videos.forEach((v) => {
+    (v.spots || []).forEach((s) => {
+      s.parent = v;
+      s.cc = v.cc;
+      s.country = v.country;
+      s.color = s.color || v.color;
+    });
+  });
+
+  // Étiquettes HTML (les accents s'affichent correctement, contrairement aux étiquettes 3D)
+  function makeLabel(v) {
+    if (v._el) return v._el;
     const e = document.createElement("div");
-    e.className = "geo-label";
+    e.className = "geo-label" + (v.parent ? " sub" : "");
     e.style.setProperty("--c", colorOf(v));
+    e.style.setProperty("--dx", (v.labelDx || 0) + "px");
     e.append(flagImg(v.cc), document.createTextNode(v.title));
     e.addEventListener("click", () => select(v));
     v._el = e;
+    return e;
+  }
+  videos.forEach((v) => {
+    makeLabel(v);
+    (v.spots || []).forEach(makeLabel);
   });
+
+  // Éléments actuellement affichés sur le globe (destinations, ou spots de la destination ouverte).
+  let shown = videos.slice();
 
   const world = Globe()(container)
     .globeImageUrl(IMG + "earth-blue-marble.jpg")
@@ -40,33 +61,39 @@
     .backgroundImageUrl(IMG + "night-sky.png")
     .atmosphereColor("#7fd8ff")
     .atmosphereAltitude(0.22)
-    .pointsData(videos)
+    .pointsData(shown)
     .pointLat("lat")
     .pointLng("lng")
     .pointColor(colorOf)
-    .pointAltitude(0.05)
-    .pointRadius(0.6)
-    .onPointClick(select)
-    .ringsData(videos)
+    .pointAltitude((d) => (d.parent ? 0.02 : 0.05))
+    .pointRadius((d) => (d.parent ? 0.12 : 0.6))
+    .onPointClick((d) => select(d))
+    .ringsData(shown)
     .ringLat("lat")
     .ringLng("lng")
     .ringColor((d) => (t) => {
       const n = parseInt(colorOf(d).slice(1), 16);
       return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${1 - t})`;
     })
-    .ringMaxRadius(4.5)
-    .ringPropagationSpeed(2)
+    .ringMaxRadius((d) => (d.parent ? 0.7 : 4.5))
+    .ringPropagationSpeed((d) => (d.parent ? 0.35 : 2))
     .ringRepeatPeriod(1400)
-    .htmlElementsData(videos)
+    .htmlElementsData(shown)
     .htmlLat("lat")
     .htmlLng("lng")
     .htmlAltitude(0.06)
     .htmlElement((d) => d._el);
 
+  function setShown(items) {
+    if (items.length === shown.length && items.every((x, i) => x === shown[i])) return;
+    shown = items;
+    world.pointsData(shown).ringsData(shown).htmlElementsData(shown);
+  }
+
   const controls = world.controls();
   controls.autoRotate = true;
   controls.autoRotateSpeed = 0.45;
-  controls.minDistance = 130;
+  controls.minDistance = 110; // permet de zoomer au niveau d'une île
 
   function resize() {
     world.width(window.innerWidth).height(window.innerHeight);
@@ -78,7 +105,7 @@
   // Masque les étiquettes situées sur la face cachée du globe.
   function updateLabels() {
     const cam = world.camera().position;
-    videos.forEach((v) => {
+    shown.forEach((v) => {
       const p = world.getCoords(v.lat, v.lng, 0.06);
       const dot = p.x * cam.x + p.y * cam.y + p.z * cam.z;
       const front = dot > p.x * p.x + p.y * p.y + p.z * p.z;
@@ -104,19 +131,26 @@
     return a;
   }
 
-  function embedUrl(v) {
+  // Une "vidéo" = { youtubeId?, playlistId? }
+  function embedUrl(m) {
     const base = "https://www.youtube-nocookie.com/embed/";
-    const l = v.playlistId ? "list=" + encodeURIComponent(v.playlistId) : "";
-    if (v.youtubeId) return base + encodeURIComponent(v.youtubeId) + (l ? "?" + l : "");
+    const l = m.playlistId ? "list=" + encodeURIComponent(m.playlistId) : "";
+    if (m.youtubeId) return base + encodeURIComponent(m.youtubeId) + (l ? "?" + l : "");
     return base + "videoseries" + (l ? "?" + l : "");
   }
 
-  function watchUrl(v) {
-    if (v.youtubeId) {
-      return "https://www.youtube.com/watch?v=" + encodeURIComponent(v.youtubeId) +
-        (v.playlistId ? "&list=" + encodeURIComponent(v.playlistId) : "");
+  function watchUrl(m) {
+    if (m.youtubeId) {
+      return "https://www.youtube.com/watch?v=" + encodeURIComponent(m.youtubeId) +
+        (m.playlistId ? "&list=" + encodeURIComponent(m.playlistId) : "");
     }
-    return "https://www.youtube.com/playlist?list=" + encodeURIComponent(v.playlistId);
+    return "https://www.youtube.com/playlist?list=" + encodeURIComponent(m.playlistId);
+  }
+
+  // Liste des vidéos d'un élément : celles du spot, sinon la sienne (si elle existe).
+  function mediaOf(v) {
+    if (v.videos) return v.videos;
+    return v.youtubeId || v.playlistId ? [v] : [];
   }
 
   function setPanel(open) {
@@ -126,40 +160,101 @@
   document.getElementById("panelClose").addEventListener("click", () => setPanel(false));
   panelOpen.addEventListener("click", () => setPanel(true));
 
-  function select(v) {
+  function chip(text, color, active, onClick) {
+    const b = el("button", text);
+    b.type = "button";
+    b.style.setProperty("--c", color);
+    if (active) b.classList.add("sel");
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function select(v, mediaIndex) {
+    const parent = v.parent || v;
+    const idx = mediaIndex || 0;
+
     controls.autoRotate = false;
     setPanel(true);
-    // Décale légèrement la vue pour que le lieu ne soit pas caché par le panneau.
-    const shift = window.innerWidth > 860 ? 14 : 0;
-    world.pointOfView({ lat: v.lat, lng: v.lng + shift, altitude: 1.4 }, 1500);
 
-    const frame = el("div", null, "video-embed");
-    const iframe = document.createElement("iframe");
-    iframe.src = embedUrl(v);
-    iframe.title = v.title;
-    iframe.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-    iframe.allowFullscreen = true;
-    frame.append(iframe);
-
-    const links = el("div", null, "links");
-    links.append(link(watchUrl(v), "Voir sur YouTube", "primary"), link(CHANNEL, "La chaîne"));
-    if (v.playlistId && v.youtubeId) {
-      links.append(link("https://www.youtube.com/playlist?list=" + encodeURIComponent(v.playlistId), "Playlist"));
+    // Sur le globe : les spots de la destination ouverte remplacent le point de la destination.
+    if (parent.spots) {
+      setShown(videos.filter((x) => x !== parent).concat(parent.spots));
+    } else {
+      setShown(videos);
     }
+
+    // Ne relance le vol de caméra que si on change de lieu (pas quand on change seulement de vidéo).
+    if (mediaIndex === undefined) {
+      const altitude = v.zoom || 1.4;
+      // Décale légèrement la vue pour que le lieu ne soit pas caché par le panneau.
+      const shift = window.innerWidth > 860 ? 14 * (altitude / 1.4) : 0;
+      world.pointOfView({ lat: v.lat, lng: v.lng + shift, altitude }, 1500);
+    }
+
+    const medias = mediaOf(v);
+    const m = medias[idx];
 
     const title = el("h3");
     title.append(flagImg(v.cc), document.createTextNode(v.title));
     const where = v.place ? v.country + " · " + v.place : v.country;
-    detail.replaceChildren(
-      title,
-      el("p", "📍 " + where, "meta"),
-      v.precision === "pays" ? el("p", "Position approximative (centre du pays).", "meta") : document.createTextNode(""),
-      frame,
-      links
-    );
+
+    const nodes = [];
+
+    // Fil d'Ariane : Destination › Spot
+    if (v.parent) {
+      const crumbs = el("div", null, "crumbs");
+      const back = el("button", "← " + parent.title);
+      back.type = "button";
+      back.addEventListener("click", () => select(parent));
+      crumbs.append(back, el("span", "›"), el("span", v.title));
+      nodes.push(crumbs);
+    }
+
+    nodes.push(title, el("p", "📍 " + where, "meta"));
+    if (v.precision === "pays") {
+      nodes.push(el("p", "Position approximative (centre du pays).", "meta"));
+    }
+
+    // Sélecteur de vidéo quand un spot en compte plusieurs
+    if (medias.length > 1) {
+      const chips = el("div", null, "chips");
+      medias.forEach((x, i) =>
+        chips.append(chip(x.label || "Vidéo " + (i + 1), colorOf(v), i === idx, () => select(v, i)))
+      );
+      nodes.push(chips);
+    }
+
+    if (m) {
+      const frame = el("div", null, "video-embed");
+      const iframe = document.createElement("iframe");
+      iframe.src = embedUrl(m);
+      iframe.title = v.title + (medias.length > 1 ? " — " + (m.label || "Vidéo " + (idx + 1)) : "");
+      iframe.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      frame.append(iframe);
+
+      const links = el("div", null, "links");
+      links.append(link(watchUrl(m), "Voir sur YouTube", "primary"), link(CHANNEL, "La chaîne"));
+      if (m.playlistId && m.youtubeId) {
+        links.append(link("https://www.youtube.com/playlist?list=" + encodeURIComponent(m.playlistId), "Playlist"));
+      }
+      nodes.push(frame, links);
+    }
+
+    // Subdivisions : celles de la destination (ou les "sœurs" du spot ouvert)
+    if (parent.spots) {
+      nodes.push(el("h4", v.parent ? "Autres lieux : " + parent.title : "Choisissez un lieu"));
+      const chips = el("div", null, "chips");
+      parent.spots.forEach((s) =>
+        chips.append(chip(s.title, colorOf(s), s === v, () => select(s)))
+      );
+      nodes.push(chips);
+    }
+
+    detail.replaceChildren(...nodes);
 
     list.querySelectorAll("button").forEach((b) =>
-      b.classList.toggle("active", b.dataset.id === v.id)
+      b.classList.toggle("active", b.dataset.id === parent.id)
     );
   }
 
