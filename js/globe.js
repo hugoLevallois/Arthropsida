@@ -5,8 +5,46 @@
   const expeditions = window.ARTHROPSIDA_VIDEOS || [];
   const ascents = window.ARTHROPSIDA_ASCENTS || [];
   const sorties = window.ARTHROPSIDA_SORTIES || [];
-  // Fond de carte OpenStreetMap (tuiles chargées uniquement dans l'onglet "Sortie Nature").
-  const OSM_TILES = (x, y, l) => "https://tile.openstreetmap.org/" + l + "/" + x + "/" + y + ".png";
+  const sorties2 = window.ARTHROPSIDA_SORTIES2 || [];
+  const hasGeo = (d) => typeof d.lat === "number"; // les vidéos sans GPS n'ont pas de point sur le globe
+
+  // Fond de carte OpenStreetMap LIMITÉ aux zones utiles : hors de ces rectangles, aucune tuile n'est téléchargée
+  // (une tuile unie, générée localement, les remplace).
+  const BOX_FRANCE = { s: 41, n: 51.5, w: -5.5, e: 10 };
+  const BOX_COREE = { s: 33, n: 39, w: 124, e: 131 };
+  function tileBounds(x, y, l) {
+    const n = 2 ** l;
+    const lat = (yy) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * yy) / n))) * 180) / Math.PI;
+    return { n: lat(y), s: lat(y + 1), w: (x / n) * 360 - 180, e: ((x + 1) / n) * 360 - 180 };
+  }
+  let blankTile = null;
+  function blank() {
+    if (!blankTile) {
+      const c = document.createElement("canvas");
+      c.width = c.height = 1;
+      const g = c.getContext("2d");
+      g.fillStyle = "#14325f";
+      g.fillRect(0, 0, 1, 1);
+      blankTile = c.toDataURL();
+    }
+    return blankTile;
+  }
+  const osmTiles = (boxes) => (x, y, l) => {
+    const b = tileBounds(x, y, l);
+    const inside = boxes.some((r) => b.s < r.n && b.n > r.s && b.w < r.e && b.e > r.w);
+    return inside ? "https://tile.openstreetmap.org/" + l + "/" + x + "/" + y + ".png" : blank();
+  };
+  // Réglages communs des onglets "Sortie Nature" : carte légère, zoom limité, pas de relief.
+  const SORTIE_MODE = {
+    texture: "earth-blue-marble.jpg", // globe satellite quand on est loin (aucune tuile chargée)
+    bump: null,
+    bumpScale: 0,
+    tileMaxLevel: 8, // plafond de détail
+    tilesBelow: 1.0, // les tuiles ne se chargent que sous cette altitude de caméra (vue plus proche que ~le continent)
+    minDistance: 112, // zoom limité : on ne descend pas plus bas qu'une vue régionale
+    scalePoints: true,
+    declutter: true
+  };
   const MODES = {
     expedition: {
       data: expeditions,
@@ -26,20 +64,20 @@
       bump: "earth-topology.png",
       bumpScale: 22 // relief plus marqué pour faire ressortir les montagnes
     },
-    sorties: {
+    sorties: Object.assign({}, SORTIE_MODE, {
       data: sorties,
       title: "Quelles sorties nature ?",
-      hint: "Choisissez une sortie dans la liste ou sur le globe. Zoomez : la carte OpenStreetMap se précise.",
-      view: { lat: 47, lng: 2, altitude: 0.9 },
-      texture: "earth-blue-marble.jpg", // visible le temps que les tuiles se chargent
-      bump: null, // carte plate : pas de relief
-      bumpScale: 0,
-      tiles: OSM_TILES,
-      tileMaxLevel: 15, // ~ vue de quartier : inutile d'aller jusqu'à la rue
-      minDistance: 101.5, // permet de zoomer jusqu'à un département / une côte
-      scalePoints: true, // points et anneaux rétrécissent quand on zoome
-      declutter: true // masque les étiquettes qui se chevauchent
-    }
+      hint: "Saison 1 : choisissez une sortie dans la liste ou sur la carte.",
+      view: { lat: 47, lng: 6, altitude: 0.45 },
+      tiles: osmTiles([BOX_FRANCE, BOX_COREE])
+    }),
+    sorties2: Object.assign({}, SORTIE_MODE, {
+      data: sorties2,
+      title: "Quelles sorties nature ?",
+      hint: "Saison 2 : choisissez une sortie dans la liste ou sur la carte.",
+      view: { lat: 47, lng: 6, altitude: 0.45 },
+      tiles: osmTiles([BOX_FRANCE])
+    })
   };
   let mode = "expedition";
   let videos = expeditions; // jeu de données de la carte active
@@ -49,6 +87,7 @@
   const mapAttrib = document.getElementById("mapAttrib");
   let altitude = 2.4; // altitude actuelle de la caméra (mise à jour au zoom)
   // Facteur d'échelle des points / anneaux / étiquettes : 1 au loin, petit quand on zoome (onglets "scalePoints").
+  let tilesOn = false; // le moteur de tuiles est-il actif ? (selon le mode et l'altitude de la caméra)
   let current = null; // élément sélectionné : son étiquette est toujours prioritaire
   const k = () => (MODES[mode].scalePoints ? Math.min(1, Math.max(0.02, altitude / 2.4)) : 1);
   const container = document.getElementById("globe");
@@ -96,8 +135,8 @@
     v._el = e;
     return e;
   }
-  expeditions.concat(ascents, sorties).forEach((v) => {
-    makeLabel(v);
+  expeditions.concat(ascents, sorties, sorties2).forEach((v) => {
+    if (hasGeo(v)) makeLabel(v);
     (v.spots || []).forEach(makeLabel);
   });
 
@@ -155,8 +194,19 @@
       .ringPropagationSpeed((d) => (d.parent ? 0.35 : 2) * k())
       .htmlAltitude(() => 0.06 * k());
   }
+  // Active / coupe les tuiles OpenStreetMap : seulement dans les onglets concernés ET quand on est assez près.
+  function applyTiles() {
+    const m = MODES[mode];
+    const want = !!m.tiles && altitude < (m.tilesBelow || Infinity);
+    if (want === tilesOn) return;
+    tilesOn = want;
+    world.globeTileEngineUrl(want ? m.tiles : null);
+    mapAttrib.classList.toggle("show", want);
+    document.body.classList.toggle("map-light", want); // fond de carte clair : interface plus opaque
+  }
   world.onZoom((pov) => {
     altitude = pov.altitude;
+    applyTiles();
     if (MODES[mode].scalePoints && Math.abs(Math.log(k() / lastK)) > 0.12) refreshScale();
   });
 
@@ -268,13 +318,13 @@
 
     // Sur le globe : les spots de la destination ouverte remplacent le point de la destination.
     if (parent.spots) {
-      setShown(videos.filter((x) => x !== parent).concat(parent.spots));
+      setShown(videos.filter((x) => x !== parent && hasGeo(x)).concat(parent.spots));
     } else {
-      setShown(videos);
+      setShown(videos.filter(hasGeo));
     }
 
     // Ne relance le vol de caméra que si on change de lieu (pas quand on change seulement de vidéo).
-    if (mediaIndex === undefined) {
+    if (mediaIndex === undefined && hasGeo(v)) {
       const altitude = v.zoom || 1.4;
       // Décale légèrement la vue pour que le lieu ne soit pas caché par le panneau.
       // Sur les cartes très zoomées (OpenStreetMap), le décalage est plus fort : la vue est plus étroite.
@@ -302,7 +352,9 @@
     }
 
     nodes.push(title, el("p", "📍 " + where, "meta"));
-    if (v.precision === "pays") {
+    if (!hasGeo(v)) {
+      nodes.push(el("p", "Lieu non renseigné pour le moment.", "meta"));
+    } else if (v.precision === "pays") {
       nodes.push(el("p", "Position approximative (centre du pays).", "meta"));
     } else if (v.precision === "approx") {
       nodes.push(el("p", "Position GPS approximative.", "meta"));
@@ -355,7 +407,12 @@
 
   function buildList() {
     list.replaceChildren();
+    let sepDone = false;
     videos.forEach((v) => {
+      if (!hasGeo(v) && !sepDone && videos.some(hasGeo)) {
+        sepDone = true;
+        list.append(el("li", "Lieu non renseigné", "list-sep"));
+      }
       const li = document.createElement("li");
       const btn = el("button");
       btn.dataset.id = v.id;
@@ -386,16 +443,17 @@
     world.bumpImageUrl(m.bump ? IMG + m.bump : null);
     try { world.globeMaterial().bumpScale = m.bumpScale; } catch (e) {}
     // Tuiles OpenStreetMap seulement dans l'onglet qui les demande ; sinon on retire le moteur de tuiles.
-    world.globeTileEngineUrl(m.tiles || null);
     if (m.tileMaxLevel) world.globeTileEngineMaxLevel(m.tileMaxLevel);
     controls.minDistance = m.minDistance || 110;
-    mapAttrib.classList.toggle("show", !!m.tiles);
-    document.body.classList.toggle("map-light", !!m.tiles); // fond de carte clair : interface plus opaque
+    // Chaque onglet a ses zones de tuiles (ex. Corée en saison 1 seulement) : on vide le cache puis on réévalue.
+    try { world.globeTileEngineClearCache(); } catch (e) {}
+    tilesOn = null;
+    applyTiles();
     refreshScale();
     current = null;
     detail.replaceChildren();
     buildList();
-    setShown(videos.slice());
+    setShown(videos.filter(hasGeo));
     controls.autoRotate = true;
     world.pointOfView(m.view, 1500);
   }
