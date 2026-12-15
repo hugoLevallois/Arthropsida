@@ -196,6 +196,30 @@ body.immersive a { color: #8fe3ff; }
   content: "⛰️"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.7rem;
   background: rgba(5, 11, 26, 0.35); text-shadow: 0 2px 6px #000;
 }
+.mode-card.sn.active { border-color: #8cc63f; background: rgba(32, 58, 28, 0.9); }
+/* Fond de carte clair (OpenStreetMap) : verre plus opaque pour garder le texte lisible */
+body.map-light .mode-card, body.map-light .panel { background: rgba(8, 18, 40, 0.88); }
+body.map-light .mode-card.sn.active { background: rgba(32, 58, 28, 0.94); }
+body.map-light .mode-card.asc.active, body.map-light .mode-card.exp.active { background: rgba(8, 18, 40, 0.88); }
+/* Sortie Nature : miniature façon carte OpenStreetMap */
+.mode-card.sn .mode-thumb {
+  background:
+    radial-gradient(ellipse 18px 12px at 22% 72%, #b5d29c 60%, transparent 62%),
+    radial-gradient(ellipse 20px 14px at 80% 22%, #aad3df 60%, transparent 62%),
+    linear-gradient(115deg, transparent 46%, #f7c46c 47% 52%, transparent 53%),
+    linear-gradient(20deg, transparent 58%, #fff 59% 63%, transparent 64%),
+    #f2efe9;
+}
+.mode-card.sn .mode-thumb::after {
+  content: "🌿"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.map-attrib {
+  position: fixed; z-index: 3; right: 8px; bottom: 4px; display: none; padding: 0.1rem 0.5rem;
+  font-size: 0.72rem; color: #223; background: rgba(255, 255, 255, 0.78); border-radius: 6px;
+}
+.map-attrib a { color: #1a5fb4; }
+.map-attrib.show { display: block; }
 .mode-text strong { display: block; font: 700 1.2rem var(--head); line-height: 1.1; }
 .mode-text small { display: block; margin-top: 0.1rem; font-size: 0.8rem; color: #b4c6dc; }
 
@@ -211,6 +235,11 @@ body.immersive a { color: #8fe3ff; }
   .mode-thumb { width: 38px; height: 38px; }
   .mode-text strong { font-size: 1rem; }
   .mode-text small { display: none; }
+  .mode-switch { right: 8px; grid-template-columns: repeat(3, 1fr); }
+  .mode-text strong { font-size: 0.78rem; }
+  .mode-thumb { width: 28px; height: 28px; border-radius: 8px; }
+  .mode-card.sn .mode-thumb::after, .mode-card.asc .mode-thumb::after { font-size: 1rem; }
+  .map-attrib { bottom: auto; top: 118px; }
   .float-nav { top: 8px; }
   .corner-hint { display: none; }
 }
