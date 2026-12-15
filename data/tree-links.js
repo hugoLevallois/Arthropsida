@@ -430,5 +430,13 @@ window.ARTHROPSIDA_TREE_LINKS = {
   "Malacostraca": { youtubeId: "81FoacRjb2M", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
   "Decapoda": { youtubeId: "fpEJg5woVuk", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
   "Copepoda": { youtubeId: "krbUgQ3ruD0", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
-  "Cirripedia": { youtubeId: "krbUgQ3ruD0", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" }
+  "Thecostraca": { youtubeId: "krbUgQ3ruD0", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+
+  // Allotriocarides (même vidéo pour les trois)
+  "Cephalocarida": { youtubeId: "ubPujM65Ohc", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Remipedia": { youtubeId: "ubPujM65Ohc", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Branchiopoda": { youtubeId: "ubPujM65Ohc", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+
+  // Oligostracés
+  "Oligostraca": { youtubeId: "0FutoVzeihA", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" }
 };
