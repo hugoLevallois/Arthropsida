@@ -188,9 +188,9 @@ body.immersive a { color: #8fe3ff; }
 .mode-card.exp .mode-thumb {
   background-image: url("../assets/globe/earth-blue-marble.jpg"); background-position: 52% 36%;
 }
-/* Ascension : miniature du relief, avec un sommet */
+/* Ascension : miniature de la carte topographique, avec un sommet */
 .mode-card.asc .mode-thumb {
-  background-image: url("../assets/globe/earth-topology.png"); background-position: 55% 38%;
+  background-image: url("../assets/globe/earth-topo.jpg"); background-position: 55% 38%;
 }
 .mode-card.asc .mode-thumb::after {
   content: "⛰️"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.7rem;
