@@ -285,3 +285,37 @@ window.ARTHROPSIDA_ASCENTS = [
     playlistId: ASCENT_PLAYLIST
   }
 ];
+
+/*
+ * Sortie Nature - Saison 1 (vignette "Sortie Nature" du globe, fond de carte OpenStreetMap).
+ * Positions GPS approximatives (fichier CSV). Même format qu'une destination :
+ *  - title    : nom complet (panneau) ; short : nom court (étiquette sur le globe)
+ *  - videos   : une ou plusieurs vidéos { youtubeId, label } (plusieurs = deux vidéos au même endroit)
+ *  - color    : une couleur par région
+ */
+const SN_Z = 0.06; // altitude de la caméra au clic (petit = plus près)
+const SN_NORMANDIE = "#4cc9f0", SN_HDF = "#ffb703", SN_OCC = "#ff6b9a", SN_NA = "#2ec4b6", SN_CVL = "#8cc63f", SN_KR = "#9b5de5";
+window.ARTHROPSIDA_SORTIES = [
+  { id: "sn-brehal", title: "L'Estran de Saint-Martin de Bréhal", short: "Bréhal", place: "Normandie · Manche", lat: 48.91, lng: -1.568, color: SN_NORMANDIE, videos: [{ youtubeId: "z8KOjLxXygk" }] },
+  { id: "sn-vanlee", title: "Le Havre de la Vanlée (Pilote Sorties Nature)", short: "Havre de la Vanlée", place: "Normandie · Manche", lat: 48.915, lng: -1.575, color: SN_NORMANDIE, videos: [{ youtubeId: "4tF0EBDPuY0" }] },
+  { id: "sn-chausey", title: "L'Archipel de Chausey", short: "Chausey", place: "Normandie · Manche", lat: 48.87, lng: -1.82, color: SN_NORMANDIE, videos: [{ youtubeId: "c9ohavBvob0" }] },
+  { id: "sn-saint-germain", title: "Le Havre de Saint-Germain-sur-Ay", short: "Saint-Germain-sur-Ay", place: "Normandie · Manche", lat: 49.235, lng: -1.62, color: SN_NORMANDIE, videos: [{ youtubeId: "ACCG6JniKBU" }] },
+  { id: "sn-cotentin", title: "Parc naturel régional des Marais du Cotentin et du Bessin", short: "Marais du Cotentin", place: "Normandie · Manche", lat: 49.3, lng: -1.35, color: SN_NORMANDIE, videos: [{ youtubeId: "w4-DsYLSY14" }] },
+  { id: "sn-saint-vaast", title: "Inventaire Faunistique sur L'Estran de Saint-Vaast-la-Hougue", short: "Saint-Vaast-la-Hougue", place: "Normandie · Manche", lat: 49.588, lng: -1.268, color: SN_NORMANDIE, videos: [{ youtubeId: "7WFddoKenpU" }] },
+  { id: "sn-caen", title: "La Prairie de Caen au fil des saisons", short: "Prairie de Caen", place: "Normandie · Calvados", lat: 49.18, lng: -0.37, color: SN_NORMANDIE, videos: [{ youtubeId: "AAbC8VYQxS4" }] },
+  { id: "sn-grimbosq", title: "La Forêt de Grimbosq", short: "Forêt de Grimbosq", place: "Normandie · Calvados", lat: 49.055, lng: -0.405, color: SN_NORMANDIE, videos: [{ youtubeId: "Hy6EazKyx2A" }] },
+  { id: "sn-dragons", title: "Chasse aux Dragons", short: "Chasse aux Dragons", place: "Normandie · Calvados", lat: 49.334, lng: -0.415, color: SN_NORMANDIE, videos: [{ youtubeId: "_4dpZF-e7qs" }] },
+  { id: "sn-luc", title: "Balade à Luc-sur-Mer", short: "Luc-sur-Mer", place: "Normandie · Calvados", lat: 49.315, lng: -0.355, color: SN_NORMANDIE, videos: [{ youtubeId: "RORVTrGBI6c" }] },
+  { id: "sn-marais", title: "Le parc naturel Du Marais", short: "Parc du Marais", place: "Normandie", lat: 49.326, lng: 0.014, color: SN_NORMANDIE, videos: [{ youtubeId: "zn_uTL2FQeg" }] },
+  { id: "sn-marquenterre", title: "Le Parc du Marquenterre", short: "Marquenterre", place: "Hauts-de-France · Somme", lat: 50.273, lng: 1.593, color: SN_HDF, videos: [{ youtubeId: "ZhYMD15D9BE" }] },
+  { id: "sn-somme", title: "Les Phoques de la Baie Somme", short: "Baie de Somme", place: "Hauts-de-France · Somme", lat: 50.19, lng: 1.63, color: SN_HDF, videos: [{ youtubeId: "rTw67mswOpM" }] },
+  { id: "sn-vignes", title: "Dans les vignes chez mon pote Mimou", short: "Chez Mimou", place: "Centre-Val de Loire", lat: 47.284, lng: 0.125, color: SN_CVL, videos: [{ youtubeId: "F7o2keflT_w" }] },
+  { id: "sn-poitou", title: "Le Poitou un Art de Vivre", short: "Poitou", place: "Nouvelle-Aquitaine", lat: 46.567, lng: 0.05, color: SN_NA, videos: [{ youtubeId: "zwKKs_frfcM" }] },
+  { id: "sn-marais-poitevin", title: "Le Marais Poitevin", short: "Marais Poitevin", place: "Nouvelle-Aquitaine · 2 vidéos", lat: 46.35, lng: -0.7, color: SN_NA,
+    videos: [{ youtubeId: "6QEVsEFVn48", label: "Le Marais Poitevin" }, { youtubeId: "VlPt6Fw1tZ4", label: "Herping nocturne dans le Poitou" }] },
+  { id: "sn-adour", title: "Les Berges de l'Adour", short: "Berges de l'Adour", place: "Sud-Ouest", lat: 43.65, lng: -1.43, color: SN_NA, videos: [{ youtubeId: "RfpwWd0jSk0" }] },
+  { id: "sn-massane", title: "Les Gorges de la Massane", short: "Gorges de la Massane", place: "Occitanie · Pyrénées-Orientales", lat: 42.5, lng: 2.95, color: SN_OCC, videos: [{ youtubeId: "Fp9xpaLufj0" }] },
+  { id: "sn-argeles", title: "Argelès-sur-Mer", short: "Argelès-sur-Mer", place: "Occitanie · 2 vidéos", lat: 42.547, lng: 3.047, color: SN_OCC,
+    videos: [{ youtubeId: "xEUFdQURdao", label: "Le littoral d'Argelès-sur-Mer" }, { youtubeId: "uJvi6h0NKwE", label: "Chasse aux Orthoptères" }] },
+  { id: "sn-coree", title: "Faune de la Corée du Sud", short: "Corée du Sud", country: "Corée du Sud", cc: "kr", place: "Région de Daegu", lat: 35.871, lng: 128.601, color: SN_KR, videos: [{ youtubeId: "3KlacTRJ_QQ" }] }
+].map((d) => Object.assign({ cc: "fr", country: "France", precision: "approx", zoom: SN_Z }, d));
