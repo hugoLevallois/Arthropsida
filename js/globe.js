@@ -9,13 +9,17 @@
       data: expeditions,
       title: "Où a-t-on filmé ?",
       hint: "Choisissez une destination dans la liste ou sur le globe.",
-      view: { lat: 25, lng: 60, altitude: 2.4 }
+      view: { lat: 25, lng: 60, altitude: 2.4 },
+      texture: "earth-blue-marble.jpg", // vue satellite
+      bumpScale: 10
     },
     ascension: {
       data: ascents,
       title: "Où a-t-on grimpé ?",
       hint: "Choisissez un sommet dans la liste ou sur le globe.",
-      view: { lat: 30, lng: 10, altitude: 2.6 }
+      view: { lat: 30, lng: 10, altitude: 2.6 },
+      texture: "earth-topo.jpg", // carte topographique (relief coloré)
+      bumpScale: 22 // relief plus marqué pour faire ressortir les montagnes
     }
   };
   let mode = "expedition";
@@ -310,6 +314,8 @@
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
+    world.globeImageUrl(IMG + m.texture);
+    try { world.globeMaterial().bumpScale = m.bumpScale; } catch (e) {}
     detail.replaceChildren();
     buildList();
     setShown(videos.slice());
