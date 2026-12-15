@@ -401,5 +401,34 @@ window.ARTHROPSIDA_TREE_LINKS = {
   "Mollusca": { playlistId: "PLSM7SM0ijtni6aTDEAsRkmB1sxbvZ_RVA" },
   "Bivalvia": { youtubeId: "Bx7_LVz_cC8", playlistId: "PLSM7SM0ijtni6aTDEAsRkmB1sxbvZ_RVA" },
   "Gastropoda": { youtubeId: "VaSBwcWPfe4", playlistId: "PLSM7SM0ijtni6aTDEAsRkmB1sxbvZ_RVA" },
-  "Cephalopoda": { youtubeId: "ZVl0lPL3ELs", playlistId: "PLSM7SM0ijtni6aTDEAsRkmB1sxbvZ_RVA" }
+  "Cephalopoda": { youtubeId: "ZVl0lPL3ELs", playlistId: "PLSM7SM0ijtni6aTDEAsRkmB1sxbvZ_RVA" },
+
+  // Arthropodes (playlist des arthropodes)
+  "Arthropoda": { youtubeId: "ze_VSNgmhwo", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Arachnida": { youtubeId: "BHFKDsc20ik", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Araneae": { youtubeId: "s7-2zYAOneQ", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Myriapoda": { youtubeId: "9zR5_D9klbM", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+
+  // Entognathes (même vidéo pour les trois)
+  "Collembola": { youtubeId: "EDVrwMNUICs", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Diplura": { youtubeId: "EDVrwMNUICs", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Protura": { youtubeId: "EDVrwMNUICs", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+
+  // Insectes ptérygotes
+  "Palaeoptera": { youtubeId: "HEQJZwdSTWk", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Polyneoptera": { youtubeId: "xfP_Kpw1yEw", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Paraneoptera": { youtubeId: "oL3vCYJFuKQ", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Hymenoptera": { youtubeId: "6v9VowOCRGE", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+
+  // Petits ordres de Holométaboles (même vidéo pour les quatre)
+  "Raphidioptera": { youtubeId: "BdsjwZeRQ8o", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Megaloptera": { youtubeId: "BdsjwZeRQ8o", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Neuroptera": { youtubeId: "BdsjwZeRQ8o", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Strepsiptera": { youtubeId: "BdsjwZeRQ8o", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+
+  // Crustacés
+  "Malacostraca": { youtubeId: "81FoacRjb2M", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Decapoda": { youtubeId: "fpEJg5woVuk", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Copepoda": { youtubeId: "krbUgQ3ruD0", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" },
+  "Cirripedia": { youtubeId: "krbUgQ3ruD0", playlistId: "PLSM7SM0ijtngNTfzTe0AMduypbc2Fpx-6" }
 };
