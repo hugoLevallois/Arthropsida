@@ -214,6 +214,11 @@ body.map-light .mode-card.asc.active, body.map-light .mode-card.exp.active { bac
   content: "🌿"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6rem;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
+.mode-card.sn2 .mode-thumb::after { content: "🦔"; }
+.list-sep {
+  margin: 0.5rem 0 0.1rem; font: 800 0.8rem var(--sans); letter-spacing: 0.04em; text-transform: uppercase;
+  color: #8fa6c2;
+}
 .map-attrib {
   position: fixed; z-index: 3; right: 8px; bottom: 4px; display: none; padding: 0.1rem 0.5rem;
   font-size: 0.72rem; color: #223; background: rgba(255, 255, 255, 0.78); border-radius: 6px;
@@ -235,11 +240,11 @@ body.map-light .mode-card.asc.active, body.map-light .mode-card.exp.active { bac
   .mode-thumb { width: 38px; height: 38px; }
   .mode-text strong { font-size: 1rem; }
   .mode-text small { display: none; }
-  .mode-switch { right: 8px; grid-template-columns: repeat(3, 1fr); }
+  .mode-switch { right: 8px; grid-template-columns: repeat(2, 1fr); grid-auto-flow: row; }
   .mode-text strong { font-size: 0.78rem; }
   .mode-thumb { width: 28px; height: 28px; border-radius: 8px; }
   .mode-card.sn .mode-thumb::after, .mode-card.asc .mode-thumb::after { font-size: 1rem; }
-  .map-attrib { bottom: auto; top: 118px; }
+  .map-attrib { right: auto; left: 8px; bottom: 0; z-index: 80; }
   .float-nav { top: 8px; }
   .corner-hint { display: none; }
 }
