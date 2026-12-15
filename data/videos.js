@@ -293,7 +293,7 @@ window.ARTHROPSIDA_ASCENTS = [
  *  - videos   : une ou plusieurs vidéos { youtubeId, label } (plusieurs = deux vidéos au même endroit)
  *  - color    : une couleur par région
  */
-const SN_Z = 0.06; // altitude de la caméra au clic (petit = plus près)
+const SN_Z = 0.15; // altitude de la caméra au clic (petit = plus près ; minimum ~0.12 car le zoom est limité)
 const SN_NORMANDIE = "#4cc9f0", SN_HDF = "#ffb703", SN_OCC = "#ff6b9a", SN_NA = "#2ec4b6", SN_CVL = "#8cc63f", SN_KR = "#9b5de5";
 window.ARTHROPSIDA_SORTIES = [
   { id: "sn-brehal", title: "L'Estran de Saint-Martin de Bréhal", short: "Bréhal", place: "Normandie · Manche", lat: 48.91, lng: -1.568, color: SN_NORMANDIE, videos: [{ youtubeId: "z8KOjLxXygk" }] },
@@ -319,3 +319,32 @@ window.ARTHROPSIDA_SORTIES = [
     videos: [{ youtubeId: "xEUFdQURdao", label: "Le littoral d'Argelès-sur-Mer" }, { youtubeId: "uJvi6h0NKwE", label: "Chasse aux Orthoptères" }] },
   { id: "sn-coree", title: "Faune de la Corée du Sud", short: "Corée du Sud", country: "Corée du Sud", cc: "kr", place: "Région de Daegu", lat: 35.871, lng: 128.601, color: SN_KR, videos: [{ youtubeId: "3KlacTRJ_QQ" }] }
 ].map((d) => Object.assign({ cc: "fr", country: "France", precision: "approx", zoom: SN_Z }, d));
+
+/*
+ * Sortie Nature - Saison 2 (même fond OpenStreetMap limité à la France). Positions GPS approximatives (CSV).
+ * Deux paires de vidéos ont exactement les mêmes coordonnées : elles forment un seul point avec deux vidéos au choix.
+ * Une vidéo sans lat / lng n'a pas de point sur le globe : elle est listée sous "Lieu non renseigné" dans le panneau.
+ */
+const SN_BRE = "#6a8dff", SN_PDL = "#f4a261", SN_ARA = "#e76f51";
+const SN2_Z = 0.15;
+window.ARTHROPSIDA_SORTIES2 = [
+  { id: "sn2-amphibiens-dragons", title: "Amphibiens & Dragons", short: "Amphibiens & Dragons", place: "Normandie · Calvados · 2 vidéos", lat: 49.056, lng: -0.385, color: SN_NORMANDIE, videos: [{ youtubeId: "T0ug-E-cJhk", label: "Les Amphibiens de nos contrées" }, { youtubeId: "m7u5xgpV-ms", label: "Des Dragons dans nos Régions !" }] },
+  { id: "sn2-brame-papillons", title: "Brame du Cerf & Papillons de nuit", short: "Brame du Cerf & Papillons", place: "Normandie · Calvados · 2 vidéos", lat: 49.182, lng: -0.9, color: SN_NORMANDIE, videos: [{ youtubeId: "C0BYPWiD54s", label: "La Quête du Brame du Cerf" }, { youtubeId: "Q83P6B4xBg4", label: "Les Papillons de Nuit" }] },
+  { id: "sn2-h-risson", title: "Un Hérisson dans mon jardin", short: "Hérisson", place: "Normandie · Calvados", lat: 49.19, lng: -0.368, color: SN_NORMANDIE, videos: [{ youtubeId: "UVGcfvr1OQc" }] },
+  { id: "sn2-cigogne-blanche", title: "La Cigogne Blanche", short: "Cigogne blanche", place: "Normandie", lat: 49.245, lng: -1.115, color: SN_NORMANDIE, videos: [{ youtubeId: "0REYKtV964Q" }] },
+  { id: "sn2-sept-les", title: "Archipel des 7 îles", short: "Sept-Îles", place: "Bretagne · Côtes-d'Armor", lat: 48.885, lng: -3.485, color: SN_BRE, videos: [{ youtubeId: "YdXzW2OQQ7s" }] },
+  { id: "sn2-expert-des-papillons", title: "L'Expert des Papillons", short: "Expert des Papillons", place: "Normandie · Manche", lat: 49.638, lng: -1.385, color: SN_NORMANDIE, videos: [{ youtubeId: "YdLt_VrsNNA" }] },
+  { id: "sn2-bocage-normand", title: "24 heures dans le Bocage Normand", short: "Bocage Normand", place: "Normandie · Calvados", lat: 49.034, lng: -0.677, color: SN_NORMANDIE, videos: [{ youtubeId: "gs-OS0X34kc" }] },
+  { id: "sn2-hibou-des-marais", title: "La Quête du Hibou des Marais", short: "Hibou des Marais", place: "Normandie · Manche", lat: 48.621, lng: -1.493, color: SN_NORMANDIE, videos: [{ youtubeId: "4l7O7ntL-vM" }] },
+  { id: "sn2-arbres-remarquables", title: "Les Arbres Remarquables de Normandie", short: "Arbres remarquables", place: "Normandie · Calvados", lat: 49.18, lng: -0.37, color: SN_NORMANDIE, videos: [{ youtubeId: "-8Jlz2FSWvo" }] },
+  { id: "sn2-bri-re", title: "Les Oiseaux en Brière 🐦‍⬛", short: "Brière", place: "Pays de la Loire · Loire-Atlantique", lat: 47.375, lng: -2.25, color: SN_PDL, videos: [{ youtubeId: "ze30mlgXmMw" }] },
+  { id: "sn2-mare-de-vauville", title: "Réserve naturelle de la Mare de Vauville", short: "Mare de Vauville", place: "Normandie · Manche", lat: 49.628, lng: -1.845, color: SN_NORMANDIE, videos: [{ youtubeId: "G9j1TJm34jg" }] },
+  { id: "sn2-alyte-accoucheur", title: "Macrophotographie à la recherche de l’Alyte accoucheur", short: "Alyte accoucheur", place: "Normandie · Manche", lat: 48.925, lng: -1.552, color: SN_NORMANDIE, videos: [{ youtubeId: "gkaZ4xwMUS8" }] },
+  { id: "sn2-brigade-phoque", title: "La Brigade Phoque", short: "Brigade Phoque", place: "Normandie · Calvados", lat: 49.276, lng: -0.224, color: SN_NORMANDIE, videos: [{ youtubeId: "2cK7Grbm1Ug" }] },
+  { id: "sn2-crozon", title: "Presqu'île de Crozon", short: "Crozon", place: "Bretagne · Finistère", lat: 48.245, lng: -4.49, color: SN_BRE, videos: [{ youtubeId: "E7e8HCfffvY" }] },
+  { id: "sn2-macro-arthropodes", title: "Macrophotographie du monde des Arthropodes", short: "Macro Arthropodes", place: "Normandie · Calvados", lat: 49.129, lng: -0.505, color: SN_NORMANDIE, videos: [{ youtubeId: "ePHY1Al9NLM" }] },
+  { id: "sn2-is-re", title: "Une semaine chez Serge en Isère", short: "Isère", place: "Auvergne-Rhône-Alpes · Isère", lat: 45.265, lng: 5.565, color: SN_ARA, videos: [{ youtubeId: "QyVgIEtmvwQ" }] },
+  { id: "sn2-very-bad-th-se", title: "Zapping de l’été : Very Bad Thèse", short: "Very Bad Thèse", place: "Normandie · Manche", lat: 49.095, lng: -1.097, color: SN_NORMANDIE, videos: [{ youtubeId: "jYGyqy4CVyc" }] },
+  { id: "sn2-baie-du-mont-saint-michel", title: "SOS Gravelots en Danger dans la Baie du Mont Saint-Michel", short: "Baie du Mont-Saint-Michel", place: "Normandie · Manche", lat: 48.636, lng: -1.511, color: SN_NORMANDIE, videos: [{ youtubeId: "TjqVJ0O0Kq0" }] },
+  { id: "sn2-ludofni", title: "LUDOFNI", short: "LUDOFNI", place: "Normandie · Manche", lat: 48.897, lng: -1.57, color: SN_NORMANDIE, videos: [{ youtubeId: "wMRl7Dhm6hU" }] }
+].map((d) => Object.assign({ cc: "fr", country: "France", precision: "approx", zoom: SN2_Z, color: "#8cc63f" }, d));
