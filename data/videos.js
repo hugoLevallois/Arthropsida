@@ -287,13 +287,13 @@ window.ARTHROPSIDA_ASCENTS = [
 ];
 
 /*
- * Sortie Nature - Saison 1 (vignette "Sortie Nature" du globe, fond de carte OpenStreetMap).
+ * Sortie Nature - Saison 1 (vignette "Sortie Nature" du globe, avec contours des départements).
  * Positions GPS approximatives (fichier CSV). Même format qu'une destination :
  *  - title    : nom complet (panneau) ; short : nom court (étiquette sur le globe)
  *  - videos   : une ou plusieurs vidéos { youtubeId, label } (plusieurs = deux vidéos au même endroit)
  *  - color    : une couleur par région
  */
-const SN_Z = 0.15; // altitude de la caméra au clic (petit = plus près ; minimum ~0.12 car le zoom est limité)
+const SN_Z = 0.1; // altitude de la caméra au clic (petit = plus près ; minimum ~0.03)
 const SN_NORMANDIE = "#4cc9f0", SN_HDF = "#ffb703", SN_OCC = "#ff6b9a", SN_NA = "#2ec4b6", SN_CVL = "#8cc63f", SN_KR = "#9b5de5";
 window.ARTHROPSIDA_SORTIES = [
   { id: "sn-brehal", title: "L'Estran de Saint-Martin de Bréhal", short: "Bréhal", place: "Normandie · Manche", lat: 48.91, lng: -1.568, color: SN_NORMANDIE, videos: [{ youtubeId: "z8KOjLxXygk" }] },
@@ -321,12 +321,12 @@ window.ARTHROPSIDA_SORTIES = [
 ].map((d) => Object.assign({ cc: "fr", country: "France", precision: "approx", zoom: SN_Z }, d));
 
 /*
- * Sortie Nature - Saison 2 (même fond OpenStreetMap limité à la France). Positions GPS approximatives (CSV).
+ * Sortie Nature - Saison 2 (même fond : globe satellite + contours des départements). Positions GPS approximatives (CSV).
  * Deux paires de vidéos ont exactement les mêmes coordonnées : elles forment un seul point avec deux vidéos au choix.
  * Une vidéo sans lat / lng n'a pas de point sur le globe : elle est listée sous "Lieu non renseigné" dans le panneau.
  */
 const SN_BRE = "#6a8dff", SN_PDL = "#f4a261", SN_ARA = "#e76f51";
-const SN2_Z = 0.15;
+const SN2_Z = 0.1;
 window.ARTHROPSIDA_SORTIES2 = [
   { id: "sn2-amphibiens-dragons", title: "Amphibiens & Dragons", short: "Amphibiens & Dragons", place: "Normandie · Calvados · 2 vidéos", lat: 49.056, lng: -0.385, color: SN_NORMANDIE, videos: [{ youtubeId: "T0ug-E-cJhk", label: "Les Amphibiens de nos contrées" }, { youtubeId: "m7u5xgpV-ms", label: "Des Dragons dans nos Régions !" }] },
   { id: "sn2-brame-papillons", title: "Brame du Cerf & Papillons de nuit", short: "Brame du Cerf & Papillons", place: "Normandie · Calvados · 2 vidéos", lat: 49.182, lng: -0.9, color: SN_NORMANDIE, videos: [{ youtubeId: "C0BYPWiD54s", label: "La Quête du Brame du Cerf" }, { youtubeId: "Q83P6B4xBg4", label: "Les Papillons de Nuit" }] },
