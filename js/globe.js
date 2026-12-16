@@ -1,6 +1,6 @@
 // Globe plein écran : un point lumineux par destination, clic = zoom + vidéo.
 // Une destination peut avoir des subdivisions ("spots") : au clic, elles apparaissent sur le globe.
-// Deux cartes (vignettes en haut à gauche) : "Expédition" (lieux de tournage) et "Ascension" (sommets gravis).
+// Quatre cartes (vignettes en haut à gauche) : Expédition, Ascension, Sortie Nature saisons 1 et 2.
 (function () {
   const expeditions = window.ARTHROPSIDA_VIDEOS || [];
   const ascents = window.ARTHROPSIDA_ASCENTS || [];
@@ -8,42 +8,18 @@
   const sorties2 = window.ARTHROPSIDA_SORTIES2 || [];
   const hasGeo = (d) => typeof d.lat === "number"; // les vidéos sans GPS n'ont pas de point sur le globe
 
-  // Fond de carte OpenStreetMap LIMITÉ aux zones utiles : hors de ces rectangles, aucune tuile n'est téléchargée
-  // (une tuile unie, générée localement, les remplace).
-  const BOX_FRANCE = { s: 41, n: 51.5, w: -5.5, e: 10 };
-  const BOX_COREE = { s: 33, n: 39, w: 124, e: 131 };
-  function tileBounds(x, y, l) {
-    const n = 2 ** l;
-    const lat = (yy) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * yy) / n))) * 180) / Math.PI;
-    return { n: lat(y), s: lat(y + 1), w: (x / n) * 360 - 180, e: ((x + 1) / n) * 360 - 180 };
-  }
-  let blankTile = null;
-  function blank() {
-    if (!blankTile) {
-      const c = document.createElement("canvas");
-      c.width = c.height = 1;
-      const g = c.getContext("2d");
-      g.fillStyle = "#14325f";
-      g.fillRect(0, 0, 1, 1);
-      blankTile = c.toDataURL();
-    }
-    return blankTile;
-  }
-  const osmTiles = (boxes) => (x, y, l) => {
-    const b = tileBounds(x, y, l);
-    const inside = boxes.some((r) => b.s < r.n && b.n > r.s && b.w < r.e && b.e > r.w);
-    return inside ? "https://tile.openstreetmap.org/" + l + "/" + x + "/" + y + ".png" : blank();
-  };
-  // Réglages communs des onglets "Sortie Nature" : carte légère, zoom limité, pas de relief.
+  // Réglages communs des onglets "Sortie Nature" : globe satellite + contours des départements (aucune API,
+  // aucune tuile), zoom jusqu'à l'échelle d'un département, pas de rotation automatique.
   const SORTIE_MODE = {
-    texture: "earth-blue-marble.jpg", // globe satellite quand on est loin (aucune tuile chargée)
-    bump: null,
-    bumpScale: 0,
-    tileMaxLevel: 8, // plafond de détail
-    tilesBelow: 1.0, // les tuiles ne se chargent que sous cette altitude de caméra (vue plus proche que ~le continent)
-    minDistance: 112, // zoom limité : on ne descend pas plus bas qu'une vue régionale
-    scalePoints: true,
-    declutter: true
+    texture: "earth-blue-marble.jpg",
+    bump: "earth-topology.png",
+    bumpScale: 10,
+    minDistance: 103, // on peut zoomer jusqu'à ~ un département
+    scalePoints: true, // points et anneaux rétrécissent quand on zoome
+    declutter: true, // masque les étiquettes qui se chevauchent
+    departements: true,
+    autoRotate: false, // pas de rotation : on explore la carte
+    stopSpinOnTouch: true
   };
   const MODES = {
     expedition: {
@@ -68,15 +44,13 @@
       data: sorties,
       title: "Quelles sorties nature ?",
       hint: "Saison 1 : choisissez une sortie dans la liste ou sur la carte.",
-      view: { lat: 47, lng: 6, altitude: 0.45 },
-      tiles: osmTiles([BOX_FRANCE, BOX_COREE])
+      view: { lat: 46.8, lng: 6.5, altitude: 0.27 }
     }),
     sorties2: Object.assign({}, SORTIE_MODE, {
       data: sorties2,
       title: "Quelles sorties nature ?",
       hint: "Saison 2 : choisissez une sortie dans la liste ou sur la carte.",
-      view: { lat: 47, lng: 6, altitude: 0.45 },
-      tiles: osmTiles([BOX_FRANCE])
+      view: { lat: 46.8, lng: 6.5, altitude: 0.27 }
     })
   };
   let mode = "expedition";
@@ -87,7 +61,6 @@
   const mapAttrib = document.getElementById("mapAttrib");
   let altitude = 2.4; // altitude actuelle de la caméra (mise à jour au zoom)
   // Facteur d'échelle des points / anneaux / étiquettes : 1 au loin, petit quand on zoome (onglets "scalePoints").
-  let tilesOn = false; // le moteur de tuiles est-il actif ? (selon le mode et l'altitude de la caméra)
   let current = null; // élément sélectionné : son étiquette est toujours prioritaire
   const k = () => (MODES[mode].scalePoints ? Math.min(1, Math.max(0.02, altitude / 2.4)) : 1);
   const container = document.getElementById("globe");
@@ -170,7 +143,18 @@
     .htmlLat("lat")
     .htmlLng("lng")
     .htmlAltitude(() => 0.06 * k())
-    .htmlElement((d) => d._el);
+    .htmlElement((d) => d._el)
+    .polygonsData([])
+    .polygonAltitude(0.0008)
+    .polygonSideColor(() => "rgba(0,0,0,0)")
+    .polygonStrokeColor(() => "rgba(255,255,255,0.6)")
+    .polygonsTransitionDuration(0)
+    .onPolygonHover((d) => {
+      hoverDep = d || null;
+      container.style.cursor = d ? "pointer" : "";
+      styleDepartements();
+    })
+    .onPolygonClick((d) => zoomToDepartement(d));
 
   function setShown(items) {
     if (items.length === shown.length && items.every((x, i) => x === shown[i])) return;
@@ -182,6 +166,12 @@
   controls.autoRotate = true;
   controls.autoRotateSpeed = 0.45;
   controls.minDistance = 110; // permet de zoomer au niveau d'une île
+  // Onglets "explorer" : dès qu'on touche au globe (zoom à la molette / pincement, glisser), la rotation s'arrête.
+  const stopSpin = () => {
+    if (MODES[mode].stopSpinOnTouch) controls.autoRotate = false;
+  };
+  controls.addEventListener("start", stopSpin);
+  container.addEventListener("wheel", stopSpin, { passive: true });
 
   // Réapplique les accesseurs dépendant du zoom (de nouvelles fonctions forcent le rafraîchissement).
   let lastK = 1;
@@ -194,19 +184,112 @@
       .ringPropagationSpeed((d) => (d.parent ? 0.35 : 2) * k())
       .htmlAltitude(() => 0.06 * k());
   }
-  // Active / coupe les tuiles OpenStreetMap : seulement dans les onglets concernés ET quand on est assez près.
-  function applyTiles() {
-    const m = MODES[mode];
-    const want = !!m.tiles && altitude < (m.tilesBelow || Infinity);
-    if (want === tilesOn) return;
-    tilesOn = want;
-    world.globeTileEngineUrl(want ? m.tiles : null);
-    mapAttrib.classList.toggle("show", want);
-    document.body.classList.toggle("map-light", want); // fond de carte clair : interface plus opaque
+  // ---- Départements (onglets "Sortie Nature") --------------------------------------------------------
+  // Contours chargés à la demande (data/france-departements.js, ~66 Ko compressés) puis dessinés sur le globe.
+  // Un département qui contient des sorties est teinté ; au survol : son nom et son nombre de sorties.
+  let depFeatures = null;
+  let depLoading = false;
+  let hoverDep = null;
+  let depInfo = {}; // code -> { nom, items: [...] } pour l'onglet actif
+
+  function loadDepartements(done) {
+    if (window.ARTHROPSIDA_DEPARTEMENTS) return done();
+    if (depLoading) return;
+    depLoading = true;
+    const sc = document.createElement("script");
+    sc.src = "data/france-departements.js";
+    sc.onload = () => { depLoading = false; done(); };
+    sc.onerror = () => { depLoading = false; };
+    document.head.append(sc);
   }
+
+  function inRing(lng, lat, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  const polysOf = (f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates);
+  function depOf(lat, lng) {
+    // 1) le département qui contient le point ; 2) sinon (côte, île) le plus proche à moins de ~40 km
+    let best = null, bestD = 0.36 * 0.36;
+    for (const f of depFeatures) {
+      for (const poly of polysOf(f)) {
+        if (inRing(lng, lat, poly[0]) && !poly.slice(1).some((h) => inRing(lng, lat, h))) return f;
+        const c = Math.cos((lat * Math.PI) / 180);
+        for (const [x, y] of poly[0]) {
+          const d = ((x - lng) * c) ** 2 + (y - lat) ** 2;
+          if (d < bestD) { bestD = d; best = f; }
+        }
+      }
+    }
+    return best;
+  }
+
+  const rgba = (hex, a) => {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+  };
+  function styleDepartements() {
+    world
+      .polygonCapColor((f) => {
+        const info = depInfo[f.properties.code];
+        if (f === hoverDep) return info ? rgba(colorOf(info.items[0]), 0.68) : "rgba(255,255,255,0.25)";
+        return info ? rgba(colorOf(info.items[0]), 0.5) : "rgba(6,16,40,0.42)";
+      })
+      .polygonLabel((f) => {
+        const info = depInfo[f.properties.code];
+        const n = info ? info.items.length : 0;
+        return '<div class="dep-tip"><b>' + f.properties.nom + "</b> (" + f.properties.code + ")" +
+          (n ? "<br>" + n + " sortie" + (n > 1 ? "s" : "") : "") + "</div>";
+      });
+  }
+
+  function applyDepartements() {
+    const on = !!MODES[mode].departements;
+    mapAttrib.classList.toggle("show", on);
+    hoverDep = null;
+    if (!on) {
+      world.polygonsData([]);
+      return;
+    }
+    loadDepartements(() => {
+      if (!MODES[mode].departements) return;
+      depFeatures = window.ARTHROPSIDA_DEPARTEMENTS.features;
+      depInfo = {};
+      videos.filter(hasGeo).forEach((v) => {
+        const f = depOf(v.lat, v.lng);
+        if (!f) return;
+        const code = f.properties.code;
+        (depInfo[code] = depInfo[code] || { items: [] }).items.push(v);
+      });
+      styleDepartements();
+      world.polygonsData(depFeatures);
+    });
+  }
+
+  // Clic sur un département : la caméra s'y rapproche (centrée sur ses sorties s'il y en a).
+  function zoomToDepartement(f) {
+    if (!f) return;
+    stopSpin();
+    const info = depInfo[f.properties.code];
+    let lat, lng;
+    if (info) {
+      lat = info.items.reduce((a, v) => a + v.lat, 0) / info.items.length;
+      lng = info.items.reduce((a, v) => a + v.lng, 0) / info.items.length;
+    } else {
+      const ring = polysOf(f).sort((a, b) => b[0].length - a[0].length)[0][0];
+      lat = ring.reduce((a, p) => a + p[1], 0) / ring.length;
+      lng = ring.reduce((a, p) => a + p[0], 0) / ring.length;
+    }
+    const shift = window.innerWidth > 860 ? 24 * 0.09 : 0;
+    world.pointOfView({ lat, lng: lng + shift, altitude: 0.09 }, 1000);
+  }
+
   world.onZoom((pov) => {
     altitude = pov.altitude;
-    applyTiles();
     if (MODES[mode].scalePoints && Math.abs(Math.log(k() / lastK)) > 0.12) refreshScale();
   });
 
@@ -327,7 +410,7 @@
     if (mediaIndex === undefined && hasGeo(v)) {
       const altitude = v.zoom || 1.4;
       // Décale légèrement la vue pour que le lieu ne soit pas caché par le panneau.
-      // Sur les cartes très zoomées (OpenStreetMap), le décalage est plus fort : la vue est plus étroite.
+      // Sur les onglets très zoomés (Sortie Nature), le décalage est plus fort : la vue est plus étroite.
       const shift = window.innerWidth > 860 ? (MODES[mode].scalePoints ? 24 : 10) * altitude : 0;
       world.pointOfView({ lat: v.lat, lng: v.lng + shift, altitude }, 1500);
     }
@@ -442,19 +525,14 @@
     world.globeImageUrl(IMG + m.texture);
     world.bumpImageUrl(m.bump ? IMG + m.bump : null);
     try { world.globeMaterial().bumpScale = m.bumpScale; } catch (e) {}
-    // Tuiles OpenStreetMap seulement dans l'onglet qui les demande ; sinon on retire le moteur de tuiles.
-    if (m.tileMaxLevel) world.globeTileEngineMaxLevel(m.tileMaxLevel);
     controls.minDistance = m.minDistance || 110;
-    // Chaque onglet a ses zones de tuiles (ex. Corée en saison 1 seulement) : on vide le cache puis on réévalue.
-    try { world.globeTileEngineClearCache(); } catch (e) {}
-    tilesOn = null;
-    applyTiles();
     refreshScale();
+    applyDepartements();
     current = null;
     detail.replaceChildren();
     buildList();
     setShown(videos.filter(hasGeo));
-    controls.autoRotate = true;
+    controls.autoRotate = m.autoRotate !== false;
     world.pointOfView(m.view, 1500);
   }
   modeSwitch.querySelectorAll(".mode-card").forEach((b) =>
