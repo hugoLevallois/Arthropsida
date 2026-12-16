@@ -215,381 +215,394 @@ window.ARTHROPSIDA_TREE = ["Animalia", "Animaux", "R", [
       ]],
       ["Pycnogonida", "Pycnogonides", "C"]
     ]],
-    ["Myriapoda", "Myriapodes", "SE", [
-      ["Chilopoda", "Chilopodes (mille-pattes carnivores)", "C", [
-        ["Scolopendromorpha", "Scolopendres", "O", [
-          ["Scolopendra cingulata", "Scolopendre ceinturée", "S"]
-        ]],
-        ["Lithobiomorpha", "Lithobies", "O", [
-          ["Lithobius forficatus", "Lithobie à pinces", "S"]
-        ]],
-        ["Scutigeromorpha", "Scutigères", "O", [
-          ["Scutigera coleoptrata", "Scutigère véloce", "S"]
-        ]],
-        ["Geophilomorpha", "Géophilomorphes", "O", [
-          ["Geophilidae", "Géophiles", "F"]
-        ]]
-      ]],
-      ["Diplopoda", "Diplopodes (mille-pattes)", "C", [
-        ["Julida", "Iules", "O", [
-          ["Ommatoiulus sabulosus", "Iule des sables", "S"]
-        ]],
-        ["Glomerida", "Gloméris", "O", [
-          ["Glomeris marginata", "Gloméris marginé", "S"]
-        ]],
-        ["Polydesmida", "Polydesmes", "O"],
-        ["Spirostreptida", "Spirostreptides", "O", [
-          ["Alipes", "", "G"]
-        ]]
-      ]]
-    ]],
-    ["Crustacea", "Crustacés", "SE", [
-      ["Malacostraca", "Malacostracés", "C", [
-        ["Decapoda", "Décapodes", "O", [
-          ["Brachyura", "Crabes (brachyoures)", "IO", [
-            ["Carcinus maenas", "Crabe vert", "S"],
-            ["Ocypode", "Ocypodes", "G"],
-            ["Pachygrapsus marmoratus", "Grapse marbré", "S"],
-            ["Necora puber", "Étrille", "S"],
-            ["Pisa tetraodon", "Pise à quatre dents", "S"],
-            ["Grapsus adscensionis", "Grapse atlantique", "S"],
-            ["Potamon ibericum", "Crabe bleu de Turquie", "S"]
+    ["Mandibulata", "Mandibulates", "CL", [
+      ["Myriapoda", "Myriapodes", "SE", [
+        ["Chilopoda", "Chilopodes (mille-pattes carnivores)", "C", [
+          ["Scolopendromorpha", "Scolopendres", "O", [
+            ["Scolopendra cingulata", "Scolopendre ceinturée", "S"]
           ]],
-          ["Anomura", "Anomoures (bernard-l'ermite, porcellanes…)", "IO", [
-            ["Coenobita", "Cénobites", "G"],
-            ["Porcellana platycheles", "Porcellane grise", "S"],
-            ["Birgus latro", "Crabe de cocotier", "S"]
+          ["Lithobiomorpha", "Lithobies", "O", [
+            ["Lithobius forficatus", "Lithobie à pinces", "S"]
           ]],
-          ["Caridea", "Crevettes (carides)", "IO", [
-            ["Palaemon serratus", "Crevette bouquet", "S"],
-            ["Neocaridina davidi", "Crevette Red Cherry", "S"]
+          ["Scutigeromorpha", "Scutigères", "O", [
+            ["Scutigera coleoptrata", "Scutigère véloce", "S"]
           ]],
-          ["Astacidea", "Homards et écrevisses", "IO", [
-            ["Homarus gammarus", "Homard européen", "S"],
-            ["Astacus astacus", "Écrevisse à pattes rouges", "S"]
-          ]],
-          ["Achelata", "Langoustes", "IO", [
-            ["Panulirus longipes", "Langouste diablotin", "S"]
+          ["Geophilomorpha", "Géophilomorphes", "O", [
+            ["Geophilidae", "Géophiles", "F"]
           ]]
         ]],
-        ["Isopoda", "Isopodes (cloportes)", "O", [
-          ["Porcellio scaber", "Cloporte commun", "S"],
-          ["Armadillidium vulgare", "Cloporte rugueux (boule)", "S"],
-          ["Armadillidium granulatum", "", "S"],
-          ["Armadillo officinalis", "", "S"]
-        ]],
-        ["Amphipoda", "Amphipodes", "O", [
-          ["Gammarus pulex", "Gammare d'eau douce", "S"],
-          ["Talitrus saltator", "Puce de mer", "S"]
-        ]],
-        ["Euphausiacea", "Krills", "O", [
-          ["Euphausia superba", "Krill antarctique", "S"]
-        ]],
-        ["Stomatopoda", "Squilles", "O", [
-          ["Odontodactylus scyllarus", "Squille multicolore", "S"]
+        ["Diplopoda", "Diplopodes (mille-pattes)", "C", [
+          ["Julida", "Iules", "O", [
+            ["Ommatoiulus sabulosus", "Iule des sables", "S"]
+          ]],
+          ["Glomerida", "Gloméris", "O", [
+            ["Glomeris marginata", "Gloméris marginé", "S"]
+          ]],
+          ["Polydesmida", "Polydesmes", "O"],
+          ["Spirostreptida", "Spirostreptides", "O", [
+            ["Alipes", "", "G"]
+          ]]
         ]]
       ]],
-      ["Branchiopoda", "Branchiopodes", "C", [
-        ["Daphnia", "Daphnies", "G"],
-        ["Triops cancriformis", "Triops", "S"]
-      ]],
-      ["Copepoda", "Copépodes", "C"],
-      ["Cirripedia", "Balanes et anatifes", "C", [
-        ["Semibalanus balanoides", "Balane commune", "S"]
-      ]],
-      ["Ostracoda", "Ostracodes", "C"]
-    ]],
-    ["Hexapoda", "Hexapodes", "SE", [
-      ["Collembola", "Collemboles", "C"],
-      ["Protura", "Protoures", "C"],
-      ["Diplura", "Diploures", "C"],
-      ["Insecta", "Insectes", "C", [
-        ["Archaeognatha", "Archéognathes", "O"],
-        ["Dicondylia", "Dicondyliens", "CL", [
-          ["Zygentoma", "Poissons d'argent", "O", [
-            ["Lepisma saccharina", "Lépisme argenté", "S"]
+      ["Pancrustacea", "Pancrustacés", "CL", [
+        ["Allotriocarida", "Allotriocarides", "CL", [
+          ["Cephalocarida", "Céphalocarides", "C"],
+          ["Remipedia", "Rémipèdes", "C"],
+          ["Branchiopoda", "Branchiopodes", "C", [
+            ["Daphnia", "Daphnies", "G"],
+            ["Triops cancriformis", "Triops", "S"]
           ]],
-          ["Pterygota", "Ptérygotes", "CL", [
-            ["Palaeoptera", "Paléoptères", "CL", [
-              ["Ephemeroptera", "Éphémères", "O"],
-              ["Odonata", "Libellules et demoiselles", "O", [
-                ["Libellulidae", "Libellules", "F", [
-                  ["Libellula depressa", "Libellule déprimée", "S"],
-                  ["Sympetrum sanguineum", "Sympétrum sanguin", "S"],
-                  ["Sympetrum meridionale", "Sympétrum méridional", "S"],
-                  ["Libellula flava", "", "S"]
+          ["Hexapoda", "Hexapodes", "SE", [
+            ["Collembola", "Collemboles", "C"],
+            ["Protura", "Protoures", "C"],
+            ["Diplura", "Diploures", "C"],
+            ["Insecta", "Insectes", "C", [
+              ["Archaeognatha", "Archéognathes", "O"],
+              ["Dicondylia", "Dicondyliens", "CL", [
+                ["Zygentoma", "Poissons d'argent", "O", [
+                  ["Lepisma saccharina", "Lépisme argenté", "S"]
                 ]],
-                ["Aeshnidae", "Aeschnes", "F", [
-                  ["Anax imperator", "Anax empereur", "S"]
-                ]],
-                ["Coenagrionidae", "Agrions", "F", [
-                  ["Ischnura elegans", "Agrion élégant", "S"],
-                  ["Enallagma cyathigerum", "Agrion porte-coupe", "S"]
-                ]],
-                ["Calopterygidae", "Caloptéryx", "F", [
-                  ["Calopteryx splendens", "Caloptéryx éclatant", "S"],
-                  ["Calopteryx virgo", "Caloptéryx vierge", "S"]
-                ]],
-                ["Gomphidae", "Gomphes", "F", [
-                  ["Onychogomphus uncatus", "Gomphe à crochets", "S"]
-                ]],
-                ["Platycnemididae", "Pennipattes", "F", [
-                  ["Platycnemis pennipes", "Pennipatte bleuâtre", "S"]
-                ]],
-                ["Corduliidae", "Cordulies", "F", [
-                  ["Oxygastra curtisii", "Cordulie à corps fin", "S"]
-                ]]
-              ]]
-            ]],
-            ["Neoptera", "Néoptères", "CL", [
-              ["Polyneoptera", "Polynéoptères", "CL", [
-                ["Orthoptera", "Criquets, sauterelles et grillons", "O", [
-                  ["Acrididae", "Criquets", "F", [
-                    ["Locusta migratoria", "Criquet migrateur", "S"],
-                    ["Oedipoda caerulescens", "Œdipode turquoise", "S"],
-                    ["Chorthippus albomarginatus", "Criquet marginé", "S"],
-                    ["Anacridium aegyptium", "Criquet égyptien", "S"]
+                ["Pterygota", "Ptérygotes", "CL", [
+                  ["Palaeoptera", "Paléoptères", "CL", [
+                    ["Ephemeroptera", "Éphémères", "O"],
+                    ["Odonata", "Libellules et demoiselles", "O", [
+                      ["Libellulidae", "Libellules", "F", [
+                        ["Libellula depressa", "Libellule déprimée", "S"],
+                        ["Sympetrum sanguineum", "Sympétrum sanguin", "S"],
+                        ["Sympetrum meridionale", "Sympétrum méridional", "S"],
+                        ["Libellula flava", "", "S"]
+                      ]],
+                      ["Aeshnidae", "Aeschnes", "F", [
+                        ["Anax imperator", "Anax empereur", "S"]
+                      ]],
+                      ["Coenagrionidae", "Agrions", "F", [
+                        ["Ischnura elegans", "Agrion élégant", "S"],
+                        ["Enallagma cyathigerum", "Agrion porte-coupe", "S"]
+                      ]],
+                      ["Calopterygidae", "Caloptéryx", "F", [
+                        ["Calopteryx splendens", "Caloptéryx éclatant", "S"],
+                        ["Calopteryx virgo", "Caloptéryx vierge", "S"]
+                      ]],
+                      ["Gomphidae", "Gomphes", "F", [
+                        ["Onychogomphus uncatus", "Gomphe à crochets", "S"]
+                      ]],
+                      ["Platycnemididae", "Pennipattes", "F", [
+                        ["Platycnemis pennipes", "Pennipatte bleuâtre", "S"]
+                      ]],
+                      ["Corduliidae", "Cordulies", "F", [
+                        ["Oxygastra curtisii", "Cordulie à corps fin", "S"]
+                      ]]
+                    ]]
                   ]],
-                  ["Tettigoniidae", "Sauterelles", "F", [
-                    ["Tettigonia viridissima", "Grande sauterelle verte", "S"],
-                    ["Pholidoptera griseoaptera", "Decticelle cendrée", "S"],
-                    ["Roeseliana roeselii", "Decticelle bariolée", "S"],
-                    ["Tettigonia cantans", "Sauterelle cymbalière", "S"],
-                    ["Decticus verrucivorus", "Dectique verrucivore", "S"],
-                    ["Decticus albifrons", "Dectique à front blanc", "S"],
-                    ["Meconema thalassinum", "Méconème tambourinaire", "S"]
-                  ]],
-                  ["Gryllidae", "Grillons", "F", [
-                    ["Gryllus campestris", "Grillon champêtre", "S"]
-                  ]],
-                  ["Gryllotalpidae", "Courtilières", "F", [
-                    ["Gryllotalpa gryllotalpa", "Courtilière commune", "S"]
-                  ]],
-                  ["Trigonidiidae", "Grillons des bois et apparentés", "F", [
-                    ["Nemobius sylvestris", "Grillon des bois", "S"]
-                  ]],
-                  ["Phaeophilacris", "", "G"],
-                  ["Phyteumas purpurascens", "", "S"],
-                  ["Paranothrotes margaritae", "", "S"]
-                ]],
-                ["Phasmatodea", "Phasmes", "O", [
-                  ["Clonopsis gallica", "Phasme gaulois", "S"],
-                  ["Megacrania tsudai", "", "S"]
-                ]],
-                ["Mantodea", "Mantes", "O", [
-                  ["Mantidae", "Mantidés", "F", [
-                    ["Mantis religiosa", "Mante religieuse", "S"]
-                  ]],
-                  ["Empusidae", "Empuses", "F", [
-                    ["Empusa pennata", "Empuse commune", "S"]
-                  ]]
-                ]],
-                ["Blattodea", "Blattes et termites", "O", [
-                  ["Blattidae", "Blattes", "F", [
-                    ["Periplaneta americana", "Blatte américaine", "S"]
-                  ]],
-                  ["Ectobiidae", "Blattes des bois", "F"],
-                  ["Isoptera", "Termites", "CL", [
-                    ["Termitidae", "Termitidés", "F", [
-                      ["Macrotermes", "Termites (Macrotermes)", "G"]
+                  ["Neoptera", "Néoptères", "CL", [
+                    ["Polyneoptera", "Polynéoptères", "CL", [
+                      ["Orthoptera", "Criquets, sauterelles et grillons", "O", [
+                        ["Acrididae", "Criquets", "F", [
+                          ["Locusta migratoria", "Criquet migrateur", "S"],
+                          ["Oedipoda caerulescens", "Œdipode turquoise", "S"],
+                          ["Chorthippus albomarginatus", "Criquet marginé", "S"],
+                          ["Anacridium aegyptium", "Criquet égyptien", "S"]
+                        ]],
+                        ["Tettigoniidae", "Sauterelles", "F", [
+                          ["Tettigonia viridissima", "Grande sauterelle verte", "S"],
+                          ["Pholidoptera griseoaptera", "Decticelle cendrée", "S"],
+                          ["Roeseliana roeselii", "Decticelle bariolée", "S"],
+                          ["Tettigonia cantans", "Sauterelle cymbalière", "S"],
+                          ["Decticus verrucivorus", "Dectique verrucivore", "S"],
+                          ["Decticus albifrons", "Dectique à front blanc", "S"],
+                          ["Meconema thalassinum", "Méconème tambourinaire", "S"]
+                        ]],
+                        ["Gryllidae", "Grillons", "F", [
+                          ["Gryllus campestris", "Grillon champêtre", "S"]
+                        ]],
+                        ["Gryllotalpidae", "Courtilières", "F", [
+                          ["Gryllotalpa gryllotalpa", "Courtilière commune", "S"]
+                        ]],
+                        ["Trigonidiidae", "Grillons des bois et apparentés", "F", [
+                          ["Nemobius sylvestris", "Grillon des bois", "S"]
+                        ]],
+                        ["Phaeophilacris", "", "G"],
+                        ["Phyteumas purpurascens", "", "S"],
+                        ["Paranothrotes margaritae", "", "S"]
+                      ]],
+                      ["Phasmatodea", "Phasmes", "O", [
+                        ["Clonopsis gallica", "Phasme gaulois", "S"],
+                        ["Megacrania tsudai", "", "S"]
+                      ]],
+                      ["Mantodea", "Mantes", "O", [
+                        ["Mantidae", "Mantidés", "F", [
+                          ["Mantis religiosa", "Mante religieuse", "S"]
+                        ]],
+                        ["Empusidae", "Empuses", "F", [
+                          ["Empusa pennata", "Empuse commune", "S"]
+                        ]]
+                      ]],
+                      ["Blattodea", "Blattes et termites", "O", [
+                        ["Blattidae", "Blattes", "F", [
+                          ["Periplaneta americana", "Blatte américaine", "S"]
+                        ]],
+                        ["Ectobiidae", "Blattes des bois", "F"],
+                        ["Isoptera", "Termites", "CL", [
+                          ["Termitidae", "Termitidés", "F", [
+                            ["Macrotermes", "Termites (Macrotermes)", "G"]
+                          ]]
+                        ]]
+                      ]],
+                      ["Plecoptera", "Plécoptères", "O"],
+                      ["Dermaptera", "Perce-oreilles", "O", [
+                        ["Forficula auricularia", "Perce-oreille commun", "S"],
+                        ["Labidura riparia", "Perce-oreille des plages", "S"]
+                      ]],
+                      ["Embioptera", "Embioptères", "O"],
+                      ["Zoraptera", "Zoraptères", "O"],
+                      ["Grylloblattodea", "Grylloblattodes", "O"],
+                      ["Mantophasmatodea", "Mantophasmatodées", "O"]
+                    ]],
+                    ["Paraneoptera", "Paranéoptères", "CL", [
+                      ["Psocodea", "Psoques et poux", "O"],
+                      ["Hemiptera", "Punaises, cigales et pucerons", "O", [
+                        ["Pentatomidae", "Punaises des bois", "F", [
+                          ["Palomena prasina", "Punaise verte", "S"],
+                          ["Graphosoma italicum", "Punaise arlequin", "S"],
+                          ["Halyomorpha halys", "Punaise diabolique", "S"],
+                          ["Graphosoma semipunctatum", "Graphosome", "S"]
+                        ]],
+                        ["Cicadidae", "Cigales", "F", [
+                          ["Cicada orni", "Cigale grise", "S"]
+                        ]],
+                        ["Aphididae", "Pucerons", "F", [
+                          ["Aphis fabae", "Puceron noir de la fève", "S"]
+                        ]],
+                        ["Reduviidae", "Réduves", "F", [
+                          ["Reduvius personatus", "Réduve masqué", "S"]
+                        ]],
+                        ["Notonectidae", "Notonectes", "F", [
+                          ["Notonecta glauca", "Notonecte glauque", "S"]
+                        ]],
+                        ["Gerridae", "Gerris (punaises d'eau)", "F"]
+                      ]],
+                      ["Thysanoptera", "Thysanoptères", "O"]
+                    ]],
+                    ["Holometabola", "Holométaboles", "CL", [
+                      ["Coleoptera", "Coléoptères", "O", [
+                        ["Coccinellidae", "Coccinelles", "F", [
+                          ["Coccinella septempunctata", "Coccinelle à sept points", "S"],
+                          ["Harmonia axyridis", "Coccinelle asiatique", "S"]
+                        ]],
+                        ["Carabidae", "Carabes", "F", [
+                          ["Carabus auratus", "Carabe doré", "S"],
+                          ["Calomera littoralis", "Cicindèle des plages", "S"],
+                          ["Cicindela hybrida", "Cicindèle hybride", "S"]
+                        ]],
+                        ["Cerambycidae", "Longicornes", "F", [
+                          ["Rosalia alpina", "Rosalie des Alpes", "S"],
+                          ["Cerambyx cerdo", "Grand capricorne", "S"],
+                          ["Leptura aurulenta", "Lepture couleur d'or", "S"]
+                        ]],
+                        ["Lucanidae", "Lucanes", "F", [
+                          ["Lucanus cervus", "Lucane cerf-volant", "S"],
+                          ["Dorcus parallelipipedus", "Petite biche", "S"]
+                        ]],
+                        ["Scarabaeidae", "Scarabées", "F", [
+                          ["Scarabaeus sacer", "Scarabée sacré", "S"],
+                          ["Oryctes nasicornis", "Orycte rhinocéros", "S"],
+                          ["Cetonia aurata", "Cétoine dorée", "S"]
+                        ]],
+                        ["Lampyridae", "Lucioles et vers luisants", "F", [
+                          ["Lampyris noctiluca", "Ver luisant", "S"]
+                        ]],
+                        ["Meloidae", "Méloés", "F", [
+                          ["Meloe proscarabaeus", "Méloé printanier", "S"]
+                        ]],
+                        ["Dytiscidae", "Dytiques", "F", [
+                          ["Dytiscus marginalis", "Dytique bordé", "S"]
+                        ]],
+                        ["Chrysomelidae", "Chrysomèles", "F", [
+                          ["Leptinotarsa decemlineata", "Doryphore", "S"],
+                          ["Timarcha goettingensis", "Petit coléoptère à nez sanglant", "S"]
+                        ]],
+                        ["Tenebrionidae", "Ténébrions", "F", [
+                          ["Tenebrio molitor", "Ver de farine", "S"],
+                          ["Pimelia", "Pimélies", "G"]
+                        ]],
+                        ["Gyrinidae", "Gyrins (tourniquets)", "F"],
+                        ["Geotrupidae", "Géotrupes", "F", [
+                          ["Anoplotrupes stercorosus", "Géotrupe des bois", "S"]
+                        ]]
+                      ]],
+                      ["Diptera", "Mouches et moustiques", "O", [
+                        ["Syrphidae", "Syrphes", "F", [
+                          ["Episyrphus balteatus", "Syrphe ceinturé", "S"],
+                          ["Volucella zonaria", "Volucelle zonée", "S"]
+                        ]],
+                        ["Culicidae", "Moustiques", "F", [
+                          ["Aedes albopictus", "Moustique tigre", "S"]
+                        ]],
+                        ["Calliphoridae", "Mouches bleues et vertes", "F", [
+                          ["Calliphora vomitoria", "Mouche bleue de la viande", "S"],
+                          ["Lucilia caesar", "", "S"]
+                        ]],
+                        ["Drosophilidae", "Drosophiles", "F", [
+                          ["Drosophila melanogaster", "Mouche du vinaigre", "S"]
+                        ]],
+                        ["Tipulidae", "Tipules", "F"],
+                        ["Asilidae", "Asiles", "F", [
+                          ["Dasypogon diadema", "Dasypogon diadème", "S"]
+                        ]],
+                        ["Sarcophagidae", "Sarcophagidés (mouches à damier)", "F", [
+                          ["Sarcophaga carnaria", "", "S"]
+                        ]]
+                      ]],
+                      ["Hymenoptera", "Abeilles, guêpes et fourmis", "O", [
+                        ["Apidae", "Abeilles et bourdons", "F", [
+                          ["Apis mellifera", "Abeille domestique", "S"],
+                          ["Bombus terrestris", "Bourdon terrestre", "S"],
+                          ["Xylocopa violacea", "Xylocope violet", "S"]
+                        ]],
+                        ["Vespidae", "Guêpes et frelons", "F", [
+                          ["Vespa crabro", "Frelon européen", "S"],
+                          ["Vespa velutina", "Frelon asiatique", "S"],
+                          ["Polistes dominula", "Poliste gaulois", "S"]
+                        ]],
+                        ["Formicidae", "Fourmis", "F", [
+                          ["Lasius niger", "Fourmi noire des jardins", "S"],
+                          ["Messor", "Fourmis moissonneuses", "G", [
+                            ["Messor barbarus", "Fourmi moissonneuse", "S"]
+                          ]],
+                          ["Formica", "Fourmis rousses", "G", [
+                            ["Formica rufa", "Fourmi rousse des bois", "S"]
+                          ]],
+                          ["Oecophylla longinoda", "Fourmi tisserande", "S"]
+                        ]],
+                        ["Ichneumonidae", "Ichneumons", "F"],
+                        ["Sphecidae", "Sphécidés", "F", [
+                          ["Podalonia", "Podalonies", "G"],
+                          ["Ammophila heydeni", "Ammophile de Heyden", "S"],
+                          ["Sceliphron spirifex", "Pélopée tourneur", "S"]
+                        ]],
+                        ["Mutillidae", "Fourmis de velours", "F", [
+                          ["Nemka viduata", "Fourmi de velours", "S"]
+                        ]]
+                      ]],
+                      ["Lepidoptera", "Papillons", "O", [
+                        ["Papilionidae", "Papilionidés", "F", [
+                          ["Papilio machaon", "Machaon", "S"],
+                          ["Iphiclides podalirius", "Flambé", "S"],
+                          ["Zerynthia rumina", "Proserpine", "S"],
+                          ["Graphium sarpedon", "Voilier bleu", "S"]
+                        ]],
+                        ["Pieridae", "Piérides", "F", [
+                          ["Pieris brassicae", "Piéride du chou", "S"],
+                          ["Gonepteryx rhamni", "Citron", "S"],
+                          ["Colias crocea", "Souci", "S"]
+                        ]],
+                        ["Nymphalidae", "Nymphalidés", "F", [
+                          ["Vanessa atalanta", "Vulcain", "S"],
+                          ["Aglais io", "Paon-du-jour", "S"],
+                          ["Danaus plexippus", "Monarque", "S"],
+                          ["Argynnis paphia", "Tabac d'Espagne", "S"],
+                          ["Danaus genutia", "Monarque indien", "S"]
+                        ]],
+                        ["Lycaenidae", "Lycènes", "F", [
+                          ["Polyommatus icarus", "Azuré commun", "S"]
+                        ]],
+                        ["Saturniidae", "Saturnies", "F", [
+                          ["Saturnia pyri", "Grand paon de nuit", "S"]
+                        ]],
+                        ["Sphingidae", "Sphinx", "F", [
+                          ["Macroglossum stellatarum", "Moro-sphinx", "S"],
+                          ["Acherontia atropos", "Sphinx tête de mort", "S"],
+                          ["Hyles euphorbiae", "Sphinx de l'euphorbe", "S"]
+                        ]],
+                        ["Erebidae", "Érébidés", "F", [
+                          ["Arctia caja", "Écaille martre", "S"],
+                          ["Euproctis chrysorrhoea", "Cul-brun", "S"],
+                          ["Catocala electa", "Élue", "S"]
+                        ]],
+                        ["Cossidae", "Cossidés (cossus)", "F", [
+                          ["Cossus cossus", "Cossus gâte-bois", "S"]
+                        ]]
+                      ]],
+                      ["Mecoptera", "Mécoptères", "O", [
+                        ["Panorpa communis", "Mouche-scorpion commune", "S"]
+                      ]],
+                      ["Megaloptera", "Mégaloptères", "O"],
+                      ["Neuroptera", "Fourmilions et chrysopes", "O", [
+                        ["Myrmeleontidae", "Fourmilions", "F", [
+                          ["Myrmeleon formicarius", "Fourmilion commun", "S"]
+                        ]],
+                        ["Chrysopidae", "Chrysopes", "F", [
+                          ["Chrysoperla carnea", "Chrysope verte", "S"]
+                        ]]
+                      ]],
+                      ["Raphidioptera", "Raphidioptères", "O"],
+                      ["Siphonaptera", "Puces", "O", [
+                        ["Pulex irritans", "Puce de l'homme", "S"]
+                      ]],
+                      ["Strepsiptera", "Strepsiptères", "O"],
+                      ["Trichoptera", "Phryganes", "O"]
                     ]]
                   ]]
-                ]],
-                ["Plecoptera", "Plécoptères", "O"],
-                ["Dermaptera", "Perce-oreilles", "O", [
-                  ["Forficula auricularia", "Perce-oreille commun", "S"],
-                  ["Labidura riparia", "Perce-oreille des plages", "S"]
-                ]],
-                ["Embioptera", "Embioptères", "O"],
-                ["Zoraptera", "Zoraptères", "O"],
-                ["Grylloblattodea", "Grylloblattodes", "O"],
-                ["Mantophasmatodea", "Mantophasmatodées", "O"]
-              ]],
-              ["Paraneoptera", "Paranéoptères", "CL", [
-                ["Psocodea", "Psoques et poux", "O"],
-                ["Hemiptera", "Punaises, cigales et pucerons", "O", [
-                  ["Pentatomidae", "Punaises des bois", "F", [
-                    ["Palomena prasina", "Punaise verte", "S"],
-                    ["Graphosoma italicum", "Punaise arlequin", "S"],
-                    ["Halyomorpha halys", "Punaise diabolique", "S"],
-                    ["Graphosoma semipunctatum", "Graphosome", "S"]
-                  ]],
-                  ["Cicadidae", "Cigales", "F", [
-                    ["Cicada orni", "Cigale grise", "S"]
-                  ]],
-                  ["Aphididae", "Pucerons", "F", [
-                    ["Aphis fabae", "Puceron noir de la fève", "S"]
-                  ]],
-                  ["Reduviidae", "Réduves", "F", [
-                    ["Reduvius personatus", "Réduve masqué", "S"]
-                  ]],
-                  ["Notonectidae", "Notonectes", "F", [
-                    ["Notonecta glauca", "Notonecte glauque", "S"]
-                  ]],
-                  ["Gerridae", "Gerris (punaises d'eau)", "F"]
-                ]],
-                ["Thysanoptera", "Thysanoptères", "O"]
-              ]],
-              ["Holometabola", "Holométaboles", "CL", [
-                ["Coleoptera", "Coléoptères", "O", [
-                  ["Coccinellidae", "Coccinelles", "F", [
-                    ["Coccinella septempunctata", "Coccinelle à sept points", "S"],
-                    ["Harmonia axyridis", "Coccinelle asiatique", "S"]
-                  ]],
-                  ["Carabidae", "Carabes", "F", [
-                    ["Carabus auratus", "Carabe doré", "S"],
-                    ["Calomera littoralis", "Cicindèle des plages", "S"],
-                    ["Cicindela hybrida", "Cicindèle hybride", "S"]
-                  ]],
-                  ["Cerambycidae", "Longicornes", "F", [
-                    ["Rosalia alpina", "Rosalie des Alpes", "S"],
-                    ["Cerambyx cerdo", "Grand capricorne", "S"],
-                    ["Leptura aurulenta", "Lepture couleur d'or", "S"]
-                  ]],
-                  ["Lucanidae", "Lucanes", "F", [
-                    ["Lucanus cervus", "Lucane cerf-volant", "S"],
-                    ["Dorcus parallelipipedus", "Petite biche", "S"]
-                  ]],
-                  ["Scarabaeidae", "Scarabées", "F", [
-                    ["Scarabaeus sacer", "Scarabée sacré", "S"],
-                    ["Oryctes nasicornis", "Orycte rhinocéros", "S"],
-                    ["Cetonia aurata", "Cétoine dorée", "S"]
-                  ]],
-                  ["Lampyridae", "Lucioles et vers luisants", "F", [
-                    ["Lampyris noctiluca", "Ver luisant", "S"]
-                  ]],
-                  ["Meloidae", "Méloés", "F", [
-                    ["Meloe proscarabaeus", "Méloé printanier", "S"]
-                  ]],
-                  ["Dytiscidae", "Dytiques", "F", [
-                    ["Dytiscus marginalis", "Dytique bordé", "S"]
-                  ]],
-                  ["Chrysomelidae", "Chrysomèles", "F", [
-                    ["Leptinotarsa decemlineata", "Doryphore", "S"],
-                    ["Timarcha goettingensis", "Petit coléoptère à nez sanglant", "S"]
-                  ]],
-                  ["Tenebrionidae", "Ténébrions", "F", [
-                    ["Tenebrio molitor", "Ver de farine", "S"],
-                    ["Pimelia", "Pimélies", "G"]
-                  ]],
-                  ["Gyrinidae", "Gyrins (tourniquets)", "F"],
-                  ["Geotrupidae", "Géotrupes", "F", [
-                    ["Anoplotrupes stercorosus", "Géotrupe des bois", "S"]
-                  ]]
-                ]],
-                ["Diptera", "Mouches et moustiques", "O", [
-                  ["Syrphidae", "Syrphes", "F", [
-                    ["Episyrphus balteatus", "Syrphe ceinturé", "S"],
-                    ["Volucella zonaria", "Volucelle zonée", "S"]
-                  ]],
-                  ["Culicidae", "Moustiques", "F", [
-                    ["Aedes albopictus", "Moustique tigre", "S"]
-                  ]],
-                  ["Calliphoridae", "Mouches bleues et vertes", "F", [
-                    ["Calliphora vomitoria", "Mouche bleue de la viande", "S"],
-                    ["Lucilia caesar", "", "S"]
-                  ]],
-                  ["Drosophilidae", "Drosophiles", "F", [
-                    ["Drosophila melanogaster", "Mouche du vinaigre", "S"]
-                  ]],
-                  ["Tipulidae", "Tipules", "F"],
-                  ["Asilidae", "Asiles", "F", [
-                    ["Dasypogon diadema", "Dasypogon diadème", "S"]
-                  ]],
-                  ["Sarcophagidae", "Sarcophagidés (mouches à damier)", "F", [
-                    ["Sarcophaga carnaria", "", "S"]
-                  ]]
-                ]],
-                ["Hymenoptera", "Abeilles, guêpes et fourmis", "O", [
-                  ["Apidae", "Abeilles et bourdons", "F", [
-                    ["Apis mellifera", "Abeille domestique", "S"],
-                    ["Bombus terrestris", "Bourdon terrestre", "S"],
-                    ["Xylocopa violacea", "Xylocope violet", "S"]
-                  ]],
-                  ["Vespidae", "Guêpes et frelons", "F", [
-                    ["Vespa crabro", "Frelon européen", "S"],
-                    ["Vespa velutina", "Frelon asiatique", "S"],
-                    ["Polistes dominula", "Poliste gaulois", "S"]
-                  ]],
-                  ["Formicidae", "Fourmis", "F", [
-                    ["Lasius niger", "Fourmi noire des jardins", "S"],
-                    ["Messor", "Fourmis moissonneuses", "G", [
-                      ["Messor barbarus", "Fourmi moissonneuse", "S"]
-                    ]],
-                    ["Formica", "Fourmis rousses", "G", [
-                      ["Formica rufa", "Fourmi rousse des bois", "S"]
-                    ]],
-                    ["Oecophylla longinoda", "Fourmi tisserande", "S"]
-                  ]],
-                  ["Ichneumonidae", "Ichneumons", "F"],
-                  ["Sphecidae", "Sphécidés", "F", [
-                    ["Podalonia", "Podalonies", "G"],
-                    ["Ammophila heydeni", "Ammophile de Heyden", "S"],
-                    ["Sceliphron spirifex", "Pélopée tourneur", "S"]
-                  ]],
-                  ["Mutillidae", "Fourmis de velours", "F", [
-                    ["Nemka viduata", "Fourmi de velours", "S"]
-                  ]]
-                ]],
-                ["Lepidoptera", "Papillons", "O", [
-                  ["Papilionidae", "Papilionidés", "F", [
-                    ["Papilio machaon", "Machaon", "S"],
-                    ["Iphiclides podalirius", "Flambé", "S"],
-                    ["Zerynthia rumina", "Proserpine", "S"],
-                    ["Graphium sarpedon", "Voilier bleu", "S"]
-                  ]],
-                  ["Pieridae", "Piérides", "F", [
-                    ["Pieris brassicae", "Piéride du chou", "S"],
-                    ["Gonepteryx rhamni", "Citron", "S"],
-                    ["Colias crocea", "Souci", "S"]
-                  ]],
-                  ["Nymphalidae", "Nymphalidés", "F", [
-                    ["Vanessa atalanta", "Vulcain", "S"],
-                    ["Aglais io", "Paon-du-jour", "S"],
-                    ["Danaus plexippus", "Monarque", "S"],
-                    ["Argynnis paphia", "Tabac d'Espagne", "S"],
-                    ["Danaus genutia", "Monarque indien", "S"]
-                  ]],
-                  ["Lycaenidae", "Lycènes", "F", [
-                    ["Polyommatus icarus", "Azuré commun", "S"]
-                  ]],
-                  ["Saturniidae", "Saturnies", "F", [
-                    ["Saturnia pyri", "Grand paon de nuit", "S"]
-                  ]],
-                  ["Sphingidae", "Sphinx", "F", [
-                    ["Macroglossum stellatarum", "Moro-sphinx", "S"],
-                    ["Acherontia atropos", "Sphinx tête de mort", "S"],
-                    ["Hyles euphorbiae", "Sphinx de l'euphorbe", "S"]
-                  ]],
-                  ["Erebidae", "Érébidés", "F", [
-                    ["Arctia caja", "Écaille martre", "S"],
-                    ["Euproctis chrysorrhoea", "Cul-brun", "S"],
-                    ["Catocala electa", "Élue", "S"]
-                  ]],
-                  ["Cossidae", "Cossidés (cossus)", "F", [
-                    ["Cossus cossus", "Cossus gâte-bois", "S"]
-                  ]]
-                ]],
-                ["Mecoptera", "Mécoptères", "O", [
-                  ["Panorpa communis", "Mouche-scorpion commune", "S"]
-                ]],
-                ["Megaloptera", "Mégaloptères", "O"],
-                ["Neuroptera", "Fourmilions et chrysopes", "O", [
-                  ["Myrmeleontidae", "Fourmilions", "F", [
-                    ["Myrmeleon formicarius", "Fourmilion commun", "S"]
-                  ]],
-                  ["Chrysopidae", "Chrysopes", "F", [
-                    ["Chrysoperla carnea", "Chrysope verte", "S"]
-                  ]]
-                ]],
-                ["Raphidioptera", "Raphidioptères", "O"],
-                ["Siphonaptera", "Puces", "O", [
-                  ["Pulex irritans", "Puce de l'homme", "S"]
-                ]],
-                ["Strepsiptera", "Strepsiptères", "O"],
-                ["Trichoptera", "Phryganes", "O"]
+                ]]
               ]]
             ]]
+          ]]
+        ]],
+        ["Oligostraca", "Oligostracés", "CL", [
+          ["Ostracoda", "Ostracodes", "C"],
+          ["Branchiura", "Branchioures", "C"],
+          ["Pentastomida", "Pentastomides", "C"],
+          ["Mystacocarida", "Mystacocarides", "C"]
+        ]],
+        ["Multicrustacea", "Multicrustacés", "CL", [
+          ["Copepoda", "Copépodes", "C"],
+          ["Malacostraca", "Malacostracés", "C", [
+            ["Decapoda", "Décapodes", "O", [
+              ["Brachyura", "Crabes (brachyoures)", "IO", [
+                ["Carcinus maenas", "Crabe vert", "S"],
+                ["Ocypode", "Ocypodes", "G"],
+                ["Pachygrapsus marmoratus", "Grapse marbré", "S"],
+                ["Necora puber", "Étrille", "S"],
+                ["Pisa tetraodon", "Pise à quatre dents", "S"],
+                ["Grapsus adscensionis", "Grapse atlantique", "S"],
+                ["Potamon ibericum", "Crabe bleu de Turquie", "S"]
+              ]],
+              ["Anomura", "Anomoures (bernard-l'ermite, porcellanes…)", "IO", [
+                ["Coenobita", "Cénobites", "G"],
+                ["Porcellana platycheles", "Porcellane grise", "S"],
+                ["Birgus latro", "Crabe de cocotier", "S"]
+              ]],
+              ["Caridea", "Crevettes (carides)", "IO", [
+                ["Palaemon serratus", "Crevette bouquet", "S"],
+                ["Neocaridina davidi", "Crevette Red Cherry", "S"]
+              ]],
+              ["Astacidea", "Homards et écrevisses", "IO", [
+                ["Homarus gammarus", "Homard européen", "S"],
+                ["Astacus astacus", "Écrevisse à pattes rouges", "S"]
+              ]],
+              ["Achelata", "Langoustes", "IO", [
+                ["Panulirus longipes", "Langouste diablotin", "S"]
+              ]]
+            ]],
+            ["Isopoda", "Isopodes (cloportes)", "O", [
+              ["Porcellio scaber", "Cloporte commun", "S"],
+              ["Armadillidium vulgare", "Cloporte rugueux (boule)", "S"],
+              ["Armadillidium granulatum", "", "S"],
+              ["Armadillo officinalis", "", "S"]
+            ]],
+            ["Amphipoda", "Amphipodes", "O", [
+              ["Gammarus pulex", "Gammare d'eau douce", "S"],
+              ["Talitrus saltator", "Puce de mer", "S"]
+            ]],
+            ["Euphausiacea", "Krills", "O", [
+              ["Euphausia superba", "Krill antarctique", "S"]
+            ]],
+            ["Stomatopoda", "Squilles", "O", [
+              ["Odontodactylus scyllarus", "Squille multicolore", "S"]
+            ]]
+          ]],
+          ["Thecostraca", "Thécostracés (balanes et anatifes)", "C", [
+            ["Semibalanus balanoides", "Balane commune", "S"]
           ]]
         ]]
       ]]
