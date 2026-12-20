@@ -10,7 +10,7 @@
     { id: "globe", label: "Globe", href: "globe.html" },
     { id: "tree", label: "Arbre du vivant", href: "tree.html" },
     { id: "articles", label: "Articles", soon: true },
-    { id: "photos", label: "Photos", soon: true },
+    { id: "photos", label: "Photos", href: "photos.html" },
     {
       id: "mare", label: "🐸 La mare aux animaux", cls: "mare", external: true,
       href: "https://www.instagram.com/la_mare_aux_animaux/?hl=fr"
