@@ -32,12 +32,12 @@ a:hover { text-decoration: underline; }
 img { max-width: 100%; display: block; }
 h1, h2, h3 { font-family: var(--head); color: var(--green-d); line-height: 1.15; }
 
-.wrap { width: min(1200px, 94vw); margin: 0 auto; }
+.wrap { width: 96vw; margin: 0 auto; }
 
 /* ---------- Bannière ---------- */
 .banner {
-  position: relative; height: 270px; display: flex; overflow: hidden;
-  max-width: 1200px; margin: 0 auto; background: #fff;
+  position: relative; height: clamp(190px, 14vw, 380px); display: flex; overflow: hidden;
+  width: 100%; margin: 0 auto; background: #fff;
 }
 .bpanel {
   position: relative; flex: 1; margin-left: -2.4%;
@@ -83,11 +83,11 @@ h1, h2, h3 { font-family: var(--head); color: var(--green-d); line-height: 1.15;
   gap: 1.2rem; pointer-events: none; padding: 0 1rem;
 }
 .banner-title img {
-  width: 140px; height: 140px; object-fit: contain; background: #fff;
+  width: clamp(84px, 8vw, 200px); height: clamp(84px, 8vw, 200px); object-fit: contain; background: #fff;
   border-radius: 50%; border: 5px solid #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 .banner-title h1 {
-  margin: 0; font-family: var(--script); font-weight: 400; font-size: clamp(2.6rem, 7vw, 5rem);
+  margin: 0; font-family: var(--script); font-weight: 400; font-size: clamp(2.6rem, 5.5vw, 7rem);
   color: #fff;
   text-shadow: 2px 2px 0 var(--green-d), -2px -2px 0 var(--green-d), 2px -2px 0 var(--green-d),
     -2px 2px 0 var(--green-d), 0 5px 14px rgba(0, 0, 0, 0.35);
@@ -104,7 +104,7 @@ h1, h2, h3 { font-family: var(--head); color: var(--green-d); line-height: 1.15;
   backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);
 }
 .nav {
-  max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap;
+  width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap;
   justify-content: center; align-items: center; gap: 0.2rem 0.5rem; padding: 0.5rem 1rem;
 }
 .nav a, .nav .soon {
@@ -148,7 +148,7 @@ h1, h2, h3 { font-family: var(--head); color: var(--green-d); line-height: 1.15;
 
 .cards {
   display: grid; gap: 1.4rem; padding: 1.5rem 0 3.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 .card {
   background: #fff; border: 2px solid var(--line); border-radius: var(--radius);
