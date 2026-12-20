@@ -1,6 +1,6 @@
 // Globe plein écran : un point lumineux par destination, clic = zoom + vidéo.
 // Une destination peut avoir des subdivisions ("spots") : au clic, elles apparaissent sur le globe.
-// Quatre cartes (vignettes en haut à gauche) : Expédition, Ascension, Sortie Nature saisons 1 et 2.
+// Quatre cartes (vignettes en haut à gauche) : Expédition, Ascension, Sortie Nature saisons 1 et 2 (fond de carte local).
 (function () {
   const expeditions = window.ARTHROPSIDA_VIDEOS || [];
   const ascents = window.ARTHROPSIDA_ASCENTS || [];
@@ -8,16 +8,43 @@
   const sorties2 = window.ARTHROPSIDA_SORTIES2 || [];
   const hasGeo = (d) => typeof d.lat === "number"; // les vidéos sans GPS n'ont pas de point sur le globe
 
-  // Réglages communs des onglets "Sortie Nature" : globe satellite + contours des départements (aucune API,
-  // aucune tuile), zoom jusqu'à l'échelle d'un département, pas de rotation automatique.
+  // ---- Fond de carte local (onglets "Sortie Nature") ----------------------------------------------------
+  // Tuiles IGN téléchargées une fois avec tools/telecharger_tuiles.py et stockées dans assets/tiles/ : aucune API,
+  // aucun serveur externe. La liste des tuiles présentes est dans data/tiles-index.js (écrit par le script).
+  // Toute la France existe jusqu'à un niveau moyen ; le détail n'existe qu'autour des sorties.
+  const TI = window.ARTHROPSIDA_TILEINDEX;
+  const hasTiles = !!(TI && TI.tiles);
+  const have = {};
+  if (hasTiles) Object.keys(TI.tiles).forEach((z) => (have[z] = new Set(TI.tiles[z])));
+  const BOX_FRANCE = { s: 41.2, n: 51.2, w: -5.3, e: 9.7 };
+  let blankTile = null;
+  function blank() {
+    if (!blankTile) {
+      const c = document.createElement("canvas");
+      c.width = c.height = 1;
+      const g = c.getContext("2d");
+      g.fillStyle = "#d3dde8"; // couleur neutre pour les zones sans tuile
+      g.fillRect(0, 0, 1, 1);
+      blankTile = c.toDataURL();
+    }
+    return blankTile;
+  }
+  const localTiles = (x, y, l) =>
+    have[l] && have[l].has(x + ":" + y) ? "assets/tiles/" + l + "/" + x + "/" + y + "." + TI.ext : blank();
+  const inFrance = (lat, lng) => lat > BOX_FRANCE.s && lat < BOX_FRANCE.n && lng > BOX_FRANCE.w && lng < BOX_FRANCE.e;
+  if (hasTiles) {
+    const credit = document.getElementById("mapCredit");
+    if (credit) credit.textContent = "Fond de carte : © IGN – " + TI.credit;
+  }
+  // Réglages communs des onglets "Sortie Nature" : carte locale (tuiles IGN), zoom poussé, pas de rotation automatique.
   const SORTIE_MODE = {
-    texture: "earth-blue-marble.jpg",
-    bump: "earth-topology.png",
-    bumpScale: 10,
-    minDistance: 103, // on peut zoomer jusqu'à ~ un département
+    texture: "earth-blue-marble.jpg", // globe satellite quand on est loin (aucune tuile chargée)
+    bump: null,
+    bumpScale: 0,
+    tilesBelow: 0.6, // les tuiles ne s'affichent que sous cette altitude de caméra (sinon globe satellite)
+    minDistance: 100.6, // zoom très poussé (~ une commune)
     scalePoints: true, // points et anneaux rétrécissent quand on zoome
     declutter: true, // masque les étiquettes qui se chevauchent
-    departements: true,
     autoRotate: false, // pas de rotation : on explore la carte
     stopSpinOnTouch: true
   };
@@ -44,13 +71,15 @@
       data: sorties,
       title: "Quelles sorties nature ?",
       hint: "Saison 1 : choisissez une sortie dans la liste ou sur la carte.",
-      view: { lat: 46.8, lng: 6.5, altitude: 0.27 }
+      view: { lat: 46.8, lng: 6.5, altitude: 0.27 },
+      tiles: localTiles
     }),
     sorties2: Object.assign({}, SORTIE_MODE, {
       data: sorties2,
       title: "Quelles sorties nature ?",
       hint: "Saison 2 : choisissez une sortie dans la liste ou sur la carte.",
-      view: { lat: 46.8, lng: 6.5, altitude: 0.27 }
+      view: { lat: 46.8, lng: 6.5, altitude: 0.27 },
+      tiles: localTiles
     })
   };
   let mode = "expedition";
@@ -59,10 +88,13 @@
   const panelHint = document.getElementById("panelHint");
   const modeSwitch = document.getElementById("modeSwitch");
   const mapAttrib = document.getElementById("mapAttrib");
+  const mapWarn = document.getElementById("mapWarn");
+  let camLat = 46.8, camLng = 6.5; // centre de la vue (mis à jour au zoom)
+  let tilesOn = false; // le moteur de tuiles est-il actif ? (selon l'onglet et l'altitude de la caméra)
   let altitude = 2.4; // altitude actuelle de la caméra (mise à jour au zoom)
   // Facteur d'échelle des points / anneaux / étiquettes : 1 au loin, petit quand on zoome (onglets "scalePoints").
   let current = null; // élément sélectionné : son étiquette est toujours prioritaire
-  const k = () => (MODES[mode].scalePoints ? Math.min(1, Math.max(0.02, altitude / 2.4)) : 1);
+  const k = () => (MODES[mode].scalePoints ? Math.min(1, Math.max(0.003, altitude / 2.4)) : 1);
   const container = document.getElementById("globe");
   const detail = document.getElementById("detail");
   const list = document.getElementById("list");
@@ -143,18 +175,7 @@
     .htmlLat("lat")
     .htmlLng("lng")
     .htmlAltitude(() => 0.06 * k())
-    .htmlElement((d) => d._el)
-    .polygonsData([])
-    .polygonAltitude(0.0008)
-    .polygonSideColor(() => "rgba(0,0,0,0)")
-    .polygonStrokeColor(() => "rgba(255,255,255,0.6)")
-    .polygonsTransitionDuration(0)
-    .onPolygonHover((d) => {
-      hoverDep = d || null;
-      container.style.cursor = d ? "pointer" : "";
-      styleDepartements();
-    })
-    .onPolygonClick((d) => zoomToDepartement(d));
+    .htmlElement((d) => d._el);
 
   function setShown(items) {
     if (items.length === shown.length && items.every((x, i) => x === shown[i])) return;
@@ -184,112 +205,25 @@
       .ringPropagationSpeed((d) => (d.parent ? 0.35 : 2) * k())
       .htmlAltitude(() => 0.06 * k());
   }
-  // ---- Départements (onglets "Sortie Nature") --------------------------------------------------------
-  // Contours chargés à la demande (data/france-departements.js, ~66 Ko compressés) puis dessinés sur le globe.
-  // Un département qui contient des sorties est teinté ; au survol : son nom et son nombre de sorties.
-  let depFeatures = null;
-  let depLoading = false;
-  let hoverDep = null;
-  let depInfo = {}; // code -> { nom, items: [...] } pour l'onglet actif
-
-  function loadDepartements(done) {
-    if (window.ARTHROPSIDA_DEPARTEMENTS) return done();
-    if (depLoading) return;
-    depLoading = true;
-    const sc = document.createElement("script");
-    sc.src = "data/france-departements.js";
-    sc.onload = () => { depLoading = false; done(); };
-    sc.onerror = () => { depLoading = false; };
-    document.head.append(sc);
-  }
-
-  function inRing(lng, lat, ring) {
-    let inside = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [xi, yi] = ring[i], [xj, yj] = ring[j];
-      if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
-    }
-    return inside;
-  }
-  const polysOf = (f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates);
-  function depOf(lat, lng) {
-    // 1) le département qui contient le point ; 2) sinon (côte, île) le plus proche à moins de ~40 km
-    let best = null, bestD = 0.36 * 0.36;
-    for (const f of depFeatures) {
-      for (const poly of polysOf(f)) {
-        if (inRing(lng, lat, poly[0]) && !poly.slice(1).some((h) => inRing(lng, lat, h))) return f;
-        const c = Math.cos((lat * Math.PI) / 180);
-        for (const [x, y] of poly[0]) {
-          const d = ((x - lng) * c) ** 2 + (y - lat) ** 2;
-          if (d < bestD) { bestD = d; best = f; }
-        }
-      }
-    }
-    return best;
-  }
-
-  const rgba = (hex, a) => {
-    const n = parseInt(hex.slice(1), 16);
-    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
-  };
-  function styleDepartements() {
-    world
-      .polygonCapColor((f) => {
-        const info = depInfo[f.properties.code];
-        if (f === hoverDep) return info ? rgba(colorOf(info.items[0]), 0.68) : "rgba(255,255,255,0.25)";
-        return info ? rgba(colorOf(info.items[0]), 0.5) : "rgba(6,16,40,0.42)";
-      })
-      .polygonLabel((f) => {
-        const info = depInfo[f.properties.code];
-        const n = info ? info.items.length : 0;
-        return '<div class="dep-tip"><b>' + f.properties.nom + "</b> (" + f.properties.code + ")" +
-          (n ? "<br>" + n + " sortie" + (n > 1 ? "s" : "") : "") + "</div>";
-      });
-  }
-
-  function applyDepartements() {
-    const on = !!MODES[mode].departements;
-    mapAttrib.classList.toggle("show", on);
-    hoverDep = null;
-    if (!on) {
-      world.polygonsData([]);
-      return;
-    }
-    loadDepartements(() => {
-      if (!MODES[mode].departements) return;
-      depFeatures = window.ARTHROPSIDA_DEPARTEMENTS.features;
-      depInfo = {};
-      videos.filter(hasGeo).forEach((v) => {
-        const f = depOf(v.lat, v.lng);
-        if (!f) return;
-        const code = f.properties.code;
-        (depInfo[code] = depInfo[code] || { items: [] }).items.push(v);
-      });
-      styleDepartements();
-      world.polygonsData(depFeatures);
-    });
-  }
-
-  // Clic sur un département : la caméra s'y rapproche (centrée sur ses sorties s'il y en a).
-  function zoomToDepartement(f) {
-    if (!f) return;
-    stopSpin();
-    const info = depInfo[f.properties.code];
-    let lat, lng;
-    if (info) {
-      lat = info.items.reduce((a, v) => a + v.lat, 0) / info.items.length;
-      lng = info.items.reduce((a, v) => a + v.lng, 0) / info.items.length;
-    } else {
-      const ring = polysOf(f).sort((a, b) => b[0].length - a[0].length)[0][0];
-      lat = ring.reduce((a, p) => a + p[1], 0) / ring.length;
-      lng = ring.reduce((a, p) => a + p[0], 0) / ring.length;
-    }
-    const shift = window.innerWidth > 860 ? 24 * 0.09 : 0;
-    world.pointOfView({ lat, lng: lng + shift, altitude: 0.09 }, 1000);
+  // Active / coupe les tuiles : seulement dans les onglets concernés ET quand on est assez près
+  // (au loin, on garde le globe satellite, sans aucune tuile).
+  function applyTiles() {
+    const m = MODES[mode];
+    // tuiles seulement si la caméra regarde la France (la Corée du Sud, hors couverture, reste en satellite)
+    const want = hasTiles && !!m.tiles && altitude < (m.tilesBelow || Infinity) && inFrance(camLat, camLng);
+    mapWarn.classList.toggle("show", !!m.tiles && !hasTiles);
+    mapAttrib.classList.toggle("show", want);
+    mapAttrib.classList.toggle("on", want);
+    if (want === tilesOn) return;
+    tilesOn = want;
+    world.globeTileEngineUrl(want ? m.tiles : null);
   }
 
   world.onZoom((pov) => {
     altitude = pov.altitude;
+    camLat = pov.lat;
+    camLng = pov.lng;
+    applyTiles();
     if (MODES[mode].scalePoints && Math.abs(Math.log(k() / lastK)) > 0.12) refreshScale();
   });
 
@@ -525,9 +459,11 @@
     world.globeImageUrl(IMG + m.texture);
     world.bumpImageUrl(m.bump ? IMG + m.bump : null);
     try { world.globeMaterial().bumpScale = m.bumpScale; } catch (e) {}
-    controls.minDistance = m.minDistance || 110;
+    controls.minDistance = hasTiles || !m.tiles ? m.minDistance || 110 : 103; // sans carte : zoom limité
+    if (hasTiles && m.tiles) world.globeTileEngineMaxLevel(TI.maxLevel);
+    tilesOn = null;
     refreshScale();
-    applyDepartements();
+    applyTiles();
     current = null;
     detail.replaceChildren();
     buildList();
