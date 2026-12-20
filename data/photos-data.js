@@ -28,28 +28,28 @@ window.PHOTOS_DATA = {
   photos: [
     {
       id: "phaeton-reunion",
-      src: "assets/photos/phaeton-reunion.webp",
+      src: "assets/photos/bird.png",
       title: "Phaéton à bec jaune",
       caption: "En vol au-dessus de La Réunion, ses longues rectrices en ruban.",
       tags: ["oiseaux", "reunion"]
     },
     {
       id: "guepier-europe",
-      src: "assets/photos/guepier-europe.webp",
+      src: "assets/photos/bird2.png",
       title: "Guêpier d'Europe",
       caption: "Perché sur un fil, à l'affût des insectes en vol.",
       tags: ["oiseaux", "europe"]
     },
     {
       id: "impala-piqueboeuf",
-      src: "assets/photos/impala-piqueboeuf.webp",
+      src: "assets/photos/impala.png",
       title: "Impala et piqueboeuf",
       caption: "Un piqueboeuf à bec rouge inspecte la face d'un impala.",
       tags: ["mammiferes", "oiseaux", "afrique"]
     },
     {
       id: "cloporte-boule",
-      src: "assets/photos/cloporte-boule.webp",
+      src: "assets/photos/cloporte.png",
       title: "Cloporte en boule",
       caption: "Roulé en boule pour se protéger, plaques dorsales bien visibles.",
       tags: ["arthropode", "europe"]
