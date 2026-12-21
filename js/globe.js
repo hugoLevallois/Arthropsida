@@ -14,7 +14,7 @@
   const MC = window.ARTHROPSIDA_MAP || {};
   const hasTiles = !!(MC.key && MC.key.indexOf("COLLEZ") < 0);
   const mapTiles = (x, y, l) =>
-    "https://api.maptiler.com/maps/" + (MC.style || "aquarelle-v4") + "/256/" + l + "/" + x + "/" + y + ".webp?key=" + MC.key;
+    "https://api.maptiler.com/maps/" + (MC.style || "base-v4") + "/256/" + l + "/" + x + "/" + y + ".webp?key=" + MC.key;
   function applyTileCap() {
     if (hasTiles && tileCap !== MC.maxLevel) {
       tileCap = MC.maxLevel || 13;
