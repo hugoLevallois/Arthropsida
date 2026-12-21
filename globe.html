@@ -36,8 +36,8 @@
       <span class="mode-text"><strong>Sortie Nature</strong><small>Saison 2</small></span>
     </button>
   </div>
-  <div class="map-attrib" id="mapAttrib"><span id="mapCredit">Fond de carte : © IGN</span> · <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" target="_blank" rel="noopener">Licence Ouverte</a></div>
-  <div class="map-warn" id="mapWarn">Fond de carte absent : lancez <code>python tools/telecharger_tuiles.py</code> (voir le script).</div>
+  <div class="map-attrib" id="mapAttrib"><a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+  <div class="map-warn" id="mapWarn">Fond de carte absent : renseignez votre clé MapTiler dans <code>data/map-config.js</code>.</div>
 
   <button class="panel-open" id="panelOpen" type="button">🌍 Destinations</button>
   <aside class="panel glass" id="panel">
@@ -50,7 +50,7 @@
 
   <script src="js/vendor/globe.gl.min.js"></script>
   <script src="data/videos.js"></script>
-  <script src="data/tiles-index.js"></script>
+  <script src="data/map-config.js"></script>
   <script src="js/globe.js"></script>
   <script src="js/site.js"></script>
 </body>
