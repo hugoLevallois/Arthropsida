@@ -344,7 +344,7 @@ window.ARTHROPSIDA_SORTIES2 = [
   { id: "sn2-crozon", title: "Presqu'île de Crozon", short: "Crozon", place: "Bretagne · Finistère", lat: 48.245, lng: -4.49, color: SN_BRE, videos: [{ youtubeId: "E7e8HCfffvY" }] },
   { id: "sn2-macro-arthropodes", title: "Macrophotographie du monde des Arthropodes", short: "Macro Arthropodes", place: "Normandie · Calvados", lat: 49.129, lng: -0.505, color: SN_NORMANDIE, videos: [{ youtubeId: "ePHY1Al9NLM" }] },
   { id: "sn2-is-re", title: "Une semaine chez Serge en Isère", short: "Isère", place: "Auvergne-Rhône-Alpes · Isère", lat: 45.265, lng: 5.565, color: SN_ARA, videos: [{ youtubeId: "QyVgIEtmvwQ" }] },
-  { id: "sn2-very-bad-th-se", title: "Zapping de l’été : Very Bad Thèse", short: "Very Bad Thèse", place: "Normandie · Manche", lat: 49.095, lng: -1.097, color: SN_NORMANDIE, videos: [{ youtubeId: "jYGyqy4CVyc" }] },
+  { id: "sn2-very-bad-th-se", title: "Zapping de l’été : Very Bad Thèse", short: "Very Bad Thèse", place: "Normandie · Manche", lat: 49.301, lng: -1.657, color: SN_NORMANDIE, videos: [{ youtubeId: "jYGyqy4CVyc" }] },
   { id: "sn2-baie-du-mont-saint-michel", title: "SOS Gravelots en Danger dans la Baie du Mont Saint-Michel", short: "Baie du Mont-Saint-Michel", place: "Normandie · Manche", lat: 48.636, lng: -1.511, color: SN_NORMANDIE, videos: [{ youtubeId: "TjqVJ0O0Kq0" }] },
   { id: "sn2-ludofni", title: "LUDOFNI", short: "LUDOFNI", place: "Normandie · Manche", lat: 48.897, lng: -1.57, color: SN_NORMANDIE, videos: [{ youtubeId: "wMRl7Dhm6hU" }] }
 ].map((d) => Object.assign({ cc: "fr", country: "France", precision: "approx", zoom: SN2_Z, color: "#8cc63f" }, d));
