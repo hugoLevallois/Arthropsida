@@ -8,35 +8,21 @@
   const sorties2 = window.ARTHROPSIDA_SORTIES2 || [];
   const hasGeo = (d) => typeof d.lat === "number"; // les vidéos sans GPS n'ont pas de point sur le globe
 
-  // ---- Fond de carte local (onglets "Sortie Nature") ----------------------------------------------------
-  // Tuiles IGN téléchargées une fois avec tools/telecharger_tuiles.py et stockées dans assets/tiles/ : aucune API,
-  // aucun serveur externe. La liste des tuiles présentes est dans data/tiles-index.js (écrit par le script).
-  // Toute la France existe jusqu'à un niveau moyen ; le détail n'existe qu'autour des sorties.
-  const TI = window.ARTHROPSIDA_TILEINDEX;
-  const hasTiles = !!(TI && TI.tiles);
-  const have = {};
-  if (hasTiles) Object.keys(TI.tiles).forEach((z) => (have[z] = new Set(TI.tiles[z])));
-  const BOX_FRANCE = { s: 41.2, n: 51.2, w: -5.3, e: 9.7 };
-  let blankTile = null;
-  function blank() {
-    if (!blankTile) {
-      const c = document.createElement("canvas");
-      c.width = c.height = 1;
-      const g = c.getContext("2d");
-      g.fillStyle = "#d3dde8"; // couleur neutre pour les zones sans tuile
-      g.fillRect(0, 0, 1, 1);
-      blankTile = c.toDataURL();
+  // ---- Fond de carte MapTiler "Aquarelle" (onglets "Sortie Nature") ---------------------------------------
+  // Tuiles raster chargées à la demande depuis l'API MapTiler (clé et style dans data/map-config.js).
+  // Au loin on garde le globe satellite ; sous l'altitude `tilesBelow` la carte aquarelle prend le relais.
+  const MC = window.ARTHROPSIDA_MAP || {};
+  const hasTiles = !!(MC.key && MC.key.indexOf("COLLEZ") < 0);
+  const mapTiles = (x, y, l) =>
+    "https://api.maptiler.com/maps/" + (MC.style || "aquarelle-v4") + "/256/" + l + "/" + x + "/" + y + ".webp?key=" + MC.key;
+  function applyTileCap() {
+    if (hasTiles && tileCap !== MC.maxLevel) {
+      tileCap = MC.maxLevel || 13;
+      world.globeTileEngineMaxLevel(tileCap);
     }
-    return blankTile;
   }
-  const localTiles = (x, y, l) =>
-    have[l] && have[l].has(x + ":" + y) ? "assets/tiles/" + l + "/" + x + "/" + y + "." + TI.ext : blank();
-  const inFrance = (lat, lng) => lat > BOX_FRANCE.s && lat < BOX_FRANCE.n && lng > BOX_FRANCE.w && lng < BOX_FRANCE.e;
-  if (hasTiles) {
-    const credit = document.getElementById("mapCredit");
-    if (credit) credit.textContent = "Fond de carte : © IGN – " + TI.credit;
-  }
-  // Réglages communs des onglets "Sortie Nature" : carte locale (tuiles IGN), zoom poussé, pas de rotation automatique.
+  let tileCap = -1;
+  // Réglages communs des onglets "Sortie Nature" : carte aquarelle MapTiler, zoom poussé, pas de rotation automatique.
   const SORTIE_MODE = {
     texture: "earth-blue-marble.jpg", // globe satellite quand on est loin (aucune tuile chargée)
     bump: null,
@@ -72,14 +58,14 @@
       title: "Quelles sorties nature ?",
       hint: "Saison 1 : choisissez une sortie dans la liste ou sur la carte.",
       view: { lat: 46.8, lng: 6.5, altitude: 0.27 },
-      tiles: localTiles
+      tiles: mapTiles
     }),
     sorties2: Object.assign({}, SORTIE_MODE, {
       data: sorties2,
       title: "Quelles sorties nature ?",
       hint: "Saison 2 : choisissez une sortie dans la liste ou sur la carte.",
       view: { lat: 46.8, lng: 6.5, altitude: 0.27 },
-      tiles: localTiles
+      tiles: mapTiles
     })
   };
   let mode = "expedition";
@@ -209,8 +195,7 @@
   // (au loin, on garde le globe satellite, sans aucune tuile).
   function applyTiles() {
     const m = MODES[mode];
-    // tuiles seulement si la caméra regarde la France (la Corée du Sud, hors couverture, reste en satellite)
-    const want = hasTiles && !!m.tiles && altitude < (m.tilesBelow || Infinity) && inFrance(camLat, camLng);
+    const want = hasTiles && !!m.tiles && altitude < (m.tilesBelow || Infinity);
     mapWarn.classList.toggle("show", !!m.tiles && !hasTiles);
     mapAttrib.classList.toggle("show", want);
     mapAttrib.classList.toggle("on", want);
@@ -223,6 +208,7 @@
     altitude = pov.altitude;
     camLat = pov.lat;
     camLng = pov.lng;
+    applyTileCap();
     applyTiles();
     if (MODES[mode].scalePoints && Math.abs(Math.log(k() / lastK)) > 0.12) refreshScale();
   });
@@ -460,7 +446,8 @@
     world.bumpImageUrl(m.bump ? IMG + m.bump : null);
     try { world.globeMaterial().bumpScale = m.bumpScale; } catch (e) {}
     controls.minDistance = hasTiles || !m.tiles ? m.minDistance || 110 : 103; // sans carte : zoom limité
-    if (hasTiles && m.tiles) world.globeTileEngineMaxLevel(TI.maxLevel);
+    tileCap = -1;
+    applyTileCap();
     tilesOn = null;
     refreshScale();
     applyTiles();
