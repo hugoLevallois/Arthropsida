@@ -1,58 +1,65 @@
-// Données de la galerie photos.
+// Données de la galerie photos — GÉNÉRÉ par tools/build_photos.py à partir du nom des fichiers.
+// Ne modifiez pas ce fichier à la main : renommez la photo originale puis relancez le script.
 //
-// Pour ajouter une photo : déposez l'image dans assets/photos/ puis ajoutez un bloc dans
-// "photos" avec les identifiants de tags voulus (ils doivent exister dans "facets").
-// Pour ajouter un tag : ajoutez-le dans la facette concernée (ou créez une nouvelle facette,
-// le filtre s'affichera automatiquement).
+//  - title : nom français (null si absent : le nom latin s'affiche alors à la place)
+//  - latin : nom scientifique
+//  - taxa  : une classification par espèce, du plus large au plus précis (plusieurs si plusieurs espèces)
+//  - place : lieu, du plus large au plus précis (continent > pays > région > site)
+//  - date  : "AAAA-MM" ou null
+//  - pending : true = photo listée mais image pas encore ajoutée (affiche « Photo à venir »)
+//
+// Les filtres en cascade (Classification, Lieu, Année) se construisent tout seuls à partir de ces chemins.
 window.PHOTOS_DATA = {
   facets: [
-    {
-      id: "groupe",
-      label: "Groupe",
-      tags: [
-        { id: "oiseaux", label: "Oiseaux" },
-        { id: "arthropode", label: "Arthropodes" },
-        { id: "mammiferes", label: "Mammifères" }
-      ]
-    },
-    {
-      id: "region",
-      label: "Région",
-      tags: [
-        { id: "reunion", label: "La Réunion" },
-        { id: "europe", label: "Europe" },
-        { id: "afrique", label: "Afrique" }
-      ]
-    }
+    { id: "taxon", label: "Classification" },
+    { id: "place", label: "Lieu" },
+    { id: "year", label: "Année", order: "desc" }
   ],
   photos: [
-    {
-      id: "phaeton-reunion",
-      src: "assets/photos/bird.png",
-      title: "Phaéton à bec jaune",
-      caption: "En vol au-dessus de La Réunion, ses longues rectrices en ruban.",
-      tags: ["oiseaux", "reunion"]
-    },
-    {
-      id: "guepier-europe",
-      src: "assets/photos/bird2.png",
-      title: "Guêpier d'Europe",
-      caption: "Perché sur un fil, à l'affût des insectes en vol.",
-      tags: ["oiseaux", "europe"]
-    },
-    {
-      id: "impala-piqueboeuf",
-      src: "assets/photos/impala.png",
-      title: "Impala et piqueboeuf",
-      caption: "Un piqueboeuf à bec rouge inspecte la face d'un impala.",
-      tags: ["mammiferes", "oiseaux", "afrique"]
-    },
-    {
-      id: "cloporte-boule",
-      src: "assets/photos/cloporte.png",
-      title: "Cloporte en boule",
-      caption: "Roulé en boule pour se protéger, plaques dorsales bien visibles.",
-      tags: ["arthropode", "europe"]
-    }
+    {"id": "darevskia-raddei", "src": "assets/photos/darevskia-raddei.webp", "thumb": "assets/photos/thumbs/darevskia-raddei.webp", "w": 720, "h": 480, "title": null, "latin": "Darevskia raddei", "taxa": [["Vertébrés", "Reptiles", "Squamates", "Lacertidae"]], "place": ["Asie", "Arménie"], "date": "2024-08"},
+    {"id": "agame-versicolore", "src": "assets/photos/agame-versicolore.webp", "thumb": "assets/photos/thumbs/agame-versicolore.webp", "w": 720, "h": 780, "title": "Agame versicolore", "latin": "Calotes versicolor", "taxa": [["Vertébrés", "Reptiles", "Squamates", "Agamidae"]], "place": ["Océan Indien", "La Réunion"], "date": "2025-08"},
+    {"id": "aigle-royal", "src": "assets/photos/aigle-royal.webp", "thumb": "assets/photos/thumbs/aigle-royal.webp", "w": 720, "h": 480, "title": "Aigle royal", "latin": "Aquila chrysaetos", "taxa": [["Vertébrés", "Oiseaux", "Accipitriformes", "Accipitridae"]], "place": ["Europe", "France", "Alpes", "Puy Gris"], "date": "2025-09"},
+    {"id": "arcyptere-bariolee", "src": "assets/photos/arcyptere-bariolee.webp", "thumb": "assets/photos/thumbs/arcyptere-bariolee.webp", "w": 720, "h": 480, "title": "Arcyptère bariolée", "latin": "Arcyptera fusca", "taxa": [["Arthropodes", "Insectes", "Orthoptères", "Caelifères", "Acrididae"]], "place": ["Europe", "France", "Alpes", "Massif de Belledonne", "7 Laux"], "date": "2024-08"},
+    {"id": "blennie-cotiere-d-anjouan", "src": "assets/photos/blennie-cotiere-d-anjouan.webp", "thumb": "assets/photos/thumbs/blennie-cotiere-d-anjouan.webp", "w": 720, "h": 480, "title": "Blennie côtière d'Anjouan", "latin": "Alticus monochrus", "taxa": [["Vertébrés", "Actinoptérygiens", "Téléostéens", "Blenniiformes", "Blenniidae"]], "place": ["Océan Indien", "La Réunion"], "date": "2025-08", "pending": true},
+    {"id": "bouquetin-des-alpes-grand-veymont", "src": "assets/photos/bouquetin-des-alpes-grand-veymont.webp", "thumb": "assets/photos/thumbs/bouquetin-des-alpes-grand-veymont.webp", "w": 720, "h": 480, "title": "Bouquetin des Alpes", "latin": "Capra ibex", "taxa": [["Vertébrés", "Mammifères", "Cétartiodactyles", "Ruminants", "Bovidae"]], "place": ["Europe", "France", "Alpes", "Grand Veymont"], "date": "2024-09", "pending": true},
+    {"id": "bouquetin-des-alpes-mont-granier", "src": "assets/photos/bouquetin-des-alpes-mont-granier.webp", "thumb": "assets/photos/thumbs/bouquetin-des-alpes-mont-granier.webp", "w": 720, "h": 480, "title": "Bouquetin des Alpes", "latin": "Capra ibex", "taxa": [["Vertébrés", "Mammifères", "Cétartiodactyles", "Ruminants", "Bovidae"]], "place": ["Europe", "France", "Alpes", "Mont Granier"], "date": "2024-07", "pending": true},
+    {"id": "caloptene-italien", "src": "assets/photos/caloptene-italien.webp", "thumb": "assets/photos/thumbs/caloptene-italien.webp", "w": 720, "h": 480, "title": "Caloptène italien", "latin": "Calliptamus italicus", "taxa": [["Arthropodes", "Insectes", "Orthoptères", "Caelifères", "Acrididae"]], "place": ["Asie", "Arménie"], "date": "2024-08", "pending": true},
+    {"id": "cerf-sika", "src": "assets/photos/cerf-sika.webp", "thumb": "assets/photos/thumbs/cerf-sika.webp", "w": 720, "h": 480, "title": "Cerf sika", "latin": "Cervus nippon", "taxa": [["Vertébrés", "Mammifères", "Cétartiodactyles", "Ruminants", "Cervidae"]], "place": ["Asie", "Japon", "Hokkaido"], "date": "2023-04", "pending": true},
+    {"id": "chamois", "src": "assets/photos/chamois.webp", "thumb": "assets/photos/thumbs/chamois.webp", "w": 720, "h": 480, "title": "Chamois", "latin": "Rupicapra rupicapra", "taxa": [["Vertébrés", "Mammifères", "Cétartiodactyles", "Ruminants", "Bovidae"]], "place": ["Europe", "France", "Alpes", "Mont de Grange"], "date": "2025-11", "pending": true},
+    {"id": "chocard-a-bec-jaune", "src": "assets/photos/chocard-a-bec-jaune.webp", "thumb": "assets/photos/thumbs/chocard-a-bec-jaune.webp", "w": 720, "h": 480, "title": "Chocard à bec jaune", "latin": "Pyrrhocorax graculus", "taxa": [["Vertébrés", "Oiseaux", "Passériformes", "Oscines", "Corvidae"]], "place": ["Europe", "France", "Alpes", "Glacier blanc"], "date": "2025-07", "pending": true},
+    {"id": "choucador-a-oreillons-bleus", "src": "assets/photos/choucador-a-oreillons-bleus.webp", "thumb": "assets/photos/thumbs/choucador-a-oreillons-bleus.webp", "w": 720, "h": 480, "title": "Choucador à oreillons bleus", "latin": "Lamprotornis chalybaeus", "taxa": [["Vertébrés", "Oiseaux", "Passériformes", "Sturnidae"]], "place": ["Afrique", "Tanzanie", "Parc national de Mikumi"], "date": "2023-08", "pending": true},
+    {"id": "cincle-de-pallas", "src": "assets/photos/cincle-de-pallas.webp", "thumb": "assets/photos/thumbs/cincle-de-pallas.webp", "w": 720, "h": 480, "title": "Cincle de Pallas", "latin": "Cinclus pallasii", "taxa": [["Vertébrés", "Oiseaux", "Passériformes", "Cinclidae"]], "place": ["Asie", "Japon", "Hokkaido", "Parc national de Daisetsuzan"], "date": "2023-04", "pending": true},
+    {"id": "cloporte", "src": "assets/photos/cloporte.webp", "thumb": "assets/photos/thumbs/cloporte.webp", "w": 720, "h": 480, "title": "Cloporte", "latin": "Armadillidium granulatum", "taxa": [["Arthropodes", "Crustacés", "Malacostracés", "Isopodes", "Oniscidea", "Armadillidiidae"]], "place": ["Europe", "Portugal", "Açores", "Terceira"], "date": "2024-05", "pending": true},
+    {"id": "corbeau-a-gros-bec", "src": "assets/photos/corbeau-a-gros-bec.webp", "thumb": "assets/photos/thumbs/corbeau-a-gros-bec.webp", "w": 720, "h": 480, "title": "Corbeau à gros bec", "latin": "Corvus macrorhynchos", "taxa": [["Vertébrés", "Oiseaux", "Passériformes", "Corvidae"]], "place": ["Asie", "Japon", "Tokyo"], "date": "2023-04", "pending": true},
+    {"id": "couleuvre-astreptophore", "src": "assets/photos/couleuvre-astreptophore.webp", "thumb": "assets/photos/thumbs/couleuvre-astreptophore.webp", "w": 720, "h": 480, "title": "Couleuvre astreptophore", "latin": "Natrix astreptophora", "taxa": [["Vertébrés", "Reptiles", "Squamates", "Serpents", "Natricidae"]], "place": ["Europe", "France", "Pyrénées-Orientales", "Banyuls-sur-Mer"], "date": "2023-05", "pending": true},
+    {"id": "crabe-dente", "src": "assets/photos/crabe-dente.webp", "thumb": "assets/photos/thumbs/crabe-dente.webp", "w": 720, "h": 480, "title": "Crabe denté", "latin": "Etisus dentatus", "taxa": [["Arthropodes", "Crustacés", "Malacostracés", "Décapodes", "Brachyoures", "Xanthidae"]], "place": ["Océan Indien", "La Réunion"], "date": "2025-08", "pending": true},
+    {"id": "crabe-vert", "src": "assets/photos/crabe-vert.webp", "thumb": "assets/photos/thumbs/crabe-vert.webp", "w": 720, "h": 480, "title": "Crabe vert", "latin": "Carcinus maenas", "taxa": [["Arthropodes", "Crustacés", "Malacostracés", "Décapodes", "Brachyoures", "Carcinidae"]], "place": ["Europe", "France", "Normandie", "Bernières-sur-Mer"], "date": "2024-02", "pending": true},
+    {"id": "crapaud-calamite", "src": "assets/photos/crapaud-calamite.webp", "thumb": "assets/photos/thumbs/crapaud-calamite.webp", "w": 720, "h": 480, "title": "Crapaud calamite", "latin": "Epidalea calamita", "taxa": [["Vertébrés", "Amphibiens", "Anoures", "Bufonidae"]], "place": ["Europe", "France", "Normandie", "Marais de l'Édit et du Platon"], "date": "2024-02"},
+    {"id": "crapaud-guttural", "src": "assets/photos/crapaud-guttural.webp", "thumb": "assets/photos/thumbs/crapaud-guttural.webp", "w": 720, "h": 480, "title": "Crapaud guttural", "latin": "Sclerophrys gutturalis", "taxa": [["Vertébrés", "Amphibiens", "Anoures", "Bufonidae"]], "place": ["Océan Indien", "La Réunion"], "date": "2025-08"},
+    {"id": "criquet-egyptien", "src": "assets/photos/criquet-egyptien.webp", "thumb": "assets/photos/thumbs/criquet-egyptien.webp", "w": 720, "h": 480, "title": "Criquet égyptien", "latin": "Anacridium aegyptium", "taxa": [["Arthropodes", "Insectes", "Orthoptères", "Caelifères", "Acrididae"]], "place": ["Europe", "Italie", "Lac de Côme", "Varenna"], "date": "2025-04"},
+    {"id": "dectique-verrucivore", "src": "assets/photos/dectique-verrucivore.webp", "thumb": "assets/photos/thumbs/dectique-verrucivore.webp", "w": 720, "h": 480, "title": "Dectique verrucivore", "latin": "Decticus verrucivorus", "taxa": [["Arthropodes", "Insectes", "Orthoptères", "Ensifères", "Tettigoniidae"]], "place": ["Europe", "France", "Alpes", "Massif de Belledonne", "7 Laux"], "date": "2024-08"},
+    {"id": "gallinule-poule-d-eau", "src": "assets/photos/gallinule-poule-d-eau.webp", "thumb": "assets/photos/thumbs/gallinule-poule-d-eau.webp", "w": 720, "h": 480, "title": "Gallinule poule-d'eau", "latin": "Gallinula chloropus", "taxa": [["Vertébrés", "Oiseaux", "Gruiformes", "Rallidae"]], "place": ["Europe", "Portugal", "Açores", "São Miguel"], "date": "2024-05"},
+    {"id": "gecko-diurne-a-poussiere-d-or", "src": "assets/photos/gecko-diurne-a-poussiere-d-or.webp", "thumb": "assets/photos/thumbs/gecko-diurne-a-poussiere-d-or.webp", "w": 720, "h": 480, "title": "Gecko diurne à poussière d'or", "latin": "Phelsuma laticauda", "taxa": [["Vertébrés", "Reptiles", "Squamates", "Gekkonidae"]], "place": ["Océan Indien", "La Réunion"], "date": "2025-08"},
+    {"id": "impala-piqueboeuf", "src": "assets/photos/impala-piqueboeuf.webp", "thumb": "assets/photos/thumbs/impala-piqueboeuf.webp", "w": 720, "h": 480, "title": "Impala et piquebœuf à bec rouge", "latin": "Aepyceros melampus, Buphagus erythrorhyncha", "taxa": [["Vertébrés", "Mammifères", "Cétartiodactyles", "Bovidae"], ["Vertébrés", "Oiseaux", "Passériformes", "Buphagidae"]], "place": ["Afrique", "Tanzanie"], "date": null},
+    {"id": "lezard-vert-de-manapany", "src": "assets/photos/lezard-vert-de-manapany.webp", "thumb": "assets/photos/thumbs/lezard-vert-de-manapany.webp", "w": 720, "h": 480, "title": "Lézard vert de Manapany", "latin": "Phelsuma inexpectata", "taxa": [["Vertébrés", "Reptiles", "Squamates", "Gekkonidae"]], "place": ["Océan Indien", "La Réunion"], "date": "2025-08"},
+    {"id": "macaque-japonais", "src": "assets/photos/macaque-japonais.webp", "thumb": "assets/photos/thumbs/macaque-japonais.webp", "w": 720, "h": 480, "title": "Macaque japonais", "latin": "Macaca fuscata", "taxa": [["Vertébrés", "Mammifères", "Primates", "Cercopithecidae"]], "place": ["Asie", "Japon", "Kyoto", "Arashiyama"], "date": "2023-05"},
+    {"id": "marmotte-des-alpes-massif-de-la-vanoise", "src": "assets/photos/marmotte-des-alpes-massif-de-la-vanoise.webp", "thumb": "assets/photos/thumbs/marmotte-des-alpes-massif-de-la-vanoise.webp", "w": 720, "h": 480, "title": "Marmotte des Alpes", "latin": "Marmota marmota", "taxa": [["Vertébrés", "Mammifères", "Rongeurs", "Sciuridae"]], "place": ["Europe", "France", "Alpes", "Massif de la Vanoise"], "date": "2025-07"},
+    {"id": "marmotte-des-alpes-massif-des-ecrins", "src": "assets/photos/marmotte-des-alpes-massif-des-ecrins.webp", "thumb": "assets/photos/thumbs/marmotte-des-alpes-massif-des-ecrins.webp", "w": 720, "h": 480, "title": "Marmotte des Alpes", "latin": "Marmota marmota", "taxa": [["Vertébrés", "Mammifères", "Rongeurs", "Sciuridae"]], "place": ["Europe", "France", "Alpes", "Massif des Écrins"], "date": "2025-07"},
+    {"id": "minioptere-de-schreibers", "src": "assets/photos/minioptere-de-schreibers.webp", "thumb": "assets/photos/thumbs/minioptere-de-schreibers.webp", "w": 720, "h": 473, "title": "Minioptère de Schreibers", "latin": "Miniopterus schreibersii", "taxa": [["Vertébrés", "Mammifères", "Chiroptères", "Yangochiroptera", "Miniopteridae"]], "place": ["Europe", "France", "Pyrénées-Orientales", "Banyuls-sur-Mer"], "date": "2023-05"},
+    {"id": "meloe", "src": "assets/photos/meloe.webp", "thumb": "assets/photos/thumbs/meloe.webp", "w": 720, "h": 1080, "title": "Méloé", "latin": "Meloe sp.", "taxa": [["Arthropodes", "Insectes", "Coléoptères", "Meloidae"]], "place": ["Europe", "France", "Normandie"], "date": "2024-04"},
+    {"id": "orque", "src": "assets/photos/orque.webp", "thumb": "assets/photos/thumbs/orque.webp", "w": 720, "h": 480, "title": "Orque", "latin": "Orcinus orca", "taxa": [["Vertébrés", "Mammifères", "Cétartiodactyles", "Cétacés", "Odontocètes", "Delphinidae"]], "place": ["Asie", "Japon", "Hokkaido", "Péninsule de Shiretoko"], "date": "2023-04", "pending": true},
+    {"id": "phaeton-a-bec-jaune-ou-paille-en-queue", "src": "assets/photos/phaeton-a-bec-jaune-ou-paille-en-queue.webp", "thumb": "assets/photos/thumbs/phaeton-a-bec-jaune-ou-paille-en-queue.webp", "w": 720, "h": 480, "title": "Phaéton à bec jaune ou Paille-en-queue", "latin": "Phaethon lepturus", "taxa": [["Vertébrés", "Oiseaux", "Phaethontiformes", "Phaethontidae"]], "place": ["Océan Indien", "La Réunion"], "date": "2025-08", "pending": true},
+    {"id": "pie-grieche-a-longue-queue", "src": "assets/photos/pie-grieche-a-longue-queue.webp", "thumb": "assets/photos/thumbs/pie-grieche-a-longue-queue.webp", "w": 720, "h": 480, "title": "Pie-grièche à longue queue", "latin": "Lanius cabanisi", "taxa": [["Vertébrés", "Oiseaux", "Passériformes", "Laniidae"]], "place": ["Afrique", "Tanzanie", "Parc national de Mikumi"], "date": "2023-08", "pending": true},
+    {"id": "pinson-des-acores", "src": "assets/photos/pinson-des-acores.webp", "thumb": "assets/photos/thumbs/pinson-des-acores.webp", "w": 720, "h": 480, "title": "Pinson des Açores", "latin": "Fringilla moreletti", "taxa": [["Vertébrés", "Oiseaux", "Passériformes", "Fringillidae"]], "place": ["Europe", "Portugal", "Açores", "Terceira"], "date": "2024-05", "pending": true},
+    {"id": "sauterelle-cymbaliere", "src": "assets/photos/sauterelle-cymbaliere.webp", "thumb": "assets/photos/thumbs/sauterelle-cymbaliere.webp", "w": 720, "h": 480, "title": "Sauterelle cymbalière", "latin": "Tettigonia cantans", "taxa": [["Arthropodes", "Insectes", "Orthoptères", "Ensifères", "Tettigoniidae"]], "place": ["Europe", "France", "Jura"], "date": "2023-07", "pending": true},
+    {"id": "scorpion-du-caucase", "src": "assets/photos/scorpion-du-caucase.webp", "thumb": "assets/photos/thumbs/scorpion-du-caucase.webp", "w": 720, "h": 480, "title": "Scorpion du Caucase", "latin": "Mesobuthus eupeus", "taxa": [["Arthropodes", "Chélicérates", "Arachnides", "Scorpions", "Buthidae"]], "place": ["Asie", "Arménie"], "date": "2024-08"},
+    {"id": "sympetrum-strie", "src": "assets/photos/sympetrum-strie.webp", "thumb": "assets/photos/thumbs/sympetrum-strie.webp", "w": 720, "h": 480, "title": "Sympétrum strié", "latin": "Sympetrum striolatum", "taxa": [["Arthropodes", "Insectes", "Odonates", "Anisoptères", "Libellulidae"]], "place": ["Europe", "France", "Normandie", "Havre de la Vanlée"], "date": "2024-06", "pending": true},
+    {"id": "tanuki-ou-chien-viverrin-du-japon", "src": "assets/photos/tanuki-ou-chien-viverrin-du-japon.webp", "thumb": "assets/photos/thumbs/tanuki-ou-chien-viverrin-du-japon.webp", "w": 720, "h": 480, "title": "Tanuki ou Chien viverrin du Japon", "latin": "Nyctereutes viverrinus", "taxa": [["Vertébrés", "Mammifères", "Carnivores", "Caniformes", "Canidae"]], "place": ["Asie", "Japon", "Hokkaido", "Parc national de Daisetsuzan"], "date": "2023-04", "pending": true},
+    {"id": "tec-tec-ou-tarier-de-la-reunion", "src": "assets/photos/tec-tec-ou-tarier-de-la-reunion.webp", "thumb": "assets/photos/thumbs/tec-tec-ou-tarier-de-la-reunion.webp", "w": 720, "h": 480, "title": "Tec-tec ou Tarier de La Réunion", "latin": "Saxicola tectes", "taxa": [["Vertébrés", "Oiseaux", "Passériformes", "Muscicapidae"]], "place": ["Océan Indien", "La Réunion"], "date": "2025-08", "pending": true},
+    {"id": "voilier-bleu", "src": "assets/photos/voilier-bleu.webp", "thumb": "assets/photos/thumbs/voilier-bleu.webp", "w": 720, "h": 480, "title": "Voilier bleu", "latin": "Graphium sarpedon", "taxa": [["Arthropodes", "Insectes", "Lépidoptères", "Papilionidae"]], "place": ["Asie", "Japon", "Kyoto"], "date": "2023-05"},
+    {"id": "zoizo-blanc-ou-zosterops-de-bourbon", "src": "assets/photos/zoizo-blanc-ou-zosterops-de-bourbon.webp", "thumb": "assets/photos/thumbs/zoizo-blanc-ou-zosterops-de-bourbon.webp", "w": 720, "h": 480, "title": "Zoizo blanc ou Zostérops de Bourbon", "latin": "Zosterops borbonicus", "taxa": [["Vertébrés", "Oiseaux", "Passériformes", "Zosteropidae"]], "place": ["Océan Indien", "La Réunion"], "date": "2025-08", "pending": true},
+    {"id": "zebre-des-plaines", "src": "assets/photos/zebre-des-plaines.webp", "thumb": "assets/photos/thumbs/zebre-des-plaines.webp", "w": 720, "h": 480, "title": "Zèbre des plaines", "latin": "Equus quagga", "taxa": [["Vertébrés", "Mammifères", "Périssodactyles", "Equidae"]], "place": ["Afrique", "Tanzanie", "Parc national de Mikumi"], "date": "2023-08", "pending": true},
+    {"id": "elephant-de-savane-d-afrique", "src": "assets/photos/elephant-de-savane-d-afrique.webp", "thumb": "assets/photos/thumbs/elephant-de-savane-d-afrique.webp", "w": 720, "h": 480, "title": "Éléphant de savane d'Afrique", "latin": "Loxodonta africana", "taxa": [["Vertébrés", "Mammifères", "Afrothériens", "Proboscidiens", "Elephantidae"]], "place": ["Afrique", "Tanzanie", "Parc national de Mikumi"], "date": "2023-08"},
+    {"id": "oedipode-stridulante", "src": "assets/photos/oedipode-stridulante.webp", "thumb": "assets/photos/thumbs/oedipode-stridulante.webp", "w": 720, "h": 480, "title": "Oedipode stridulante", "latin": "Psophus stridulus", "taxa": [["Arthropodes", "Insectes", "Orthoptères", "Caelifères", "Acrididae"]], "place": ["Europe", "France", "Alpes", "Réserve des Bauges"], "date": "2024-08", "pending": true}
   ]
 };
