@@ -3,6 +3,7 @@
 // 2) Dans MapTiler, restreignez la clé à votre domaine (Allowed HTTP origins) : elle est visible dans le code du site.
 window.ARTHROPSIDA_MAP = {
   key: "hkvxEgj2Rj11QzoXBJhl",
-  style: "base-v4",
+  // un style par onglet : pour comparer, changez simplement ces noms
+  styles: { sorties: "base-v4", sorties2: "aquarelle-v4" },
   maxLevel: 15 // niveau de zoom max des tuiles (plus haut = plus de détail, plus de requêtes)
 };
