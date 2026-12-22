@@ -6,6 +6,7 @@
   const ascents = window.ARTHROPSIDA_ASCENTS || [];
   const sorties = window.ARTHROPSIDA_SORTIES || [];
   const sorties2 = window.ARTHROPSIDA_SORTIES2 || [];
+  const musees = window.ARTHROPSIDA_MUSEES || [];
   const hasGeo = (d) => typeof d.lat === "number"; // les vidéos sans GPS n'ont pas de point sur le globe
 
   // ---- Fond de carte MapTiler "Aquarelle" (onglets "Sortie Nature") ---------------------------------------
@@ -53,10 +54,10 @@
       bumpScale: 22 // relief plus marqué pour faire ressortir les montagnes
     },
     musee: {
-      data: expeditions,
-      title: "Où a-t-on filmé ?",
-      hint: "Planisphère illustré façon musée d'histoire naturelle : choisissez une destination.",
-      view: { lat: 25, lng: 20, altitude: 2.4 },
+      data: musees,
+      title: "Quels muséums ?",
+      hint: "Choisissez un muséum ou un zoo dans la liste ou sur le globe.",
+      view: { lat: 47, lng: 8, altitude: 1.1 },
       texture: "earth-musee.jpg", // continents illustrés (animaux par continent)
       bump: null,
       bumpScale: 0
@@ -134,7 +135,7 @@
     v._el = e;
     return e;
   }
-  expeditions.concat(ascents, sorties, sorties2).forEach((v) => {
+  expeditions.concat(ascents, sorties, sorties2, musees).forEach((v) => {
     if (hasGeo(v)) makeLabel(v);
     (v.spots || []).forEach(makeLabel);
   });
