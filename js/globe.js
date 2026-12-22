@@ -10,11 +10,11 @@
 
   // ---- Fond de carte MapTiler "Aquarelle" (onglets "Sortie Nature") ---------------------------------------
   // Tuiles raster chargées à la demande depuis l'API MapTiler (clé et style dans data/map-config.js).
-  // La carte aquarelle remplace le globe satellite dès l'ouverture de l'onglet, à toutes les altitudes.
+  // La carte MapTiler remplace le globe satellite dès l'ouverture de l'onglet, à toutes les altitudes.
   const MC = window.ARTHROPSIDA_MAP || {};
   const hasTiles = !!(MC.key && MC.key.indexOf("COLLEZ") < 0);
   const mapTiles = (x, y, l) =>
-    "https://api.maptiler.com/maps/" + (MC.style || "aquarelle-v4") + "/256/" + l + "/" + x + "/" + y + ".webp?key=" + MC.key;
+    "https://api.maptiler.com/maps/" + (MC.style || "base-v4") + "/256/" + l + "/" + x + "/" + y + ".webp?key=" + MC.key;
   function applyTileCap() {
     if (hasTiles && tileCap !== MC.maxLevel) {
       tileCap = MC.maxLevel || 13;
@@ -22,12 +22,11 @@
     }
   }
   let tileCap = -1;
-  // Réglages communs des onglets "Sortie Nature" : carte aquarelle MapTiler, zoom poussé, pas de rotation automatique.
+  // Réglages communs des onglets "Sortie Nature" : carte MapTiler Base, zoom poussé, pas de rotation automatique.
   const SORTIE_MODE = {
     texture: "earth-blue-marble.jpg", // globe satellite quand on est loin (aucune tuile chargée)
     bump: null,
     bumpScale: 0,
-    cities: true, // noms de villes par-dessus la carte aquarelle
     minDistance: 100.6, // zoom très poussé (~ une commune)
     scalePoints: true, // points et anneaux rétrécissent quand on zoome
     declutter: true, // masque les étiquettes qui se chevauchent
@@ -52,6 +51,15 @@
       texture: "earth-topo.jpg", // carte topographique (relief coloré)
       bump: "earth-topology.png",
       bumpScale: 22 // relief plus marqué pour faire ressortir les montagnes
+    },
+    musee: {
+      data: expeditions,
+      title: "Où a-t-on filmé ?",
+      hint: "Planisphère illustré façon musée d'histoire naturelle : choisissez une destination.",
+      view: { lat: 25, lng: 20, altitude: 2.4 },
+      texture: "earth-musee.jpg", // continents illustrés (animaux par continent)
+      bump: null,
+      bumpScale: 0
     },
     sorties: Object.assign({}, SORTIE_MODE, {
       data: sorties,
@@ -221,51 +229,6 @@
   world.pointOfView(MODES.expedition.view, 0);
 
   // Masque les étiquettes situées sur la face cachée du globe (et, si demandé, celles qui se chevauchent).
-  // Noms de villes (data/villes.js), posés par-dessus la carte ; priorité aux grandes villes, sans chevauchement.
-  const cityLayer = document.createElement("div");
-  cityLayer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;display:none";
-  document.body.appendChild(cityLayer);
-  const cityStyle = document.createElement("style");
-  cityStyle.textContent =
-    ".city{position:absolute;left:0;top:0;white-space:nowrap;font:italic 600 13px Georgia,'Times New Roman',serif;color:#3b2f2a;" +
-    "text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;transform:translate(-50%,-50%);opacity:0}" +
-    ".city.r1{font-size:16px;font-weight:700}.city.r2{font-size:14px}.city.r4{font-size:12px}";
-  document.head.appendChild(cityStyle);
-  const CITY_ALT = { 1: 2, 2: 0.4, 3: 0.09, 4: 0.035 }; // altitude de caméra sous laquelle chaque rang apparaît
-  const cities = (window.ARTHROPSIDA_VILLES || [])
-    .map((s) => {
-      const a = s.split("|");
-      const e = document.createElement("div");
-      e.className = "city r" + a[3];
-      e.textContent = a[0];
-      cityLayer.appendChild(e);
-      return { el: e, lat: +a[1], lng: +a[2], rank: +a[3] };
-    })
-    .sort((a, b) => a.rank - b.rank);
-  function updateCities(cam, placed) {
-    const on = !!MODES[mode].cities && tilesOn;
-    cityLayer.style.display = on ? "block" : "none";
-    if (!on) return;
-    cities.forEach((c) => {
-      let visible = altitude < CITY_ALT[c.rank];
-      let sc = null;
-      if (visible) {
-        const p = world.getCoords(c.lat, c.lng, 0);
-        visible = p.x * cam.x + p.y * cam.y + p.z * cam.z > p.x * p.x + p.y * p.y + p.z * p.z;
-        sc = visible && world.getScreenCoords(c.lat, c.lng, 0);
-        visible = !!sc && sc.x > 0 && sc.y > 0 && sc.x < window.innerWidth && sc.y < window.innerHeight;
-      }
-      if (visible) {
-        const w = (c._w = c._w || c.el.offsetWidth || 60) + 10;
-        const box = { x: sc.x - w / 2, y: sc.y - 10, w, h: 20 };
-        if (placed.some((b) => box.x < b.x + b.w && b.x < box.x + box.w && box.y < b.y + b.h && b.y < box.y + box.h)) visible = false;
-        else placed.push(box);
-      }
-      if (visible) c.el.style.transform = "translate(" + (sc.x | 0) + "px," + (sc.y | 0) + "px) translate(-50%,-50%)";
-      c.el.style.opacity = visible ? "1" : "0";
-    });
-  }
-
   function updateLabels() {
     const cam = world.camera().position;
     const declutter = MODES[mode].declutter;
@@ -299,7 +262,6 @@
       v._el.style.opacity = visible ? "1" : "0";
       v._el.style.pointerEvents = visible ? "auto" : "none";
     });
-    updateCities(cam, placed);
     requestAnimationFrame(updateLabels);
   }
   updateLabels();
