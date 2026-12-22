@@ -196,6 +196,15 @@ body.immersive a { color: #8fe3ff; }
   content: "⛰️"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.7rem;
   background: rgba(5, 11, 26, 0.35); text-shadow: 0 2px 6px #000;
 }
+/* Musée : miniature du planisphère illustré */
+.mode-card.mus.active { border-color: #d9b779; background: rgba(70, 52, 28, 0.88); }
+.mode-card.mus .mode-thumb {
+  background-image: url("../assets/globe/earth-musee.jpg"); background-position: 58% 40%; background-size: 330%;
+}
+.mode-card.mus .mode-thumb::after {
+  content: "🏛️"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.5rem;
+  background: rgba(30, 20, 8, 0.25); text-shadow: 0 2px 6px #000;
+}
 .mode-card.sn.active { border-color: #8cc63f; background: rgba(32, 58, 28, 0.9); }
 /* Sortie Nature : miniature façon carte OpenStreetMap */
 .mode-card.sn .mode-thumb {
@@ -215,12 +224,18 @@ body.immersive a { color: #8fe3ff; }
   margin: 0.5rem 0 0.1rem; font: 800 0.8rem var(--sans); letter-spacing: 0.04em; text-transform: uppercase;
   color: #8fa6c2;
 }
-.dep-tip { padding: 0.3rem 0.55rem; font: 600 0.85rem var(--sans); line-height: 1.3; }
 .map-attrib {
-  position: fixed; z-index: 3; right: 8px; bottom: 4px; display: none; padding: 0.1rem 0.5rem;
+  position: fixed; z-index: 80; left: 50%; transform: translateX(-50%); bottom: 4px; display: none; padding: 0.1rem 0.5rem;
   font-size: 0.72rem; color: #cfe0f5; background: rgba(8, 18, 40, 0.7); border-radius: 6px;
 }
+.map-attrib a { color: inherit; margin-left: 0.4rem; }
 .map-attrib.show { display: block; }
+.map-attrib:not(.on) { display: none; }
+.map-warn {
+  position: fixed; z-index: 80; left: 50%; bottom: 40px; transform: translateX(-50%); display: none;
+  padding: 0.5rem 0.9rem; border-radius: 10px; font-size: 0.85rem; color: #fff; background: rgba(160, 50, 40, 0.92);
+}
+.map-warn.show { display: block; }
 .mode-text strong { display: block; font: 700 1.2rem var(--head); line-height: 1.1; }
 .mode-text small { display: block; margin-top: 0.1rem; font-size: 0.8rem; color: #b4c6dc; }
 
@@ -240,7 +255,7 @@ body.immersive a { color: #8fe3ff; }
   .mode-text strong { font-size: 0.78rem; }
   .mode-thumb { width: 28px; height: 28px; border-radius: 8px; }
   .mode-card.sn .mode-thumb::after, .mode-card.asc .mode-thumb::after { font-size: 1rem; }
-  .map-attrib { right: auto; left: 8px; bottom: 0; z-index: 80; }
+  .map-attrib { left: 8px; transform: none; bottom: 0; }
   .float-nav { top: 8px; }
   .corner-hint { display: none; }
 }
