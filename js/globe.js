@@ -14,8 +14,9 @@
   // La carte MapTiler remplace le globe satellite dès l'ouverture de l'onglet, à toutes les altitudes.
   const MC = window.ARTHROPSIDA_MAP || {};
   const hasTiles = !!(MC.key && MC.key.indexOf("COLLEZ") < 0);
-  const mapTiles = (x, y, l) =>
-    "https://api.maptiler.com/maps/" + (MC.style || "base-v4") + "/256/" + l + "/" + x + "/" + y + ".webp?key=" + MC.key;
+  // Un style par onglet (réglable dans data/map-config.js : styles: { sorties: "...", sorties2: "..." }).
+  const mapTilesFor = (name, def) => (x, y, l) =>
+    "https://api.maptiler.com/maps/" + ((MC.styles && MC.styles[name]) || def) + "/256/" + l + "/" + x + "/" + y + ".webp?key=" + MC.key;
   function applyTileCap() {
     if (hasTiles && tileCap !== MC.maxLevel) {
       tileCap = MC.maxLevel || 13;
@@ -23,6 +24,7 @@
     }
   }
   let tileCap = -1;
+  let tilesFn = null; // fonction de tuiles actuellement utilisée par le globe
   // Réglages communs des onglets "Sortie Nature" : carte MapTiler Base, zoom poussé, pas de rotation automatique.
   const SORTIE_MODE = {
     texture: "earth-blue-marble.jpg", // globe satellite quand on est loin (aucune tuile chargée)
@@ -67,14 +69,14 @@
       title: "Quelles sorties nature ?",
       hint: "Saison 1 : choisissez une sortie dans la liste ou sur la carte.",
       view: { lat: 46.8, lng: 6.5, altitude: 0.27 },
-      tiles: mapTiles
+      tiles: mapTilesFor("sorties", "base-v4")
     }),
     sorties2: Object.assign({}, SORTIE_MODE, {
       data: sorties2,
       title: "Quelles sorties nature ?",
       hint: "Saison 2 : choisissez une sortie dans la liste ou sur la carte.",
       view: { lat: 46.8, lng: 6.5, altitude: 0.27 },
-      tiles: mapTiles
+      tiles: mapTilesFor("sorties2", "aquarelle-v4")
     })
   };
   let mode = "expedition";
@@ -208,9 +210,14 @@
     mapWarn.classList.toggle("show", !!m.tiles && !hasTiles);
     mapAttrib.classList.toggle("show", want);
     mapAttrib.classList.toggle("on", want);
-    if (want === tilesOn) return;
+    if (want === tilesOn && (!want || m.tiles === tilesFn)) return;
     tilesOn = want;
-    world.globeTileEngineUrl(want ? m.tiles : null);
+    if (tilesFn && tilesFn !== (want ? m.tiles : null)) {
+      world.globeTileEngineUrl(null); // changement de style (ou arrêt) : on repart de zéro
+      if (world.globeTileEngineClearCache) world.globeTileEngineClearCache();
+    }
+    tilesFn = want ? m.tiles : null;
+    world.globeTileEngineUrl(tilesFn);
   }
 
   world.onZoom((pov) => {
