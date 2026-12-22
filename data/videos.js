@@ -344,7 +344,23 @@ window.ARTHROPSIDA_SORTIES2 = [
   { id: "sn2-crozon", title: "Presqu'île de Crozon", short: "Crozon", place: "Bretagne · Finistère", lat: 48.245, lng: -4.49, color: SN_BRE, videos: [{ youtubeId: "E7e8HCfffvY" }] },
   { id: "sn2-macro-arthropodes", title: "Macrophotographie du monde des Arthropodes", short: "Macro Arthropodes", place: "Normandie · Calvados", lat: 49.129, lng: -0.505, color: SN_NORMANDIE, videos: [{ youtubeId: "ePHY1Al9NLM" }] },
   { id: "sn2-is-re", title: "Une semaine chez Serge en Isère", short: "Isère", place: "Auvergne-Rhône-Alpes · Isère", lat: 45.265, lng: 5.565, color: SN_ARA, videos: [{ youtubeId: "QyVgIEtmvwQ" }] },
-  { id: "sn2-very-bad-th-se", title: "Zapping de l’été : Very Bad Thèse", short: "Very Bad Thèse", place: "Normandie · Manche", lat: 49.301, lng: -1.657, color: SN_NORMANDIE, videos: [{ youtubeId: "jYGyqy4CVyc" }] },
+  { id: "sn2-very-bad-th-se", title: "Zapping de l’été : Very Bad Thèse", short: "Very Bad Thèse", place: "Normandie · Manche", lat: 49.095, lng: -1.097, color: SN_NORMANDIE, videos: [{ youtubeId: "jYGyqy4CVyc" }] },
   { id: "sn2-baie-du-mont-saint-michel", title: "SOS Gravelots en Danger dans la Baie du Mont Saint-Michel", short: "Baie du Mont-Saint-Michel", place: "Normandie · Manche", lat: 48.636, lng: -1.511, color: SN_NORMANDIE, videos: [{ youtubeId: "TjqVJ0O0Kq0" }] },
   { id: "sn2-ludofni", title: "LUDOFNI", short: "LUDOFNI", place: "Normandie · Manche", lat: 48.897, lng: -1.57, color: SN_NORMANDIE, videos: [{ youtubeId: "wMRl7Dhm6hU" }] }
 ].map((d) => Object.assign({ cc: "fr", country: "France", precision: "approx", zoom: SN2_Z, color: "#8cc63f" }, d));
+
+// ---- Onglet "Musée" : muséums d'histoire naturelle et zoos visités ----
+const MU_Z = 0.3; // altitude de la caméra au clic
+window.ARTHROPSIDA_MUSEES = [
+  { id: "mu-milan", title: "Muséum de Milan", short: "Milan", place: "Italie · Lombardie", cc: "it", country: "Italie", lat: 45.4731, lng: 9.2005, color: "#ff6b9a", videos: [{ youtubeId: "kQYuL_nRDYo", label: "Vlog au MUSÉUM de Milan : DIORAMAS, ÉLÉPHANTS NAINS, et REPTILES MARINS !" }] },
+  { id: "mu-marseille", title: "Le plus beau zoo du monde", short: "Marseille", place: "Provence-Alpes-Côte d'Azur · Marseille", cc: "fr", country: "France", lat: 43.2965, lng: 5.3698, color: "#f4a261", videos: [{ youtubeId: "_xEv5KfwyVI", label: "Le plus Beau Zoo du Monde (Marseille)" }] },
+  { id: "mu-paris", title: "Perruches au Supersonic", short: "Paris", place: "Île-de-France · Paris", cc: "fr", country: "France", lat: 48.8531, lng: 2.3699, color: "#8cc63f", videos: [{ youtubeId: "qJMlWBMV1pQ", label: "Perruches au Supersonic (Paris)" }] },
+  { id: "mu-bruxelles", title: "Muséum de Bruxelles", short: "Bruxelles", place: "Belgique · Bruxelles", cc: "be", country: "Belgique", lat: 50.8393, lng: 4.3787, color: "#ffb703", videos: [{ youtubeId: "Y3LZzvSBoBc", label: "Vlog au MUSÉUM de Bruxelles : Les IGUANODONS de Bernissart" }] },
+  { id: "mu-berlin", title: "Muséum de Berlin", short: "Berlin", place: "Allemagne · Berlin", cc: "de", country: "Allemagne", lat: 52.53, lng: 13.3796, color: "#4cc9f0", videos: [{ youtubeId: "V5hzOqsc2NA", label: "Vlog au MUSÉUM de Berlin : ARCHAEOPTERYX, T. REX et Huguette !" }] },
+  { id: "mu-londres", title: "Londres", short: "Londres", place: "Royaume-Uni · Londres · 4 vidéos", cc: "gb", country: "Royaume-Uni", lat: 51.4967, lng: -0.1764, color: "#9b5de5", videos: [{ youtubeId: "_H1qqdYhgww", label: "Natural History Museum of London" }, { youtubeId: "1K4N-tDEmn0", label: "London #Darwin" }, { youtubeId: "wpDLheIsC64", label: "Squirrel Kingdom" }, { youtubeId: "cGjObe7GH34", label: "Du Piaf en plein Londres" }] },
+  { id: "mu-chambery", title: "Muséum caché à Chambéry", short: "Chambéry", place: "Auvergne-Rhône-Alpes · Savoie", cc: "fr", country: "France", lat: 45.5646, lng: 5.9178, color: "#e76f51", videos: [{ youtubeId: "BvHEsO44C7Y" }] },
+  { id: "mu-lyon", title: "Le Muséum de Lyon raconte l'histoire du vivant", short: "Lyon", place: "Auvergne-Rhône-Alpes · Rhône", cc: "fr", country: "France", lat: 45.7332, lng: 4.8183, color: "#e76f51", videos: [{ youtubeId: "5chZPY2LC5A" }] },
+  { id: "mu-lausanne", title: "Lausanne cache un superbe muséum", short: "Lausanne", place: "Suisse · Vaud", cc: "ch", country: "Suisse", lat: 46.5217, lng: 6.634, color: "#ff4d4d", videos: [{ youtubeId: "dxeNGUnNZa8" }] },
+  { id: "mu-toulouse", title: "Le Muséum de Toulouse met la barre très haut", short: "Toulouse", place: "Occitanie · Haute-Garonne", cc: "fr", country: "France", lat: 43.5936, lng: 1.4524, color: "#ff6b9a", videos: [{ youtubeId: "4YbZzpW7VHc" }] },
+  { id: "mu-tier-list", title: "Tier List Muséum d'Histoire Naturelle", short: "Tier List", place: "Plusieurs muséums", cc: "eu", country: "Europe", color: "#8cc63f", videos: [{ youtubeId: "Mv0b6UZtqqA" }] }
+].map((d) => Object.assign({ precision: "site", zoom: MU_Z }, d));
